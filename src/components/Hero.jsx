@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, Mail, Sparkles, GraduationCap, Briefcase } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
@@ -14,6 +14,7 @@ import '../styles/hero.css';
  */
 export default function Hero() {
   const { setCursorVariant } = useCursor();
+  const heroRef = useRef(null);
 
   // Mouse tracking parallax
   const mouseX = useMotionValue(0);
@@ -25,9 +26,6 @@ export default function Hero() {
 
   const contentParallaxX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
   const contentParallaxY = useTransform(smoothY, [-0.5, 0.5], [-10, 10]);
-
-  const folderParallaxX = useTransform(smoothX, [-0.5, 0.5], [14, -14]);
-  const folderParallaxY = useTransform(smoothY, [-0.5, 0.5], [14, -14]);
 
   const handleMouseMove = (e) => {
     // Only apply on non-touch devices
@@ -87,6 +85,7 @@ export default function Hero() {
   return (
     <section
       id="home"
+      ref={heroRef}
       className="hero-section full-page-section"
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
@@ -231,16 +230,10 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* 8. Right Column: Liquid Glass Portfolio Folder with 3D Parallax */}
-          <motion.div
-            className="hero-visual"
-            style={{ x: folderParallaxX, y: folderParallaxY }}
-            initial={{ opacity: 0, scale: 0.9, rotateX: 10, filter: 'blur(8px)' }}
-            animate={{ opacity: 1, scale: 1, rotateX: 0, filter: 'blur(0px)' }}
-            transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <FolderVisual />
-          </motion.div>
+          {/* 8. Right Column: 3D Hand-Held Portfolio Folder */}
+          <div className="hero-visual">
+            <FolderVisual scrollTargetRef={heroRef} />
+          </div>
         </div>
       </div>
     </section>
