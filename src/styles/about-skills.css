@@ -5,8 +5,12 @@
 .about-skills-section {
   position: relative;
   width: 100%;
-  overflow: hidden;
+  min-height: 100vh;
+  height: auto !important;
+  overflow: visible;
   box-sizing: border-box;
+  padding-top: calc(var(--nav-height) + 48px);
+  padding-bottom: 96px;
 }
 
 /* Subtle Monochrome Grid Background */
@@ -82,178 +86,376 @@
 }
 
 /* ==========================================================================
-   PART B — MY TECHNICAL SKILLS
+   PART B — ANIMATED TECHNOLOGY SHOWCASE GRID
+   Monochrome technology showcase inspired by high-end engineering portfolios.
+   Large logos, clean rectangular cells, thin dividing borders, intersection crosses.
    ========================================================================== */
 .skills-block {
   position: relative;
   scroll-margin-top: 80px;
 }
 
-.skills-categories-wrapper {
-  display: flex;
-  flex-direction: column;
-  gap: 40px;
-  margin-top: 36px;
+.skills-heading-wrapper {
+  margin-bottom: 36px;
 }
 
-.skill-category-group {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+.skills-sub-lead {
+  font-size: clamp(0.95rem, 2.2vw, 1.1rem);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 720px;
+  margin-top: -12px;
 }
 
-.skill-category-title-bar {
+/* Categories Vertical Stack */
+.skills-showcase-categories {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  width: 100%;
+}
+
+.tech-category-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+}
+
+/* Category Title Bar */
+.tech-category-header {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 16px;
 }
 
-.skill-category-title {
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--text-primary);
-  text-transform: uppercase;
+.tech-category-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tech-category-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--text-primary);
+  border-radius: 1px;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+.tech-category-title {
   font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-primary);
   white-space: nowrap;
 }
 
-.skill-category-line {
+.tech-category-count {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+}
+
+.tech-category-rule {
   flex: 1;
   height: 1px;
   background: var(--glass-border);
 }
 
-/* Circular Skills Row / Grid */
-.skills-row-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px 20px;
-  align-items: flex-start;
-}
-
-/* Circular Skill Card */
-.skill-card-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 10px;
-  width: 84px;
-  cursor: default;
-  transition: transform var(--transition-normal);
-}
-
-.skill-card-item:hover {
-  transform: translateY(-4px);
-}
-
-.skill-circle-container {
+/* Grid Outer Shell with Corner Intersections */
+.tech-grid-shell {
   position: relative;
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Decorative Cross Intersection Symbols (+) */
+.grid-cross {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  color: var(--text-muted);
+  pointer-events: none;
+  z-index: 5;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-primary);
-  box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
-  overflow: hidden;
-  transition: all var(--transition-normal);
+  opacity: 0.8;
 }
 
-.skill-circle-sheen {
+.grid-cross-tl {
+  top: -5px;
+  left: -5px;
+}
+
+.grid-cross-tr {
+  top: -5px;
+  right: -5px;
+}
+
+.grid-cross-bl {
+  bottom: -5px;
+  left: -5px;
+}
+
+.grid-cross-br {
+  bottom: -5px;
+  right: -5px;
+}
+
+.grid-cross-tc {
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.grid-cross-bc {
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Technology Showcase Grid with Thin Dividing Borders */
+.tech-showcase-grid {
+  display: grid;
+  width: 100%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-border); /* Creates crisp 1px dividing borders */
+  gap: 1px; /* Hairline divider between adjacent cells */
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--glass-shadow-sm);
+  position: relative;
+}
+
+/* 4-column layout for Frontend & DevOps on Desktop */
+.tech-showcase-grid.grid-cols-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+/* 2-column layout for Mobile & Backend */
+.tech-showcase-grid.grid-cols-2 {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+/* Individual Rectangular Showcase Card */
+.tech-showcase-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 34px 20px 28px;
+  min-height: 146px;
+  background: var(--surface);
+  cursor: default;
+  overflow: hidden;
+  text-align: center;
+  transition: background-color var(--transition-normal), box-shadow var(--transition-normal), transform var(--transition-normal);
+  user-select: none;
+  -webkit-user-select: none;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Subtle Alternating Cell Surfaces (Charcoal / Black in Dark Mode, White / Off-white in Light Mode) */
+.tech-showcase-card:nth-child(even) {
+  background: var(--inner-surface);
+}
+
+.tech-showcase-card:hover {
+  background: var(--bg-primary);
+  z-index: 2;
+  box-shadow: 0 10px 28px var(--shadow), var(--glass-highlight);
+}
+
+/* Subtle Index Metadata Tag */
+.tech-card-meta {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  pointer-events: none;
+}
+
+.tech-card-index {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  opacity: 0.55;
+  letter-spacing: 0.06em;
+}
+
+/* Centered Technology Logo */
+.tech-card-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  will-change: transform;
+}
+
+.tech-card-icon {
+  width: 40px;
+  height: 40px;
+  color: var(--text-primary);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Technology Name */
+.tech-card-label-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tech-card-name {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  line-height: 1.25;
+  margin: 0;
+  transition: color var(--transition-fast);
+}
+
+/* Soft Monochrome Glass Reflection Sheen on Hover */
+.tech-card-sheen {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  border-radius: 50%;
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.16) 0%,
-    rgba(255, 255, 255, 0.02) 50%,
-    transparent 100%
-  );
   pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
 }
 
-html[data-theme="light"] .skill-circle-sheen {
-  background: linear-gradient(
-    135deg,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(255, 255, 255, 0.25) 50%,
-    transparent 100%
-  );
-}
-
-.skill-card-item:hover .skill-circle-container {
-  background: var(--glass-bg-hover);
-  border-color: var(--glass-border-hover);
-  box-shadow: var(--glass-highlight), var(--glass-shadow);
-}
-
-.skill-card-label {
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  text-align: center;
-  line-height: 1.3;
-  transition: color var(--transition-fast);
-  white-space: nowrap;
-}
-
-.skill-card-item:hover .skill-card-label {
-  color: var(--text-primary);
+.tech-showcase-card:hover .tech-card-sheen {
+  opacity: 1;
 }
 
 /* ==========================================================================
-   MOBILE RESPONSIVENESS (2-Column Grid on Mobile)
+   RESPONSIVE BREAKPOINTS (Desktop: Dynamic | Tablet: 3 Cols | Mobile: 2 Cols)
    ========================================================================== */
+@media (min-width: 1024px) {
+  .tech-grid-frontend .tech-showcase-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+
+  .tech-grid-mobile .tech-showcase-grid,
+  .tech-grid-backend .tech-showcase-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tech-grid-devops .tech-showcase-card:last-child {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1023px) {
+  .tech-showcase-grid.grid-cols-4 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .tech-grid-frontend .tech-showcase-card:last-child {
+    grid-column: span 2;
+  }
+
+  .tech-grid-devops .tech-showcase-card:last-child {
+    grid-column: span 3;
+  }
+
+  .skills-showcase-categories {
+    gap: 40px;
+  }
+}
+
 @media (max-width: 640px) {
   .about-me-block {
     margin-bottom: 48px;
   }
 
-  .skills-categories-wrapper {
+  .skills-showcase-categories {
     gap: 32px;
-    margin-top: 24px;
   }
 
-  /* Responsive 2-column grid on mobile phones as requested */
-  .skills-row-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px 12px;
-    justify-items: center;
-    width: 100%;
+  .skills-heading-wrapper {
+    margin-bottom: 24px;
   }
 
-  .skill-card-item {
-    width: 100%;
-    max-width: 110px;
+  /* Exactly 2 columns on mobile as requested */
+  .tech-showcase-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    border-radius: var(--radius-md);
   }
 
-  .skill-circle-container {
-    width: 58px;
-    height: 58px;
+  .tech-grid-frontend .tech-showcase-card:last-child,
+  .tech-grid-devops .tech-showcase-card:last-child {
+    grid-column: span 2;
   }
 
-  .skill-card-label {
-    font-size: 0.75rem;
-    white-space: normal;
+  .tech-showcase-card {
+    padding: 24px 14px 20px;
+    min-height: 122px;
+  }
+
+  .tech-card-icon {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tech-card-icon-wrap {
+    margin-bottom: 12px;
+  }
+
+  .tech-card-name {
+    font-size: 0.8125rem;
+  }
+
+  .tech-category-count {
+    display: none; /* Keep header compact on mobile screens */
   }
 }
 
 @media (max-width: 360px) {
-  .skill-circle-container {
-    width: 52px;
-    height: 52px;
+  .tech-showcase-card {
+    padding: 20px 10px 16px;
+    min-height: 110px;
   }
 
-  .section-main-heading {
-    font-size: 1.85rem;
+  .tech-card-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .tech-card-name {
+    font-size: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .tech-showcase-card,
+  .tech-card-icon-wrap,
+  .tech-card-sheen,
+  .grid-cross {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
   }
 }
