@@ -81,16 +81,6 @@ export const projectsData = [
     isPrivateRepo: true,
     githubUrl: null,
     liveUrl: null,
-    gallery: [
-      {
-        src: "/assets/projects/sroksmart-welcome.png",
-        caption: "SrokSmart — Welcome & Platform Overview (EN / KH)"
-      },
-      {
-        src: "/assets/projects/sroksmart-login.png",
-        caption: "SrokSmart — Phone & OAuth Login Screen"
-      }
-    ],
     featured: true
   },
   {
