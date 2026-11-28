@@ -10,6 +10,7 @@ export default function ScrollProgressIndicator({ activeSection, onNavigate }) {
   const sections = [
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About & Skills' },
+    { id: 'education', label: 'Education' },
     { id: 'projects', label: 'Projects' },
     { id: 'why-me', label: 'Why Me' },
     { id: 'contact', label: 'Contact' }

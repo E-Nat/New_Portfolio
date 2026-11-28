@@ -36,7 +36,7 @@ export const experienceData = {
   timeline: [
     {
       role: "Software & Web Developer Intern",
-      organization: "ACLEDA University of Business",
+      organization: "University Tech Lab",
       period: "2025 – Present",
       description: "Engineering responsive web portal modules, integrating RESTful backend services, and optimizing frontend performance."
     },
@@ -48,7 +48,7 @@ export const experienceData = {
     },
     {
       role: "B.S. in Computer Science & Engineering",
-      organization: "ACLEDA University of Business",
+      organization: "Undergraduate Program",
       period: "2023 – Present (4th Year)",
       description: "Senior undergraduate studying software engineering, database systems, distributed applications, and computer networks."
     }

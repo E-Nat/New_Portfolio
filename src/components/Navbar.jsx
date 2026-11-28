@@ -17,8 +17,8 @@ export default function Navbar({ activeSection, onNavigate }) {
   const navItems = [
     { label: 'Home', href: '#home', id: 'home' },
     { label: 'About', href: '#about', id: 'about' },
+    { label: 'Education', href: '#education', id: 'education' },
     { label: 'Projects', href: '#projects', id: 'projects' },
-    { label: 'Skills', href: '#skills', id: 'skills' },
     { label: 'Contact', href: '#contact', id: 'contact' },
   ];
 

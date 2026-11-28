@@ -5,6 +5,7 @@ import ScrollProgressIndicator from './components/ScrollProgressIndicator';
 import CustomCursor from './components/CustomCursor';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
+import Education from './components/Education';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Contact from './components/Contact';
@@ -42,13 +43,16 @@ function App() {
           {/* Section 2: About Me & My Skills */}
           <AboutSection />
 
-          {/* Section 3: Featured Projects */}
+          {/* Section 3: Education */}
+          <Education />
+
+          {/* Section 4: Featured Projects */}
           <Projects />
 
-          {/* Section 4: Why Me / Experience */}
+          {/* Section 5: Why Me / Experience */}
           <Experience />
 
-          {/* Section 5: Contact & Footer */}
+          {/* Section 6: Contact & Footer */}
           <Contact />
         </main>
       </div>

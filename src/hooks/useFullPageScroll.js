@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 
-const SECTIONS = ['home', 'about', 'projects', 'why-me', 'contact'];
+const SECTIONS = ['home', 'about', 'education', 'projects', 'why-me', 'contact'];
 
 /**
  * useFullPageScroll Hook

@@ -69,7 +69,7 @@ export const personalInfo = {
   interest: "Interested in Web Development",
   education: {
     degree: "Bachelor of Science in Computer Science & Engineering",
-    institution: "ACLEDA University of Business",
+    institution: "Undergraduate Program",
     year: "4th Year (Senior Student)",
     location: "Phnom Penh, Cambodia",
     period: "2023 – Present"
