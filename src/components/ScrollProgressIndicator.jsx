@@ -11,7 +11,6 @@ export default function ScrollProgressIndicator({ activeSection, onNavigate }) {
     { id: 'home', label: 'Home' },
     { id: 'about', label: 'About Me' },
     { id: 'skills', label: 'Skills' },
-    { id: 'education', label: 'Education' },
     { id: 'projects', label: 'Projects' },
     { id: 'contact', label: 'Contact' }
   ];

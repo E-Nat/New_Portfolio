@@ -6,7 +6,6 @@ import CustomCursor from './components/CustomCursor';
 import Hero from './components/Hero';
 import AboutMe from './components/AboutMe';
 import Skills from './components/Skills';
-import Education from './components/Education';
 import Projects from './components/Projects';
 import Contact from './components/Contact';
 import { CursorProvider } from './context/CursorContext';
@@ -14,8 +13,8 @@ import { useFullPageScroll } from './hooks/useFullPageScroll';
 
 /**
  * Main Application Component
- * Coordinates the full-page section-by-section scroll experience,
- * Custom Cursor with Spotlight, and Framer Motion animation systems.
+ * Coordinates the exact 5-section full-page scroll experience:
+ * 01. Home | 02. About Me | 03. Skills | 04. Projects | 05. Contact
  */
 function App() {
   const { activeSection, scrollToSection } = useFullPageScroll();
@@ -37,22 +36,19 @@ function App() {
 
         {/* Full-Page Presentation Slides */}
         <main className="snap-main-container">
-          {/* Section 1: Home */}
+          {/* Section 01: Home */}
           <Hero />
 
-          {/* Section 2: About Me (Consolidated Intro, Strengths & Timeline) */}
+          {/* Section 02: About Me (Consolidated Intro, Strengths & Timeline) */}
           <AboutMe />
 
-          {/* Section 3: Technical Skills */}
+          {/* Section 03: Technical Skills */}
           <Skills />
 
-          {/* Section 4: Education */}
-          <Education />
-
-          {/* Section 5: Featured Projects */}
+          {/* Section 04: Featured Projects */}
           <Projects />
 
-          {/* Section 6: Contact & Footer */}
+          {/* Section 05: Contact & Footer */}
           <Contact />
         </main>
       </div>
