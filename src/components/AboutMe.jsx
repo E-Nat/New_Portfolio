@@ -1,41 +1,24 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Layout, Code2, Cpu, Users, User, ArrowUpRight, Sparkles, Briefcase, GraduationCap } from 'lucide-react';
+import { User } from 'lucide-react';
 import { aboutMeData } from '../data/aboutMe';
-import { useCursor } from '../context/CursorContext';
 import '../styles/about-me.css';
 
 /**
- * AboutMe Component (Consolidated Section 02)
- * Combines Introduction, Core Strengths (4 Glass Cards),
- * and Experience & Education Timeline into a unified editorial section.
+ * AboutMe Component (Section 02)
+ * Minimalist editorial presentation containing strictly one short professional introduction.
+ * Features letter-by-letter heading reveals, subtle Liquid Glass framing,
+ * and progressive text animations with generous whitespace.
  */
 export default function AboutMe() {
-  const { setCursorVariant } = useCursor();
-
-  // Helper to map strength card icon
-  const getStrengthIcon = (iconName) => {
-    switch (iconName) {
-      case 'layout':
-        return <Layout size={22} />;
-      case 'code':
-        return <Code2 size={22} />;
-      case 'cpu':
-        return <Cpu size={22} />;
-      case 'users':
-      default:
-        return <Users size={22} />;
-    }
-  };
-
-  // Staggered letter-by-letter heading animation
+  // Heading letter-by-letter animation variants
   const headingContainerVariants = {
     hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.035,
-        delayChildren: 0.15
+        staggerChildren: 0.03,
+        delayChildren: 0.12
       }
     }
   };
@@ -52,60 +35,49 @@ export default function AboutMe() {
     }
   };
 
-  const titleWords = aboutMeData.title.split(' ');
-
-  // Container variants for staggered child cards
-  const gridContainerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.15
-      }
-    }
-  };
-
-  const cardVariants = {
-    hidden: { opacity: 0, y: 24 },
-    visible: {
+  const paragraphVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: (i) => ({
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.55,
+        duration: 0.65,
+        delay: 0.25 + i * 0.14,
         ease: [0.16, 1, 0.3, 1]
       }
-    }
+    })
   };
+
+  const titleWords = aboutMeData.heading.split(' ');
 
   return (
     <section id="about" className="about-me-section full-page-section">
       {/* Background Architectural Subtle Grid Accent */}
       <div className="about-grid-bg" aria-hidden="true" />
 
-      <div className="container about-me-container">
-        {/* ==================================================================
-            SECTION HEADER & BADGE
-            ================================================================== */}
-        <div className="about-section-header">
-          <motion.div
-            className="about-tag-badge"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <User size={14} />
+      <div className="container about-editorial-container">
+        {/* Minimalist Editorial Liquid Glass Frame */}
+        <motion.div
+          className="about-editorial-frame"
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {/* Top Tag Badge */}
+          <div className="about-tag-badge">
+            <User size={13} />
             <span>{aboutMeData.sectionTag}</span>
-          </motion.div>
+          </div>
 
+          {/* Large Main Heading (Letter-by-Letter) */}
           <motion.h2
-            className="section-main-heading about-main-title"
+            className="about-main-heading"
             variants={headingContainerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.05 }}
-            aria-label={aboutMeData.title}
+            aria-label={aboutMeData.heading}
           >
             {titleWords.map((word, wIdx) => (
               <span key={wIdx} className="about-title-word">
@@ -123,167 +95,46 @@ export default function AboutMe() {
               </span>
             ))}
           </motion.h2>
-        </div>
 
-        {/* ==================================================================
-            PART 01 — INTRODUCTION
-            ================================================================== */}
-        <div className="about-part about-intro-part">
-          <motion.div
-            className="about-part-header"
+          {/* Subtitle */}
+          <motion.p
+            className="about-subtitle"
             initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.5, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="about-part-num">01</span>
-            <span className="about-part-label">INTRODUCTION</span>
-          </motion.div>
-
-          <motion.h3
-            className="about-intro-heading"
-            initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           >
-            {aboutMeData.intro.heading}
-          </motion.h3>
+            {aboutMeData.subtitle}
+          </motion.p>
 
-          <div className="about-paragraphs-stack">
-            {aboutMeData.intro.paragraphs.map((p, idx) => (
+          {/* Decorative Minimalist Dividing Line */}
+          <motion.div
+            className="about-editorial-divider"
+            initial={{ scaleX: 0, opacity: 0 }}
+            whileInView={{ scaleX: 1, opacity: 1 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            style={{ originX: 0 }}
+            aria-hidden="true"
+          />
+
+          {/* Description Paragraphs Stack */}
+          <div className="about-editorial-text-stack">
+            {aboutMeData.description.map((paragraph, idx) => (
               <motion.p
                 key={idx}
-                className={`about-paragraph ${idx === 0 ? 'about-paragraph-lead' : ''}`}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                custom={idx}
+                variants={paragraphVariants}
+                initial="hidden"
+                whileInView="visible"
                 viewport={{ once: true, amount: 0.05 }}
-                transition={{ duration: 0.55, delay: 0.25 + idx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                className={`about-editorial-p ${idx === 0 ? 'about-editorial-lead' : ''}`}
               >
-                {p}
+                {paragraph}
               </motion.p>
             ))}
           </div>
-        </div>
-
-        {/* ==================================================================
-            PART 02 — MY STRENGTHS (4 Elegant Glass Cards)
-            ================================================================== */}
-        <div className="about-part about-strengths-part">
-          <motion.div
-            className="about-part-header"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="about-part-num">02</span>
-            <span className="about-part-label">MY STRENGTHS</span>
-          </motion.div>
-
-          <motion.div
-            className="about-strengths-grid"
-            variants={gridContainerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
-          >
-            {aboutMeData.strengths.map((item) => (
-              <motion.div
-                key={item.id}
-                className="about-strength-card"
-                variants={cardVariants}
-                whileHover={{
-                  y: -6,
-                  scale: 1.012,
-                  transition: { type: 'spring', stiffness: 350, damping: 25 }
-                }}
-                onMouseEnter={() => setCursorVariant('hover')}
-                onMouseLeave={() => setCursorVariant('default')}
-              >
-                {/* Card Top Row: Monochrome Icon + Number Badge */}
-                <div className="strength-card-top">
-                  <div className="strength-icon-box" aria-hidden="true">
-                    {getStrengthIcon(item.icon)}
-                  </div>
-                  <span className="strength-num-badge">{item.number}</span>
-                </div>
-
-                {/* Card Content */}
-                <h4 className="strength-card-title">{item.title}</h4>
-                <p className="strength-card-desc">{item.description}</p>
-
-                {/* Bottom Architectural Accent Rule */}
-                <div className="strength-card-footer" aria-hidden="true" />
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-
-        {/* ==================================================================
-            PART 03 — EXPERIENCE & EDUCATION (Compact Timeline)
-            ================================================================== */}
-        <div className="about-part about-timeline-part">
-          <motion.div
-            className="about-part-header"
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <span className="about-part-num">03</span>
-            <span className="about-part-label">EXPERIENCE & EDUCATION</span>
-          </motion.div>
-
-          <div className="about-timeline-wrapper">
-            {/* Animated Vertical Track Line */}
-            <motion.div
-              className="about-timeline-vertical-line"
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true, amount: 0.05 }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              style={{ originY: 0 }}
-              aria-hidden="true"
-            />
-
-            {/* Timeline Items */}
-            <motion.div
-              className="about-timeline-list"
-              variants={gridContainerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true, amount: 0.05 }}
-            >
-              {aboutMeData.timeline.map((item) => (
-                <motion.div
-                  key={item.id}
-                  className="about-timeline-node"
-                  variants={cardVariants}
-                  onMouseEnter={() => setCursorVariant('hover')}
-                  onMouseLeave={() => setCursorVariant('default')}
-                >
-                  {/* Node Marker Dot */}
-                  <div className="about-timeline-marker">
-                    <span className="marker-dot" />
-                  </div>
-
-                  {/* Node Content Container */}
-                  <div className="about-timeline-content-card">
-                    <div className="timeline-node-top">
-                      <span className="timeline-node-period">{item.period}</span>
-                      <span className="timeline-node-type">{item.type}</span>
-                    </div>
-
-                    <h4 className="timeline-node-role">{item.role}</h4>
-                    <span className="timeline-node-org">{item.organization}</span>
-                    <p className="timeline-node-desc">{item.description}</p>
-                  </div>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
