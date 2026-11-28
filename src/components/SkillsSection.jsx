@@ -1,202 +1,176 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { Code2, Terminal } from 'lucide-react';
-import TechnologyCard from './TechnologyCard';
-import { skillsCategories, skillsHeader, trainingSection } from '../data/skills';
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
+import { Cpu } from 'lucide-react';
+import { TechIcon } from './TechIcons';
+import { skillRows, skillsHeader } from '../data/skills';
 import { useCursor } from '../context/CursorContext';
 
 /**
- * Decorative Intersection Cross Symbol
- * Recreates the plus-shaped intersection detail from the design reference.
+ * SkillPill Component
+ * Compact monochrome Liquid Glass technology pill with sequential entrance,
+ * restrained scale + lift hover, brightened border, and pointer-tracked sheen.
  */
-function GridCross({ position = 'tl', delay = 0.2 }) {
+function SkillPill({ skill, variants, shouldReduceMotion }) {
+  const { setCursorVariant } = useCursor();
+  const pillRef = useRef(null);
+
+  const mouseX = useMotionValue(0.5);
+  const mouseY = useMotionValue(0.5);
+
+  const springConfig = { damping: 26, stiffness: 260 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+
+  const sheenX = useTransform(smoothX, [0, 1], ['0%', '100%']);
+  const sheenY = useTransform(smoothY, [0, 1], ['0%', '100%']);
+
+  const handleMouseMove = (e) => {
+    if (shouldReduceMotion || !pillRef.current || window.matchMedia('(pointer: coarse)').matches) {
+      return;
+    }
+    const rect = pillRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width);
+    mouseY.set((e.clientY - rect.top) / rect.height);
+  };
+
+  const handleMouseEnter = () => {
+    setCursorVariant('hover');
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0.5);
+    mouseY.set(0.5);
+    setCursorVariant('default');
+  };
+
   return (
-    <motion.span
-      className={`grid-cross grid-cross-${position}`}
-      initial={{ opacity: 0, scale: 0 }}
-      whileInView={{ opacity: 0.8, scale: 1 }}
-      viewport={{ once: false, amount: 0.2 }}
-      transition={{ duration: 0.4, delay, ease: [0.16, 1, 0.3, 1] }}
-      aria-hidden="true"
+    <motion.div
+      ref={pillRef}
+      className="skill-glass-pill"
+      variants={variants}
+      whileHover={shouldReduceMotion ? undefined : { scale: 1.05, y: -3 }}
+      transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      role="listitem"
     >
-      <svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M5 0v10M0 5h10" stroke="currentColor" strokeWidth="1.2" />
-      </svg>
-    </motion.span>
+      {/* Subtle Moving Monochrome Glass Reflection */}
+      <motion.span
+        className="skill-pill-sheen"
+        style={{
+          background: useTransform(
+            [sheenX, sheenY],
+            ([x, y]) =>
+              `radial-gradient(circle 72px at ${x} ${y}, var(--skill-pill-sheen) 0%, transparent 75%)`
+          )
+        }}
+        aria-hidden="true"
+      />
+
+      <span className="skill-pill-icon" aria-hidden="true">
+        <TechIcon name={skill.icon || skill.name} size={15} />
+      </span>
+      <span className="skill-pill-label">{skill.name}</span>
+    </motion.div>
   );
 }
 
 /**
- * SkillsSection Component (Section 02 — Part B)
- * Animated Technology Showcase Grid with large monochrome logos,
- * rectangular cells, thin dividing borders, and intersection crosses.
+ * SkillsSection Component (Section 03 — Skills)
+ * Minimal two-row animated Liquid Glass technology showcase on desktop,
+ * wrapping gracefully on tablet and mobile without horizontal overflow.
  */
 export default function SkillsSection() {
-  const { setCursorVariant } = useCursor();
+  const shouldReduceMotion = useReducedMotion();
 
-  const trainingIconMap = {
-    terminal: Terminal,
-    code: Code2
-  };
-
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.1
-      }
-    }
-  };
-
-  const trainingContainerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.08
-      }
-    }
-  };
-
-  const trainingCardVariants = {
-    hidden: { opacity: 0, y: 18, scale: 0.98 },
+  const pillVariants = {
+    hidden: shouldReduceMotion
+      ? { opacity: 1, y: 0, scale: 1 }
+      : { opacity: 0, y: 16, scale: 0.9 },
     visible: {
       opacity: 1,
       y: 0,
       scale: 1,
       transition: {
-        duration: 0.5,
+        duration: 0.45,
         ease: [0.16, 1, 0.3, 1]
       }
     }
   };
 
+  const getRowVariants = (rowIndex) => ({
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: shouldReduceMotion ? 0 : 0.045,
+        delayChildren: shouldReduceMotion ? 0 : 0.14 + rowIndex * 0.24
+      }
+    }
+  });
+
   return (
-    <div className="skills-block">
-      {/* Section Heading with Slide Reveal */}
+    <div className="skills-block skills-two-row-showcase">
+      {/* Centered Editorial Heading with Subtle Arrow Motion */}
       <motion.div
-        className="skills-heading-wrapper"
-        initial={{ opacity: 0, x: -24 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: false, amount: 0.2 }}
+        className="skills-heading-wrapper skills-centered-header"
+        initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.25 }}
         transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
       >
-        <h2 className="section-main-heading">
-          <span>{skillsHeader.heading}</span>
+        <div className="section-tag">
+          <Cpu size={13} />
+          <span>{skillsHeader.tag}</span>
+        </div>
+
+        <h2 className="section-main-heading skills-showcase-title">
+          <span>{skillsHeader.title}</span>
+          <motion.span
+            className="heading-arrow"
+            aria-hidden="true"
+            animate={
+              shouldReduceMotion
+                ? undefined
+                : { x: [0, 2.5, 0], y: [0, 2.5, 0] }
+            }
+            transition={{
+              duration: 2.8,
+              repeat: Infinity,
+              ease: 'easeInOut'
+            }}
+          >
+            {skillsHeader.arrow}
+          </motion.span>
         </h2>
-        {skillsHeader.subtitle && (
-          <p className="skills-sub-lead">{skillsHeader.subtitle}</p>
-        )}
+
+        <p className="skills-sub-lead">{skillsHeader.subtitle}</p>
       </motion.div>
 
-      {/* Categorized Technology Showcase Grids */}
-      <div className="skills-showcase-categories">
-        {skillsCategories.map((cat, catIdx) => (
-          <div key={cat.id} className="tech-category-section">
-            {/* Category Header with Title and Divider */}
-            <motion.div
-              className="tech-category-header"
-              initial={{ opacity: 0, x: -18 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: false, amount: 0.2 }}
-              transition={{ duration: 0.5, delay: catIdx * 0.08, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <div className="tech-category-title-wrap">
-                <span className="tech-category-dot" aria-hidden="true" />
-                <h3 className="tech-category-title">{cat.title}</h3>
-                <span className="tech-category-count">{cat.skills.length} Technologies</span>
-              </div>
-              <div className="tech-category-rule" />
-            </motion.div>
-
-            {/* Rectangular Grid Wrapper with Decorative Corner Crosses */}
-            <div className={`tech-grid-shell tech-grid-${cat.id}`}>
-              {/* Corner & Boundary Intersection Crosses */}
-              <GridCross position="tl" delay={0.15 + catIdx * 0.05} />
-              <GridCross position="tr" delay={0.2 + catIdx * 0.05} />
-              <GridCross position="bl" delay={0.25 + catIdx * 0.05} />
-              <GridCross position="br" delay={0.3 + catIdx * 0.05} />
-              {cat.skills.length <= 2 && (
-                <>
-                  <GridCross position="tc" delay={0.22 + catIdx * 0.05} />
-                  <GridCross position="bc" delay={0.28 + catIdx * 0.05} />
-                </>
-              )}
-
-              {/* Grid Cells */}
-              <motion.div
-                className={`tech-showcase-grid grid-cols-${cat.skills.length <= 2 ? '2' : '4'}`}
-                variants={containerVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: false, amount: 0.15 }}
-              >
-                {cat.skills.map((skill, index) => (
-                  <TechnologyCard
-                    key={skill.name}
-                    skill={skill}
-                    index={index}
-                  />
-                ))}
-              </motion.div>
-            </div>
-          </div>
+      {/* Two-Row Liquid Glass Technology Showcase */}
+      <div className="skills-rows-stack">
+        {skillRows.map((row, rowIndex) => (
+          <motion.div
+            key={row.id}
+            className="skills-pill-row"
+            variants={getRowVariants(rowIndex)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            role="list"
+            aria-label={row.label}
+          >
+            {row.items.map((skill) => (
+              <SkillPill
+                key={skill.name}
+                skill={skill}
+                variants={pillVariants}
+                shouldReduceMotion={shouldReduceMotion}
+              />
+            ))}
+          </motion.div>
         ))}
-      </div>
-
-      {/* Compact Training & Learning Area */}
-      <div className="training-learning-block">
-        <motion.div
-          className="tech-category-header"
-          initial={{ opacity: 0, x: -18 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.2 }}
-          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <div className="tech-category-title-wrap">
-            <span className="tech-category-dot" aria-hidden="true" />
-            <h3 className="tech-category-title">{trainingSection.title}</h3>
-            <span className="tech-category-count">{trainingSection.items.length} Programs</span>
-          </div>
-          <div className="tech-category-rule" />
-        </motion.div>
-
-        <motion.div
-          className="training-cards-grid"
-          variants={trainingContainerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          {trainingSection.items.map((item) => {
-            const IconComponent = trainingIconMap[item.icon] || Code2;
-            return (
-              <motion.article
-                key={item.id}
-                className="training-glass-card"
-                variants={trainingCardVariants}
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                onMouseEnter={() => setCursorVariant('hover')}
-                onMouseLeave={() => setCursorVariant('default')}
-              >
-                <div className="training-card-left">
-                  <div className="training-card-icon" aria-hidden="true">
-                    <IconComponent size={18} strokeWidth={1.8} />
-                  </div>
-                  <div className="training-card-info">
-                    <h4 className="training-card-title">{item.title}</h4>
-                    <p className="training-card-provider">{item.provider}</p>
-                  </div>
-                </div>
-                <span className="training-card-year">{item.year}</span>
-              </motion.article>
-            );
-          })}
-        </motion.div>
       </div>
     </div>
   );
