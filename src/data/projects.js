@@ -30,6 +30,32 @@ export const projectsData = [
   },
   {
     id: 2,
+    title: "Garage Management System",
+    subtitle: "Role: Backend Developer (PHP)",
+    description: "A web-based system designed to support garage operations and management.",
+    image: "/assets/projects/garage-live-demo.png",
+    imagePosition: "left center",
+    category: "Web Application",
+    filterCategory: "Web Development",
+    technologies: ["PHP", "React", "TypeScript", "Tailwind CSS", "Vite"],
+    team: [
+      { name: "E-Nat", role: "Backend Developer (PHP)" },
+      { name: "Vutteyhak", role: "Project Leader", github: "https://github.com/Vutteyhak" },
+      { name: "Alyzacute", role: "Frontend Developer (React)", github: "https://github.com/Alyzacute" },
+      { name: "Puthipanha", role: "Frontend Developer", github: "https://github.com/Puthipanha" },
+      { name: "Ann-Boy", role: "Backend Developer", github: "https://github.com/Ann-Boy" },
+      { name: "crazyphanna-max", role: "QA", github: "https://github.com/crazyphanna-max" }
+    ],
+    repositories: [
+      { label: "Frontend", url: "https://github.com/E-Nat/Garage-Management-system_Frontend" },
+      { label: "Backend", url: "https://github.com/E-Nat/Garage-Management-system_Backend" }
+    ],
+    liveUrl: "https://garagenanagement-system.netlify.app/",
+    demoLabel: "View Demo",
+    featured: false
+  },
+  {
+    id: 3,
     title: "School Management Information System",
     subtitle: "Full-Stack Web Application",
     description: "Comprehensive educational administration portal featuring student enrollment records, attendance tracking, faculty course allocation, and automated grading analytics.",
@@ -38,18 +64,6 @@ export const projectsData = [
     technologies: ["React", "JavaScript", "Spring Boot", "MySQL", "Tailwind CSS"],
     githubUrl: "https://github.com/enat-dev/school-management-system",
     liveUrl: "https://school-mis.example.com",
-    featured: true
-  },
-  {
-    id: 3,
-    title: "Automotive Garage Management System",
-    subtitle: "Enterprise Workflow Platform",
-    description: "Specialized service and repair workflow manager with real-time job queue tracking, spare parts inventory control, invoicing, and vehicle maintenance histories.",
-    image: "/assets/projects/garage-management-hero.jpg",
-    category: "Web Development",
-    technologies: ["HTML5", "CSS3", "JavaScript", "ASP.NET", "SQL Server"],
-    githubUrl: "https://github.com/enat-dev/garage-management-system",
-    liveUrl: "https://garage-system.example.com",
     featured: true
   },
   {

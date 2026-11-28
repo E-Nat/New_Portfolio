@@ -95,6 +95,28 @@ function ProjectDetailsBody({
               <Lock size={13} aria-hidden="true" />
               <span>Private Source</span>
             </span>
+          ) : project.repositories && project.repositories.length > 0 ? (
+            project.repositories.map((repo) => (
+              <motion.a
+                key={repo.label}
+                href={repo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-action-link"
+                aria-label={`View ${project.title} ${repo.label} repository on GitHub`}
+                whileHover={shouldReduceMotion || !isDesktopInteractive ? undefined : { scale: 1.03 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                onMouseEnter={() => {
+                  if (isDesktopInteractive) { setCursorVariant('hover'); setCursorText(''); }
+                }}
+                onMouseLeave={() => {
+                  if (isDesktopInteractive) { setCursorVariant('project'); setCursorText('VIEW PROJECT'); }
+                }}
+              >
+                <Github size={14} />
+                <span>{repo.label}</span>
+              </motion.a>
+            ))
           ) : (
             project.githubUrl && (
               <motion.a
@@ -314,6 +336,7 @@ export default function WarpCarousel({ projects }) {
                 src={activeProject.image}
                 alt={activeProject.title}
                 className="warp-project-img"
+                style={activeProject.imagePosition ? { objectPosition: activeProject.imagePosition } : undefined}
                 loading="lazy"
                 onError={(e) => { e.currentTarget.style.display = 'none'; }}
               />

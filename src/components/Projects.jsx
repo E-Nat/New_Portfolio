@@ -19,7 +19,7 @@ export default function Projects() {
   const filteredProjects =
     activeCategory === 'All'
       ? projectsData
-      : projectsData.filter((p) => p.category === activeCategory);
+      : projectsData.filter((p) => (p.filterCategory || p.category) === activeCategory);
 
   return (
     <section id="projects" className="warp-projects-section full-page-section">

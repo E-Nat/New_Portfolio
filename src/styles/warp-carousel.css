@@ -450,7 +450,7 @@
 .warp-actions-footer {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   flex-wrap: wrap;
 }
 
@@ -484,10 +484,10 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 38px;
-  padding: 8px 15px;
+  min-height: 36px;
+  padding: 7px 13px;
   border-radius: var(--radius-sm);
-  font-size: 0.8125rem;
+  font-size: 0.78125rem;
   font-weight: 600;
   letter-spacing: 0.02em;
   background: var(--glass-bg);
