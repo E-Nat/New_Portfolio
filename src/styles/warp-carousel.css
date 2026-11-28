@@ -176,6 +176,27 @@
   filter: grayscale(18%) contrast(1.04);
 }
 
+.warp-image-column.logo-surface,
+.warp-mobile-image.logo-surface {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.08) 0%, transparent 65%),
+    var(--bg-secondary);
+}
+
+html[data-theme="light"] .warp-image-column.logo-surface,
+html[data-theme="light"] .warp-mobile-image.logo-surface {
+  background:
+    radial-gradient(circle at 50% 48%, rgba(0, 0, 0, 0.04) 0%, transparent 65%),
+    var(--bg-secondary);
+}
+
+.warp-project-img.logo-thumbnail {
+  object-fit: contain;
+  padding: 44px;
+  box-sizing: border-box;
+  filter: grayscale(10%) contrast(1.04);
+}
+
 .warp-slide-card.active-slide:hover .warp-project-img {
   transform: scale(1.04);
   filter: grayscale(0%) contrast(1);
@@ -240,7 +261,32 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 8px;
   margin-bottom: 10px;
+}
+
+.warp-header-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.warp-projects-section .warp-status-tag {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 500;
+  line-height: 1.4;
+  min-height: 0;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  background: var(--glass-bg-hover);
+  border: 1px solid var(--glass-border);
+  padding: 2px 6px;
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
 }
 
 .warp-projects-section .warp-project-number {
@@ -766,6 +812,142 @@
   .warp-actions-footer a {
     flex: 1;
     min-width: 110px;
+  }
+}
+
+/* ==========================================================================
+   SCREENSHOT GALLERY LIGHTBOX MODAL (Monochrome Liquid Glass)
+   ========================================================================== */
+.warp-gallery-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 220;
+  background: rgba(5, 5, 6, 0.78);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+html[data-theme="light"] .warp-gallery-backdrop {
+  background: rgba(245, 245, 247, 0.82);
+}
+
+.warp-gallery-modal {
+  width: min(920px, 100%);
+  max-height: 90vh;
+  border-radius: var(--radius-xl);
+  background: var(--surface);
+  border: 1px solid var(--glass-border-hover);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.warp-gallery-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.warp-gallery-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.warp-gallery-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.warp-gallery-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.warp-gallery-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.warp-gallery-close:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.warp-gallery-viewport {
+  position: relative;
+  width: 100%;
+  background: var(--bg-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  max-height: 68vh;
+}
+
+.warp-gallery-img {
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+}
+
+.warp-gallery-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 14px 20px;
+  border-top: 1px solid var(--glass-border);
+}
+
+.warp-gallery-caption {
+  font-family: var(--font-mono);
+  font-size: 0.78125rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.warp-gallery-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .warp-gallery-backdrop {
+    padding: 12px;
+  }
+
+  .warp-gallery-footer {
+    justify-content: center;
+    text-align: center;
   }
 }
 

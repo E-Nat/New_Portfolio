@@ -56,6 +56,45 @@ export const projectsData = [
   },
   {
     id: 3,
+    title: "SrokSmart",
+    subtitle: "Role: Frontend Developer — React",
+    statusBadge: "IN DEVELOPMENT",
+    description: "A location-based public service and smart multi-modal transit platform designed to help users discover nearby public services and explore intelligent transit guidance.",
+    image: "/assets/projects/sroksmart-logo.png",
+    imageMode: "logo",
+    category: "Web Application · Smart City & Transit",
+    filterCategory: "Web Development",
+    technologies: ["React", "TypeScript", "Tailwind CSS", "Vite", "Lucide React"],
+    areasLabel: "My Responsibilities",
+    areas: [
+      "React frontend development",
+      "Responsive UI implementation",
+      "User-facing feature development",
+      "Frontend integration with backend services where implemented"
+    ],
+    team: [
+      { name: "E-Nat", role: "Frontend Developer, React" },
+      { name: "pagesamethxu-cmyk", role: "Backend Lead, Java / Spring Boot", github: "https://github.com/pagesamethxu-cmyk" },
+      { name: "panha7586-svg", role: "Backend Developer", github: "https://github.com/panha7586-svg" },
+      { name: "Sreyoun22", role: "Frontend Developer", github: "https://github.com/Sreyoun22" }
+    ],
+    isPrivateRepo: true,
+    githubUrl: null,
+    liveUrl: null,
+    gallery: [
+      {
+        src: "/assets/projects/sroksmart-welcome.png",
+        caption: "SrokSmart — Welcome & Platform Overview (EN / KH)"
+      },
+      {
+        src: "/assets/projects/sroksmart-login.png",
+        caption: "SrokSmart — Phone & OAuth Login Screen"
+      }
+    ],
+    featured: true
+  },
+  {
+    id: 4,
     title: "School Management Information System",
     subtitle: "Full-Stack Web Application",
     description: "Comprehensive educational administration portal featuring student enrollment records, attendance tracking, faculty course allocation, and automated grading analytics.",
@@ -67,7 +106,7 @@ export const projectsData = [
     featured: true
   },
   {
-    id: 4,
+    id: 5,
     title: "Vibe Tea & Craft Beverage Experience",
     subtitle: "E-Commerce & Digital Ordering Web App",
     description: "Modern web storefront with liquid-smooth interactive menus, custom sweetness/topping builders, cart checkout flows, and responsive mobile optimization.",
@@ -79,7 +118,7 @@ export const projectsData = [
     featured: false
   },
   {
-    id: 5,
+    id: 6,
     title: "Good Food Artisan Kitchen & Dining",
     subtitle: "Digital Menu & Reservation System",
     description: "High-performance restaurant web experience featuring dynamic menu management, table booking inquiries, and fast load times with minimalist aesthetic.",
@@ -91,7 +130,7 @@ export const projectsData = [
     featured: false
   },
   {
-    id: 6,
+    id: 7,
     title: "Campus Mobile Companion",
     subtitle: "Cross-Platform Mobile Application",
     description: "Native cross-platform mobile client built for high responsiveness, offline caching, push notifications, and seamless campus scheduling integration.",

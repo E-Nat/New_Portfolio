@@ -1,9 +1,95 @@
 import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight, ArrowUpRight, Lock } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowUpRight, Lock, Images, X } from 'lucide-react';
 import { Github } from './Icons';
 import { useCursor } from '../context/CursorContext';
 import '../styles/warp-carousel.css';
+
+/**
+ * Monochrome Liquid Glass Lightbox Gallery for inspecting real project screenshots.
+ */
+function ScreenshotGalleryModal({ galleryState, onClose, onPrev, onNext, shouldReduceMotion }) {
+  if (!galleryState) return null;
+  const { title, images, index } = galleryState;
+  const activeShot = images[index];
+
+  return createPortal(
+    <AnimatePresence>
+      <motion.div
+        className="warp-gallery-backdrop"
+        initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
+        transition={{ duration: 0.2 }}
+        onClick={onClose}
+        role="dialog"
+        aria-modal="true"
+        aria-label={`${title} screenshot gallery`}
+      >
+        <motion.div
+          className="warp-gallery-modal"
+          initial={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96, y: 12 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
+          exit={shouldReduceMotion ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.96, y: 12 }}
+          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <div className="warp-gallery-header">
+            <div className="warp-gallery-title-wrap">
+              <span className="warp-gallery-kicker">Project Preview Gallery</span>
+              <h4 className="warp-gallery-title">{title}</h4>
+            </div>
+            <button
+              type="button"
+              className="warp-gallery-close"
+              onClick={onClose}
+              aria-label="Close gallery"
+            >
+              <X size={18} />
+            </button>
+          </div>
+
+          <div className="warp-gallery-viewport">
+            <img
+              src={activeShot.src}
+              alt={activeShot.caption || title}
+              className="warp-gallery-img"
+            />
+          </div>
+
+          <div className="warp-gallery-footer">
+            <p className="warp-gallery-caption">{activeShot.caption}</p>
+            <div className="warp-gallery-controls">
+              <button
+                type="button"
+                className="warp-nav-btn"
+                onClick={onPrev}
+                disabled={images.length <= 1}
+                aria-label="Previous screenshot"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <span className="warp-nav-counter">
+                {String(index + 1).padStart(2, '0')} / {String(images.length).padStart(2, '0')}
+              </span>
+              <button
+                type="button"
+                className="warp-nav-btn"
+                onClick={onNext}
+                disabled={images.length <= 1}
+                aria-label="Next screenshot"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>,
+    document.body
+  );
+}
 
 /**
  * Shared editorial details body rendered inside both desktop and mobile cards.
@@ -14,7 +100,8 @@ function ProjectDetailsBody({
   shouldReduceMotion,
   isDesktopInteractive,
   setCursorVariant,
-  setCursorText
+  setCursorText,
+  onOpenGallery
 }) {
   return (
     <>
@@ -23,21 +110,28 @@ function ProjectDetailsBody({
           <span className="warp-project-number">
             #{String(index + 1).padStart(2, '0')}
           </span>
-          {project.featured && (
-            <span className="warp-featured-tag">Featured</span>
-          )}
+          <div className="warp-header-badges">
+            {project.statusBadge && (
+              <span className="warp-status-tag">{project.statusBadge}</span>
+            )}
+            {project.featured && (
+              <span className="warp-featured-tag">Featured</span>
+            )}
+          </div>
         </div>
 
         <h3 className="warp-project-title">{project.title}</h3>
         <p className="warp-project-subtitle">
-          {project.areas ? `Role: ${project.subtitle}` : project.subtitle}
+          {project.areas && !project.subtitle.startsWith('Role:')
+            ? `Role: ${project.subtitle}`
+            : project.subtitle}
         </p>
         <p className="warp-project-desc">{project.description}</p>
 
-        {/* Optional Key Project Areas */}
+        {/* Optional Key Project Areas / Responsibilities */}
         {project.areas && project.areas.length > 0 && (
           <div className="warp-areas-block">
-            <span className="warp-meta-kicker">Project Areas</span>
+            <span className="warp-meta-kicker">{project.areasLabel || 'Project Areas'}</span>
             <ul className="warp-areas-list">
               {project.areas.map((area) => (
                 <li key={area} className="warp-area-item">
@@ -160,6 +254,26 @@ function ProjectDetailsBody({
               <ArrowUpRight size={14} />
             </motion.a>
           )}
+
+          {project.gallery && project.gallery.length > 0 && (
+            <motion.button
+              type="button"
+              className="project-action-link primary"
+              onClick={() => onOpenGallery(project)}
+              aria-label={`Preview ${project.title} screenshots`}
+              whileHover={shouldReduceMotion || !isDesktopInteractive ? undefined : { scale: 1.03 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              onMouseEnter={() => {
+                if (isDesktopInteractive) { setCursorVariant('hover'); setCursorText(''); }
+              }}
+              onMouseLeave={() => {
+                if (isDesktopInteractive) { setCursorVariant('project'); setCursorText('VIEW PROJECT'); }
+              }}
+            >
+              <Images size={14} />
+              <span>Preview Gallery</span>
+            </motion.button>
+          )}
         </div>
 
         {project.demoCredit && (
@@ -180,6 +294,7 @@ export default function WarpCarousel({ projects }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [viewportMode, setViewportMode] = useState('desktop');
   const [stageHeight, setStageHeight] = useState(null);
+  const [galleryState, setGalleryState] = useState(null);
   const activeSlideRef = useRef(null);
   const { setCursorVariant, setCursorText } = useCursor();
   const shouldReduceMotion = useReducedMotion();
@@ -234,16 +349,47 @@ export default function WarpCarousel({ projects }) {
     setCurrentIndex((prev) => (prev > 0 ? prev - 1 : count - 1));
   }, [count]);
 
+  const handleOpenGallery = useCallback((project) => {
+    if (!project.gallery || project.gallery.length === 0) return;
+    setGalleryState({
+      title: project.title,
+      images: project.gallery,
+      index: 0
+    });
+  }, []);
+
+  const handleGalleryNext = useCallback(() => {
+    setGalleryState((prev) => {
+      if (!prev || prev.images.length <= 1) return prev;
+      return { ...prev, index: (prev.index + 1) % prev.images.length };
+    });
+  }, []);
+
+  const handleGalleryPrev = useCallback(() => {
+    setGalleryState((prev) => {
+      if (!prev || prev.images.length <= 1) return prev;
+      return { ...prev, index: (prev.index - 1 + prev.images.length) % prev.images.length };
+    });
+  }, []);
+
   useEffect(() => {
     const handleKeyDown = (e) => {
       const activeTag = document.activeElement?.tagName?.toLowerCase();
       if (activeTag === 'input' || activeTag === 'textarea') return;
+
+      if (galleryState) {
+        if (e.key === 'Escape') setGalleryState(null);
+        else if (e.key === 'ArrowRight') handleGalleryNext();
+        else if (e.key === 'ArrowLeft') handleGalleryPrev();
+        return;
+      }
+
       if (e.key === 'ArrowRight') handleNext();
       else if (e.key === 'ArrowLeft') handlePrev();
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [handleNext, handlePrev]);
+  }, [galleryState, handleNext, handlePrev, handleGalleryNext, handleGalleryPrev]);
 
   const handleDragEnd = (e, { offset, velocity }) => {
     const threshold = 48;
@@ -330,12 +476,12 @@ export default function WarpCarousel({ projects }) {
             exit={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -28 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="warp-mobile-image">
+            <div className={`warp-mobile-image ${activeProject.imageMode === 'logo' ? 'logo-surface' : ''}`}>
               <span className="warp-category-badge">{activeProject.category}</span>
               <img
                 src={activeProject.image}
                 alt={activeProject.title}
-                className="warp-project-img"
+                className={`warp-project-img ${activeProject.imageMode === 'logo' ? 'logo-thumbnail' : ''}`}
                 style={activeProject.imagePosition ? { objectPosition: activeProject.imagePosition } : undefined}
                 loading="lazy"
                 onError={(e) => { e.currentTarget.style.display = 'none'; }}
@@ -350,6 +496,7 @@ export default function WarpCarousel({ projects }) {
                 isDesktopInteractive={false}
                 setCursorVariant={setCursorVariant}
                 setCursorText={setCursorText}
+                onOpenGallery={handleOpenGallery}
               />
             </div>
           </motion.div>
@@ -386,6 +533,14 @@ export default function WarpCarousel({ projects }) {
         <p className="warp-drag-hint">
           {count > 1 ? 'Swipe horizontally or use arrows' : 'Filtered project view'}
         </p>
+
+        <ScreenshotGalleryModal
+          galleryState={galleryState}
+          onClose={() => setGalleryState(null)}
+          onPrev={handleGalleryPrev}
+          onNext={handleGalleryNext}
+          shouldReduceMotion={shouldReduceMotion}
+        />
       </div>
     );
   }
@@ -431,12 +586,12 @@ export default function WarpCarousel({ projects }) {
               aria-hidden={!isActive && !isSide}
             >
               <div className="warp-card-grid">
-                <div className="warp-image-column">
+                <div className={`warp-image-column ${proj.imageMode === 'logo' ? 'logo-surface' : ''}`}>
                   <span className="warp-category-badge">{proj.category}</span>
                   <img
                     src={proj.image}
                     alt={proj.title}
-                    className="warp-project-img"
+                    className={`warp-project-img ${proj.imageMode === 'logo' ? 'logo-thumbnail' : ''}`}
                     style={proj.imagePosition ? { objectPosition: proj.imagePosition } : undefined}
                     loading="lazy"
                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
@@ -451,6 +606,7 @@ export default function WarpCarousel({ projects }) {
                     isDesktopInteractive={isActive}
                     setCursorVariant={setCursorVariant}
                     setCursorText={setCursorText}
+                    onOpenGallery={handleOpenGallery}
                   />
                 </div>
               </div>
@@ -496,6 +652,14 @@ export default function WarpCarousel({ projects }) {
       <p className="warp-drag-hint">
         {count > 1 ? 'Drag, use arrow keys, or click arrows' : 'Filtered project view'}
       </p>
+
+      <ScreenshotGalleryModal
+        galleryState={galleryState}
+        onClose={() => setGalleryState(null)}
+        onPrev={handleGalleryPrev}
+        onNext={handleGalleryNext}
+        shouldReduceMotion={shouldReduceMotion}
+      />
     </div>
   );
 }
