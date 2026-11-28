@@ -59,6 +59,26 @@ export const skillsHeader = {
   subtitle: "Technologies and tools I work with across frontend, mobile, backend, and DevOps workflows."
 };
 
+export const trainingSection = {
+  title: "Training & Learning",
+  items: [
+    {
+      id: "devops-engineering",
+      title: "DevOps Engineering",
+      provider: "iSTAD Training Center",
+      year: "2025–2026",
+      icon: "terminal"
+    },
+    {
+      id: "basic-web-development",
+      title: "Basic Web Development",
+      provider: "iSTAD Training Center",
+      year: "2025",
+      icon: "code"
+    }
+  ]
+};
+
 export const personalInfo = {
   name: "E-Nat",
   fullName: "Sokny Enat",

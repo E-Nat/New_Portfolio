@@ -1,7 +1,9 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { Code2, Terminal } from 'lucide-react';
 import TechnologyCard from './TechnologyCard';
-import { skillsCategories, skillsHeader } from '../data/skills';
+import { skillsCategories, skillsHeader, trainingSection } from '../data/skills';
+import { useCursor } from '../context/CursorContext';
 
 /**
  * Decorative Intersection Cross Symbol
@@ -30,6 +32,13 @@ function GridCross({ position = 'tl', delay = 0.2 }) {
  * rectangular cells, thin dividing borders, and intersection crosses.
  */
 export default function SkillsSection() {
+  const { setCursorVariant } = useCursor();
+
+  const trainingIconMap = {
+    terminal: Terminal,
+    code: Code2
+  };
+
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -37,6 +46,30 @@ export default function SkillsSection() {
       transition: {
         staggerChildren: 0.05,
         delayChildren: 0.1
+      }
+    }
+  };
+
+  const trainingContainerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+        delayChildren: 0.08
+      }
+    }
+  };
+
+  const trainingCardVariants = {
+    hidden: { opacity: 0, y: 18, scale: 0.98 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.5,
+        ease: [0.16, 1, 0.3, 1]
       }
     }
   };
@@ -112,6 +145,58 @@ export default function SkillsSection() {
             </div>
           </div>
         ))}
+      </div>
+
+      {/* Compact Training & Learning Area */}
+      <div className="training-learning-block">
+        <motion.div
+          className="tech-category-header"
+          initial={{ opacity: 0, x: -18 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+        >
+          <div className="tech-category-title-wrap">
+            <span className="tech-category-dot" aria-hidden="true" />
+            <h3 className="tech-category-title">{trainingSection.title}</h3>
+            <span className="tech-category-count">{trainingSection.items.length} Programs</span>
+          </div>
+          <div className="tech-category-rule" />
+        </motion.div>
+
+        <motion.div
+          className="training-cards-grid"
+          variants={trainingContainerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+        >
+          {trainingSection.items.map((item) => {
+            const IconComponent = trainingIconMap[item.icon] || Code2;
+            return (
+              <motion.article
+                key={item.id}
+                className="training-glass-card"
+                variants={trainingCardVariants}
+                whileHover={{ y: -3 }}
+                transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                onMouseEnter={() => setCursorVariant('hover')}
+                onMouseLeave={() => setCursorVariant('default')}
+              >
+                <div className="training-card-left">
+                  <div className="training-card-icon" aria-hidden="true">
+                    <IconComponent size={18} strokeWidth={1.8} />
+                  </div>
+                  <div className="training-card-info">
+                    <h4 className="training-card-title">{item.title}</h4>
+                    <p className="training-card-provider">{item.provider}</p>
+                  </div>
+                </div>
+                <span className="training-card-year">{item.year}</span>
+              </motion.article>
+            );
+          })}
+        </motion.div>
       </div>
     </div>
   );
