@@ -1,20 +1,8 @@
 /* ==========================================================================
-   SECTION 03: SKILLS — EDITORIAL TABLE-OF-CONTENTS SHOWCASE
-   Asymmetric two-column composition, monochrome Liquid Glass pills,
-   clean typography, generous negative space.
+   SECTION 03: SKILLS — ANIMATED TECHNOLOGY PATHWAY
+   Alternating circular nodes, orbital monochrome logos, and scroll-drawn
+   curved SVG connector. Strictly monochrome black, white & neutral greys.
    ========================================================================== */
-
-html[data-theme="dark"] .skills-page-section {
-  --toc-pill-bg: transparent;
-  --toc-pill-hover-bg: rgba(255, 255, 255, 0.11);
-  --toc-pill-sheen: rgba(255, 255, 255, 0.16);
-}
-
-html[data-theme="light"] .skills-page-section {
-  --toc-pill-bg: transparent;
-  --toc-pill-hover-bg: rgba(17, 17, 17, 0.065);
-  --toc-pill-sheen: rgba(0, 0, 0, 0.06);
-}
 
 .about-skills-section,
 .skills-page-section {
@@ -28,7 +16,7 @@ html[data-theme="light"] .skills-page-section {
   overflow: visible;
   box-sizing: border-box;
   padding-top: calc(var(--nav-height) + 48px);
-  padding-bottom: 84px;
+  padding-bottom: 96px;
 }
 
 /* Subtle Monochrome Grid Background */
@@ -50,30 +38,31 @@ html[data-theme="light"] .skills-page-section {
   position: relative;
   z-index: 1;
   width: 100%;
+  max-width: 1060px;
   padding-top: 16px;
   padding-bottom: 16px;
 }
 
 /* ==========================================================================
-   ASYMMETRIC EDITORIAL LAYOUT (Left Heading / Right Grouped Index)
+   MAIN SECTION HEADING
    ========================================================================== */
-.skills-toc-layout {
+.skills-pathway-wrapper {
   width: 100%;
-  display: grid;
-  grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
-  gap: clamp(36px, 6vw, 88px);
-  align-items: start;
-}
-
-/* LEFT COLUMN */
-.skills-toc-left {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  padding-top: 8px;
+  align-items: center;
 }
 
-.skills-toc-kicker {
+.pathway-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 640px;
+  margin-bottom: 56px;
+}
+
+.pathway-kicker {
   display: inline-flex;
   align-items: center;
   padding: 5px 12px;
@@ -86,240 +75,468 @@ html[data-theme="light"] .skills-page-section {
   color: var(--badge-text);
   background: var(--badge-bg);
   border: 1px solid var(--badge-border);
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
-.skills-toc-heading {
-  font-size: clamp(3.15rem, 6.4vw, 5.25rem);
+.pathway-heading {
+  font-size: clamp(2.1rem, 4.8vw, 3.35rem);
   font-weight: 850;
-  letter-spacing: -0.055em;
-  line-height: 0.94;
+  letter-spacing: -0.045em;
   color: var(--text-primary);
-  margin: 0 0 22px 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.skills-toc-line {
+  line-height: 1.1;
+  margin: 0 0 14px 0;
   display: inline-flex;
-  align-items: baseline;
-  white-space: nowrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
-.skills-char-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding-bottom: 0.06em;
-  margin-bottom: -0.06em;
-}
-
-.skills-char-span {
-  display: inline-block;
-  will-change: transform, opacity;
-}
-
-.skills-arrow-mask {
-  margin-left: 0.14em;
-}
-
-.skills-toc-arrow {
+.pathway-arrow {
   display: inline-block;
   font-weight: 300;
-  font-size: 0.78em;
   color: var(--text-muted);
   will-change: transform;
 }
 
-.skills-toc-desc {
-  font-size: clamp(0.95rem, 1.5vw, 1.05rem);
-  line-height: 1.65;
+.pathway-subtitle {
+  font-size: clamp(0.95rem, 1.9vw, 1.06rem);
+  line-height: 1.6;
   color: var(--text-secondary);
-  max-width: 320px;
   margin: 0;
 }
 
-/* RIGHT COLUMN — GROUPED CATEGORIES */
-.skills-toc-right {
+/* ==========================================================================
+   CURVED SVG PATHWAY STAGE
+   ========================================================================== */
+.pathway-timeline {
+  position: relative;
   width: 100%;
+  box-sizing: border-box;
+}
+
+.pathway-svg-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.pathway-stroke-guide {
+  stroke: var(--text-muted);
+  opacity: 0.22;
+}
+
+.pathway-stroke-active {
+  stroke: var(--text-primary);
+  opacity: 0.72;
+}
+
+.pathway-anchor-dot {
+  fill: var(--text-primary);
+  opacity: 0.7;
+}
+
+/* Alternating Node Rows */
+.pathway-stages-list {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--glass-border);
+  gap: 72px;
+  width: 100%;
 }
 
-.skills-toc-group {
+.pathway-stage-row {
   display: grid;
-  grid-template-columns: 190px minmax(0, 1fr);
-  gap: 16px 24px;
-  align-items: start;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--glass-border);
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 48px;
+  width: 100%;
 }
 
-.skills-toc-group-header {
+/* Stage 01 & 03: Node on Left, Text on Right */
+.pathway-stage-row.stage-left .pathway-node-col {
+  order: 1;
+  justify-self: center;
+}
+
+.pathway-stage-row.stage-left .pathway-text-col {
+  order: 2;
+  text-align: left;
+  justify-self: start;
+}
+
+/* Stage 02 & 04: Text on Left, Node on Right */
+.pathway-stage-row.stage-right .pathway-text-col {
+  order: 1;
+  text-align: right;
+  justify-self: end;
+}
+
+.pathway-stage-row.stage-right .pathway-node-col {
+  order: 2;
+  justify-self: center;
+}
+
+/* ==========================================================================
+   CIRCULAR TECHNOLOGY NODE & ORBITAL BRAND ICONS
+   ========================================================================== */
+.pathway-orbital-box {
+  position: relative;
+  width: 214px;
+  height: 214px;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding-top: 6px;
-}
-
-.skills-toc-group-num {
-  display: inline-flex;
-  align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--badge-text);
-  background: var(--badge-bg);
-  border: 1px solid var(--badge-border);
-  border-radius: var(--radius-pill);
-  padding: 2px 8px;
   flex-shrink: 0;
 }
 
-.skills-toc-group-title {
+.pathway-orbit-ring {
+  position: absolute;
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+  border: 1px dashed var(--glass-border);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Prominent Center Monochrome Liquid Glass Circle */
+.pathway-node-circle {
+  position: relative;
+  width: 102px;
+  height: 102px;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-hover);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  overflow: hidden;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.pathway-node-circle:hover {
+  border-color: var(--text-primary);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
+}
+
+.pathway-node-inner-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+html[data-theme="light"] .pathway-node-inner-glow {
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8) 0%, transparent 65%);
+}
+
+.pathway-node-icon {
+  position: relative;
+  z-index: 1;
+  color: var(--text-primary);
+}
+
+/* Orbital Rotator & Technology Icons */
+.pathway-orbit-rotator {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pathway-orbit-anchor {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.pathway-orbit-upright {
+  position: relative;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  will-change: transform;
+}
+
+.pathway-tech-orb {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  outline: none;
+  transition:
+    color 0.22s ease,
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.pathway-tech-orb:hover,
+.pathway-tech-orb:focus-visible {
+  color: var(--text-primary);
+  background: var(--glass-bg-hover);
+  border-color: var(--text-primary);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  z-index: 10;
+}
+
+.pathway-tech-svg {
+  display: block;
+}
+
+/* Hover Tooltip Label for Orbital Icons */
+.pathway-orb-tooltip {
+  position: absolute;
+  bottom: calc(100% + 7px);
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  padding: 3px 8px;
+  border-radius: var(--radius-xs);
+  background: var(--glass-nav-bg);
+  border: 1px solid var(--glass-border-hover);
+  color: var(--text-primary);
   font-family: var(--font-mono);
-  font-size: 0.78rem;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  box-shadow: var(--glass-shadow-sm);
+}
+
+.pathway-tech-orb:hover .pathway-orb-tooltip,
+.pathway-tech-orb:focus-visible .pathway-orb-tooltip {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ==========================================================================
+   EDITORIAL CATEGORY TEXT BESIDE NODE (No Large Dashboard Cards)
+   ========================================================================== */
+.pathway-text-col {
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pathway-stage-meta {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pathway-stage-row.stage-right .pathway-stage-meta {
+  justify-content: flex-end;
+}
+
+.pathway-stage-num {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.pathway-stage-sep {
+  color: var(--text-faint);
+}
+
+.pathway-stage-title {
+  font-size: clamp(1rem, 1.8vw, 1.2rem);
+  font-weight: 750;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-primary);
   margin: 0;
   line-height: 1.3;
 }
 
-/* PILLS CLUSTER */
-.skills-toc-pills {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  align-items: center;
-}
-
-.toc-tech-pill {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 7px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--toc-pill-bg);
-  border: 1px solid var(--glass-border);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: var(--glass-highlight);
+.pathway-stage-summary {
+  font-size: 0.875rem;
+  line-height: 1.6;
   color: var(--text-secondary);
-  white-space: nowrap;
-  overflow: hidden;
-  cursor: default;
-  user-select: none;
-  -webkit-user-select: none;
-  will-change: transform, opacity;
-  transition:
-    background-color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-    color 0.24s cubic-bezier(0.16, 1, 0.3, 1),
-    box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+  margin: 0;
 }
 
-.toc-tech-pill:hover {
-  background: var(--toc-pill-hover-bg);
-  border-color: var(--glass-border-hover);
-  color: var(--text-primary);
-  box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
-}
-
-.toc-pill-sheen {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.22s ease;
-  z-index: 0;
-}
-
-.toc-tech-pill:hover .toc-pill-sheen {
-  opacity: 1;
-}
-
-.toc-pill-label {
-  position: relative;
-  z-index: 1;
-  font-size: 0.84375rem;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  line-height: 1.25;
+.pathway-tech-list {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.75;
+  color: var(--text-muted);
+  margin: 2px 0 0 0;
 }
 
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
-   Tablet (768px - 1023px): Reduced heading, balanced two columns
-   Mobile (<= 767px): Heading on top, grouped pills below
+   Tablet (681px - 960px): Smaller nodes & preserved curved pathway
+   Mobile (<= 680px): Vertical linear pathway, zero overlap
    ========================================================================== */
 @media (max-width: 1023px) {
   .skills-page-section {
-    padding-top: calc(var(--nav-height-mobile) + 28px);
-    padding-bottom: 64px;
-  }
-
-  .skills-toc-layout {
-    grid-template-columns: minmax(210px, 0.72fr) minmax(0, 1.28fr);
-    gap: 28px;
-  }
-
-  .skills-toc-heading {
-    font-size: clamp(2.5rem, 5.8vw, 3.6rem);
-    margin-bottom: 16px;
-  }
-
-  .skills-toc-group {
-    grid-template-columns: 1fr;
-    gap: 12px;
-    padding: 16px 0;
-  }
-
-  .skills-toc-group-header {
-    padding-top: 0;
+    align-items: flex-start;
+    padding-top: calc(var(--nav-height-mobile) + 48px) !important;
+    padding-bottom: 72px;
   }
 }
 
-@media (max-width: 767px) {
-  .skills-toc-layout {
-    grid-template-columns: 1fr;
+@media (max-width: 1120px) and (min-width: 681px) {
+  .skills-page-container {
+    padding-left: 36px;
+    padding-right: 52px;
+  }
+}
+
+@media (max-width: 960px) {
+  .skills-page-section {
+    padding-top: calc(var(--nav-height-mobile) + 44px);
+    padding-bottom: 72px;
+  }
+
+  .pathway-header {
+    margin-bottom: 42px;
+  }
+
+  .pathway-stages-list {
+    gap: 56px;
+  }
+
+  .pathway-stage-row {
     gap: 28px;
   }
 
-  .skills-toc-left {
-    padding-top: 0;
+  .pathway-orbital-box {
+    width: 184px;
+    height: 184px;
   }
 
-  .skills-toc-kicker {
-    margin-bottom: 14px;
+  .pathway-orbit-ring {
+    width: 146px;
+    height: 146px;
   }
 
-  .skills-toc-heading {
-    font-size: clamp(2.65rem, 11vw, 3.5rem);
-    margin-bottom: 14px;
+  .pathway-node-circle {
+    width: 86px;
+    height: 86px;
   }
 
-  .skills-toc-desc {
+  .pathway-tech-orb {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+@media (max-width: 680px) {
+  .pathway-header {
+    margin-bottom: 36px;
+  }
+
+  .pathway-heading {
+    font-size: clamp(1.75rem, 7.5vw, 2.3rem);
+  }
+
+  .pathway-stages-list {
+    gap: 44px;
+  }
+
+  /* Vertical pathway layout on mobile: node on left, text beside it so connector never crosses text */
+  .pathway-stage-row,
+  .pathway-stage-row.stage-left,
+  .pathway-stage-row.stage-right {
+    grid-template-columns: 136px minmax(0, 1fr);
+    gap: 16px;
+    align-items: center;
+  }
+
+  .pathway-stage-row.stage-left .pathway-node-col,
+  .pathway-stage-row.stage-right .pathway-node-col {
+    order: 1;
+    justify-self: center;
+  }
+
+  .pathway-stage-row.stage-left .pathway-text-col,
+  .pathway-stage-row.stage-right .pathway-text-col {
+    order: 2;
+    text-align: left;
+    justify-self: start;
     max-width: 100%;
-    font-size: 0.9375rem;
   }
 
-  .skills-toc-group {
-    padding: 16px 0;
+  .pathway-stage-row.stage-right .pathway-stage-meta {
+    justify-content: flex-start;
   }
 
-  .toc-tech-pill {
-    padding: 8px 13px;
-    min-height: 36px;
+  .pathway-orbital-box {
+    width: 136px;
+    height: 136px;
   }
 
-  .toc-pill-label {
-    font-size: 0.8125rem;
+  .pathway-orbit-ring {
+    width: 110px;
+    height: 110px;
+  }
+
+  .pathway-node-circle {
+    width: 66px;
+    height: 66px;
+  }
+
+  .pathway-tech-orb {
+    width: 24px;
+    height: 24px;
+  }
+
+  .pathway-stage-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+
+  .pathway-stage-sep {
+    display: none;
+  }
+
+  .pathway-stage-title {
+    font-size: 0.875rem;
+    letter-spacing: 0.03em;
+  }
+
+  .pathway-stage-num {
+    font-size: 0.7rem;
+  }
+
+  .pathway-stage-summary {
+    font-size: 0.8rem;
+    line-height: 1.5;
+  }
+
+  .pathway-tech-list {
+    font-size: 0.72rem;
+    line-height: 1.65;
   }
 }
 
@@ -327,10 +544,11 @@ html[data-theme="light"] .skills-page-section {
    REDUCED MOTION ACCESSIBILITY
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .skills-char-span,
-  .skills-toc-arrow,
-  .toc-tech-pill,
-  .toc-pill-sheen {
+  .pathway-arrow,
+  .pathway-orbit-rotator,
+  .pathway-orbit-upright,
+  .pathway-tech-orb,
+  .pathway-node-circle {
     animation: none !important;
     transition: none !important;
     transform: none !important;

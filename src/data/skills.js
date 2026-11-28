@@ -2,53 +2,74 @@
  * Skills & Personal Data Configuration
  */
 
-export const skillsEditorial = {
-  indexTag: "03 / Index",
-  lines: ["TECH", "STACK"],
+export const skillsPathway = {
+  tag: "03 // Pathway",
+  title: "MY TECH JOURNEY",
   arrow: "↘",
-  description: "Technologies and tools I use to build digital experiences.",
-  groups: [
+  subtitle: "Technologies and tools I use to build digital experiences.",
+  stages: [
     {
       id: "frontend",
       number: "01",
-      title: "Frontend",
-      items: ["HTML5", "CSS3", "JavaScript", "React", "Tailwind CSS"]
+      title: "Frontend Development",
+      side: "left",
+      centerIcon: "layout",
+      summary: "Crafting responsive interfaces, interactive motion systems, and component-driven UI.",
+      technologies: [
+        { name: "HTML5", icon: "html5" },
+        { name: "CSS3", icon: "css3" },
+        { name: "JavaScript", icon: "javascript" },
+        { name: "React", icon: "react" },
+        { name: "Tailwind CSS", icon: "tailwindcss" }
+      ]
     },
     {
       id: "mobile",
       number: "02",
-      title: "Mobile",
-      items: ["Flutter", "Dart"]
+      title: "Mobile Development",
+      side: "right",
+      centerIcon: "smartphone",
+      summary: "Building cross-platform mobile applications with clean layout consistency.",
+      technologies: [
+        { name: "Flutter", icon: "flutter" },
+        { name: "Dart", icon: "dart" }
+      ]
     },
     {
       id: "backend",
       number: "03",
-      title: "Backend",
-      items: ["Java", "Spring Boot", "C#", ".NET", "ASP.NET Core"]
-    },
-    {
-      id: "database",
-      number: "04",
-      title: "Database",
-      items: ["SQL Server", "Entity Framework Core"]
+      title: "Backend & Database",
+      side: "left",
+      centerIcon: "database",
+      summary: "Engineering structured APIs, domain logic, and relational persistence layers.",
+      technologies: [
+        { name: "Java", icon: "java" },
+        { name: "Spring Boot", icon: "springboot" },
+        { name: "C#", icon: "csharp" },
+        { name: ".NET", icon: "dotnet" },
+        { name: "ASP.NET Core", icon: "aspnetcore" },
+        { name: "SQL Server", icon: "sqlserver" },
+        { name: "Entity Framework Core", icon: "efcore" }
+      ]
     },
     {
       id: "devops",
-      number: "05",
+      number: "04",
       title: "DevOps & Tools",
-      items: [
-        "Docker",
-        "Jenkins",
-        "Kubernetes",
-        "Ansible",
-        "Linux",
-        "Git",
-        "GitHub",
-        "SonarQube",
-        "Nexus",
-        "Nginx",
-        "Postman",
-        "Figma"
+      side: "right",
+      centerIcon: "terminal",
+      summary: "Containerization, CI/CD automation, infrastructure provisioning, and quality tooling.",
+      technologies: [
+        { name: "Docker", icon: "docker" },
+        { name: "Jenkins", icon: "jenkins" },
+        { name: "Kubernetes", icon: "kubernetes" },
+        { name: "Ansible", icon: "ansible" },
+        { name: "Linux", icon: "linux" },
+        { name: "Git", icon: "git" },
+        { name: "GitHub", icon: "github" },
+        { name: "SonarQube", icon: "sonarqube" },
+        { name: "Nexus", icon: "nexus" },
+        { name: "Nginx", icon: "nginx" }
       ]
     }
   ]
