@@ -20,6 +20,18 @@ export default function Navbar({ activeSection, onNavigate }) {
     { label: 'Contact', href: '#contact', id: 'contact' },
   ];
 
+  // Prevent background scroll when mobile drawer is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [mobileMenuOpen]);
+
   // Close mobile drawer on escape
   useEffect(() => {
     const handleKeyDown = (e) => {

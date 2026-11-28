@@ -1,15 +1,10 @@
 /* ==========================================================================
-   WHY ME / EXPERIENCE SECTION STYLES
-   Slide layout, liquid glass cards, timeline highlights
+   WHY ME / EXPERIENCE SECTION STYLES — FULLY RESPONSIVE
    ========================================================================== */
 
 .experience-section {
   position: relative;
   width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 80px 0;
   box-sizing: border-box;
 }
 
@@ -18,25 +13,26 @@
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 24px;
+  box-sizing: border-box;
 }
 
 .experience-grid {
   display: grid;
   grid-template-columns: 1.15fr 0.85fr;
-  gap: 40px;
+  gap: 36px;
   align-items: center;
-  margin-top: 36px;
+  margin-top: 32px;
 }
 
 /* 4 Pillars Grid */
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
+  gap: 18px;
 }
 
 .pillar-card {
-  padding: 24px;
+  padding: 22px 20px;
   border-radius: var(--radius-lg);
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -45,7 +41,7 @@
   box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
   transition: all var(--transition-normal);
 }
 
@@ -57,8 +53,8 @@
 }
 
 .pillar-icon-box {
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-sm);
   background: var(--glass-bg-active);
   border: 1px solid var(--glass-border);
@@ -69,7 +65,7 @@
 }
 
 .pillar-title {
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: -0.01em;
   color: var(--text-primary);
@@ -83,7 +79,7 @@
 
 /* Timeline / Milestones Panel */
 .experience-timeline-panel {
-  padding: 32px 28px;
+  padding: 28px 24px;
   border-radius: var(--radius-lg);
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -92,11 +88,11 @@
   box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
 }
 
 .timeline-panel-title {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
   color: var(--text-primary);
   display: flex;
@@ -109,32 +105,31 @@
 .timeline-items {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 18px;
 }
 
 .timeline-item {
   position: relative;
-  padding-left: 20px;
+  padding-left: 18px;
   border-left: 2px solid var(--glass-border-hover);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 
 .timeline-item::before {
   content: '';
   position: absolute;
-  left: -6px;
-  top: 4px;
-  width: 10px;
-  height: 10px;
+  left: -5px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: var(--text-primary);
-  box-shadow: 0 0 8px var(--glass-border-hover);
 }
 
 .timeline-role {
-  font-size: 0.95rem;
+  font-size: 0.925rem;
   font-weight: 700;
   color: var(--text-primary);
 }
@@ -162,17 +157,21 @@
 @media (max-width: 992px) {
   .experience-grid {
     grid-template-columns: 1fr;
-    gap: 32px;
+    gap: 28px;
   }
 }
 
 @media (max-width: 640px) {
-  .pillars-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+  .experience-container {
+    padding: 0 16px;
   }
 
-  .experience-section {
-    padding: 60px 0;
+  .pillars-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .experience-timeline-panel {
+    padding: 20px 16px;
   }
 }

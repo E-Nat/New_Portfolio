@@ -1,11 +1,12 @@
 /* ==========================================================================
-   FLOATING TRANSLUCENT GLASS NAVIGATION BAR
-   Centered navigation, no logo, no personal name in navbar, theme toggle on right.
+   FLOATING TRANSLUCENT GLASS NAVIGATION BAR — FULLY RESPONSIVE
+   Centered navigation on desktop, clean hamburger menu on mobile,
+   accessible theme toggle on the right, minimum 44px touch targets.
    ========================================================================== */
 
 .navbar-wrapper {
   position: fixed;
-  top: 20px;
+  top: 18px;
   left: 0;
   right: 0;
   z-index: 100;
@@ -13,7 +14,7 @@
   justify-content: center;
   align-items: center;
   padding: 0 16px;
-  pointer-events: none; /* Let background clicks pass through empty sides */
+  pointer-events: none;
 }
 
 .navbar-pill {
@@ -21,14 +22,14 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px;
+  padding: 6px 10px;
   border-radius: var(--radius-pill);
   background: var(--glass-nav-bg);
   border: 1px solid var(--glass-border);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
-  transition: all var(--transition-normal);
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
   max-width: 100%;
 }
 
@@ -36,7 +37,7 @@
   border-color: var(--glass-border-hover);
 }
 
-/* Nav items list */
+/* Nav items list (Desktop) */
 .nav-links {
   display: flex;
   align-items: center;
@@ -50,11 +51,13 @@
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--text-secondary);
   text-decoration: none;
   padding: 8px 16px;
+  min-height: 38px;
   border-radius: var(--radius-pill);
   transition: all var(--transition-fast);
   cursor: pointer;
@@ -81,13 +84,15 @@
   margin: 0 4px;
 }
 
-/* Theme Toggle Button */
+/* Theme Toggle Button (Desktop & Mobile) */
 .theme-toggle-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
   border-radius: 50%;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
@@ -97,6 +102,7 @@
   outline: none;
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .theme-toggle-btn:hover {
@@ -110,23 +116,32 @@
   outline-offset: 2px;
 }
 
-/* Mobile Toggle Hamburger */
+/* Mobile Toggle Hamburger Button */
 .mobile-menu-btn {
   display: none;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
+  width: 44px;
+  height: 44px;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
   border-radius: 50%;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
   color: var(--text-primary);
   cursor: pointer;
   transition: all var(--transition-fast);
+  -webkit-tap-highlight-color: transparent;
 }
 
 .mobile-menu-btn:hover {
   background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.mobile-menu-btn:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 2px;
 }
 
 /* Mobile Drawer / Overlay */
@@ -134,9 +149,12 @@
   display: none;
 }
 
-@media (max-width: 768px) {
+/* ==========================================================================
+   TABLET & MOBILE BREAKPOINTS (<= 860px)
+   ========================================================================== */
+@media (max-width: 860px) {
   .navbar-wrapper {
-    top: 14px;
+    top: 12px;
     padding: 0 12px;
   }
 
@@ -152,7 +170,12 @@
     display: inline-flex;
   }
 
-  /* Mobile Dropdown Menu */
+  .navbar-pill {
+    padding: 4px 6px;
+    gap: 6px;
+  }
+
+  /* Backdrop Blur Overlay */
   .mobile-menu-overlay {
     display: block;
     position: fixed;
@@ -160,11 +183,10 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     z-index: 98;
-    pointer-events: auto;
     opacity: 0;
     pointer-events: none;
     transition: opacity var(--transition-normal);
@@ -175,23 +197,26 @@
     pointer-events: auto;
   }
 
+  /* Mobile Frosted Glass Drawer */
   .mobile-drawer {
     position: fixed;
-    top: 80px;
-    left: 16px;
-    right: 16px;
-    padding: 20px;
+    top: 72px;
+    left: 14px;
+    right: 14px;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 16px;
     border-radius: var(--radius-xl);
     background: var(--glass-nav-bg);
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(24px);
-    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--glass-border-hover);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
     box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
     z-index: 99;
     display: flex;
     flex-direction: column;
     gap: 8px;
-    transform: translateY(-16px) scale(0.98);
+    transform: translateY(-16px) scale(0.97);
     opacity: 0;
     pointer-events: none;
     transition: all var(--transition-normal);
@@ -205,8 +230,17 @@
 
   .mobile-drawer .nav-link {
     width: 100%;
-    padding: 12px 18px;
-    font-size: 1rem;
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 1.05rem;
+    font-weight: 600;
     border-radius: var(--radius-md);
+    justify-content: flex-start;
+  }
+
+  .mobile-drawer .nav-link.active {
+    background: var(--glass-bg-active);
+    color: var(--text-primary);
+    border: 1px solid var(--glass-border);
   }
 }
