@@ -1,6 +1,6 @@
-# E-Nat — 3D Animated Liquid Glass Developer Portfolio
+# E-Nat — Personal Developer Portfolio
 
-> Premium personal developer portfolio built with **React + Vite**, **Motion for React (`motion/react`)**, and a strict monochrome **Liquid Glass** aesthetic. Features cinematic entrance animations, interactive custom cursor & spotlight, mouse parallax, full-page scrolling, and a **Cinematic 3D Warp Carousel** in the Projects section.
+> Premium personal developer portfolio built with **React + Vite**, **Motion for React (`motion/react`)**, and a strict monochrome **Liquid Glass** aesthetic. Features full-page presentation scrolling, cinematic entrance animations, interactive custom cursor & spotlight, mouse parallax, 3D Warp Carousel projects, and a full-screen **Editorial Contact Section** with floating portrait and animated SVG curve.
 
 ---
 
@@ -11,42 +11,23 @@
   - **Light Mode**: Pure white background (`#FFFFFF`), solid black typography (`#000000`), subtle translucent glass layers, and thin neutral borders.
   - **Dark Mode**: Obsidian background (`#050505`), crisp white typography (`#FFFFFF`), and soft grey glass reflections.
   - **Anti-FOUC Initialization**: Persists in `localStorage` (`enat_portfolio_theme`) and respects `prefers-color-scheme`.
-- **Liquid Glass Aesthetics**: `backdrop-filter: blur(16px - 28px)`, delicate inner highlights (`box-shadow: inset 0 1px 1px ...`), ambient monochrome floating fluid background, and interactive 3D folder tilt.
+- **Liquid Glass Aesthetics**: `backdrop-filter: blur(16px - 28px)`, delicate inner highlights (`box-shadow: inset 0 1px 1px ...`), ambient monochrome floating fluid background, and interactive 3D card physics.
 
 ---
 
-## 🌀 Cinematic 3D Warp Carousel (Section 03 — Projects)
+## 🎯 5 Presentation Sections
 
-Adapted from the WarpCarousel 3D ring principles:
-- **Realistic 3D Depth**: Depth retreat using `translateZ(-260px)`, 3D perspective Y-axis rotation (`rotateY(-28deg)` / `28deg`), and scaling transitions.
-- **Fluid Transition Flow**:
-  - The active card is centered, fully sharp, prominent, and interactive.
-  - Adjacent cards peek from the 3D wings in realistic perspective without cluttering the screen.
-  - On navigation, the current card swings backward into depth while the approaching card rotates toward the viewer and smoothly scales up to center.
-- **Multimodal Interaction**:
-  - **Previous / Next Buttons**: Monochrome circular glass buttons with spring feedback.
-  - **Mouse Drag**: Natural drag physics on desktop with velocity and momentum settling.
-  - **Touch Swipe**: Responsive swipe gesture on mobile and tablets.
-  - **Keyboard Navigation**: Press `ArrowLeft` or `ArrowRight` to transition projects.
-  - **Direct Peeking Click**: Clicking a partially visible side card instantly brings it to center.
-- **Editorial Project Card Layout**: Screenshot showcase with category tag, project counter (`#01`, `#02`, etc.), large title, subtitle, full description, tech stack tags, and direct `Code` & `Demo` action buttons.
-
----
-
-## ✨ Advanced Animation & Interactive Systems
-
-1. **Interactive Custom Cursor & Spotlight (Desktop)**:
-   - Sharp inner dot and spring-following outer ring.
-   - Morphs into an interactive badge reading **`VIEW PROJECT`** when hovering over project cards.
-   - Soft circular spotlight illuminating the monochrome layers.
-2. **Cinematic Hero Opening & Mouse Parallax**:
-   - Masked letter-by-letter reveal for `"Hi, I'm E-Nat."`.
-   - Content and 3D portfolio folder shift in opposing directions based on cursor position.
-   - Primary CTA button (`View My Work`) with expanding monochrome fill and sliding arrow swap.
-3. **Vertical Rolling Text Navigation**:
-   - Nav items roll vertically on hover and feature a floating glass indicator (`layoutId="activeNavIndicator"`).
-4. **Full-Page Presentation Slides**:
-   - 5 presentation slides (`Home`, `About & Skills`, `Projects`, `Why Me`, `Contact`) with controlled scroll snapping on desktop and natural scrolling on mobile.
+1. **Home (`#home`)**: Hero introduction with letter-by-letter masked heading entrance, 3D floating folder, and mouse parallax.
+2. **About Me & My Skills (`#about` / `#skills`)**: Slide-in heading, progressive paragraph reveal, and circular monochrome glass tech icons across 4 categories (Frontend, Mobile, Backend, DevOps).
+3. **Featured Projects (`#projects`)**: 3D Warp perspective carousel with translateZ depth recession, 3D Y-axis rotation, drag/touch gestures, and category filters.
+4. **Why Me / Experience (`#why-me`)**: 4 Value Pillars (*Clean Architecture & UI*, *Modern Frontend Engineering*, *DevOps & Practical Tooling*, *High Ownership & Teamwork*) and student-developer milestone timeline.
+5. **Section 05 — Final Contact (`#contact`)**:
+   - **Main Heading**: `"Let's Build Something."` with staggered line reveals.
+   - **Editorial Narrative**: Introduction reflecting 4th-year CSE student status and open job/internship availability.
+   - **Vertical Contact List**: Email, GitHub, LinkedIn, and Resume/CV with hover translation (`x: 8px`), icon scale, and diagonal arrow transition.
+   - **Floating 3D Portrait Frame**: Profile photo in a thin-bordered glass frame with dynamic 3D tilt tracking cursor position.
+   - **Animated SVG Curved Line**: Decorative path drawing smoothly across the lower section toward the portrait frame.
+   - **Final Minimal Footer**: Copyright `© 2026 E-Nat.`, `Designed & Developed by E-Nat.`, and smooth `Back to Top` button.
 
 ---
 
