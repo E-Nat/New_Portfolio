@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { motion } from 'motion/react';
+import { motion, AnimatePresence } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 import { useCursor } from '../context/CursorContext';
@@ -7,8 +7,8 @@ import '../styles/navbar.css';
 
 /**
  * Navbar Component
- * Floating translucent glass navigation bar with vertical text roll on hover,
- * animated layoutId active indicator, and accessible theme toggle on right.
+ * Single, clean, centered floating Liquid Glass navigation bar.
+ * Mobile drawer is only mounted when hamburger menu is toggled open.
  */
 export default function Navbar({ activeSection, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -34,7 +34,7 @@ export default function Navbar({ activeSection, onNavigate }) {
     };
   }, [mobileMenuOpen]);
 
-  // Close mobile drawer on escape
+  // Close mobile drawer on escape key
   useEffect(() => {
     const handleKeyDown = (e) => {
       if (e.key === 'Escape' && mobileMenuOpen) {
@@ -59,6 +59,7 @@ export default function Navbar({ activeSection, onNavigate }) {
 
   return (
     <>
+      {/* Primary Floating Centered Liquid Glass Navigation Bar */}
       <header className="navbar-wrapper">
         <nav className="navbar-pill" aria-label="Main Navigation">
           {/* Centered Navigation Links (Desktop) */}
@@ -79,7 +80,7 @@ export default function Navbar({ activeSection, onNavigate }) {
                     onMouseLeave={() => setCursorVariant('default')}
                     aria-current={isActive ? 'page' : undefined}
                   >
-                    {/* Animated LayoutId Glass Indicator */}
+                    {/* Animated LayoutId Glass Pill */}
                     {isActive && (
                       <motion.div
                         layoutId="activeNavIndicator"
@@ -124,32 +125,48 @@ export default function Navbar({ activeSection, onNavigate }) {
         </nav>
       </header>
 
-      {/* Mobile Drawer Overlay */}
-      <div
-        className={`mobile-menu-overlay ${mobileMenuOpen ? 'open' : ''}`}
-        onClick={() => setMobileMenuOpen(false)}
-        aria-hidden="true"
-      />
-
-      {/* Mobile Drawer Menu */}
-      <div className={`mobile-drawer ${mobileMenuOpen ? 'open' : ''}`} role="dialog" aria-modal="true">
-        {navItems.map((item) => {
-          const isActive = activeSection === item.id;
-          return (
-            <a
-              key={item.href}
-              href={item.href}
-              className={`nav-link ${isActive ? 'active' : ''}`}
-              onClick={(e) => {
-                e.preventDefault();
-                handleNavClick(item.href, item.id);
-              }}
+      {/* Mobile Drawer & Overlay — Only mounted when menu is toggled open */}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <>
+            <motion.div
+              className="mobile-menu-overlay open"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setMobileMenuOpen(false)}
+              aria-hidden="true"
+            />
+            <motion.div
+              className="mobile-drawer open"
+              initial={{ opacity: 0, y: -20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -20, scale: 0.96 }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+              role="dialog"
+              aria-modal="true"
             >
-              {item.label}
-            </a>
-          );
-        })}
-      </div>
+              {navItems.map((item) => {
+                const isActive = activeSection === item.id;
+                return (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    className={`nav-link ${isActive ? 'active' : ''}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.href, item.id);
+                    }}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })}
+            </motion.div>
+          </>
+        )}
+      </AnimatePresence>
     </>
   );
 }

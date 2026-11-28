@@ -184,8 +184,12 @@
   outline-offset: 2px;
 }
 
-/* Mobile Drawer / Overlay */
+/* Mobile Drawer / Overlay (Hidden by default on desktop) */
 .mobile-menu-overlay {
+  display: none;
+}
+
+.mobile-drawer {
   display: none;
 }
 
