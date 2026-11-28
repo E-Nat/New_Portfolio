@@ -1,0 +1,117 @@
+/* ==========================================================================
+   CUSTOM MONOCHROME CURSOR & INTERACTIVE SPOTLIGHT
+   ========================================================================== */
+
+/* Cursor Dot */
+.cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--text-primary);
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+
+/* Cursor Ring */
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--text-primary);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1), 
+              height 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background-color 0.25s ease,
+              border-color 0.25s ease;
+  will-change: transform;
+}
+
+/* Hover over clickable elements */
+.cursor-ring.cursor-hover {
+  width: 52px;
+  height: 52px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border-color: var(--text-primary);
+}
+
+html[data-theme="light"] .cursor-ring.cursor-hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Project Card Hover (Badge with "VIEW PROJECT") */
+.cursor-ring.cursor-project {
+  width: 120px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background-color: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg-primary);
+}
+
+.cursor-project-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--bg-primary);
+  white-space: nowrap;
+}
+
+/* Soft Ambient Mouse Spotlight */
+.mouse-spotlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  will-change: transform;
+  mix-blend-mode: screen;
+  transition: opacity 0.4s ease;
+}
+
+html[data-theme="dark"] .mouse-spotlight {
+  background: radial-gradient(
+    circle 300px at center,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0.015) 40%,
+    transparent 70%
+  );
+}
+
+html[data-theme="light"] .mouse-spotlight {
+  background: radial-gradient(
+    circle 300px at center,
+    rgba(0, 0, 0, 0.03) 0%,
+    rgba(0, 0, 0, 0.01) 40%,
+    transparent 70%
+  );
+  mix-blend-mode: multiply;
+}
+
+/* Hide custom cursor on touch screens and mobile */
+@media (pointer: coarse), (max-width: 1023px) {
+  .cursor-dot,
+  .cursor-ring,
+  .mouse-spotlight {
+    display: none !important;
+  }
+}

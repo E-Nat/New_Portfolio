@@ -1,17 +1,49 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, Mail, Sparkles, GraduationCap, Briefcase } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
 import FolderVisual from './FolderVisual';
 import { personalInfo } from '../data/skills';
+import { useCursor } from '../context/CursorContext';
 import '../styles/hero.css';
 
 /**
  * Hero Component (Section 1 — Home)
- * Features word-by-word heading reveal, staggered badge animations,
- * floating glass folder, and smooth CTA button interactions.
+ * Cinematic letter-by-letter masked heading entrance,
+ * mouse-tracking parallax, expanding button fill, and sliding arrow swap.
  */
 export default function Hero() {
+  const { setCursorVariant } = useCursor();
+
+  // Mouse tracking parallax
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { damping: 32, stiffness: 220 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+
+  const contentParallaxX = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const contentParallaxY = useTransform(smoothY, [-0.5, 0.5], [-10, 10]);
+
+  const folderParallaxX = useTransform(smoothX, [-0.5, 0.5], [14, -14]);
+  const folderParallaxY = useTransform(smoothY, [-0.5, 0.5], [14, -14]);
+
+  const handleMouseMove = (e) => {
+    // Only apply on non-touch devices
+    if (window.matchMedia('(pointer: coarse)').matches) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   const scrollToProjects = (e) => {
     e.preventDefault();
     const target = document.getElementById('projects');
@@ -20,85 +52,103 @@ export default function Hero() {
     }
   };
 
-  // Splitting heading into words for word-by-word reveal
-  const headingWords = personalInfo.headline.split(' ');
+  // Letter-by-letter animation variants
+  const headingText = personalInfo.headline; // "Hi, I'm E-Nat."
+  const words = headingText.split(' ');
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
+  const letterVariants = {
+    hidden: { y: '120%', opacity: 0 },
+    visible: (i) => ({
+      y: '0%',
       opacity: 1,
       transition: {
-        staggerChildren: 0.1,
-        delayChildren: 0.15
-      }
-    }
-  };
-
-  const wordVariants = {
-    hidden: { opacity: 0, y: 20, filter: 'blur(4px)' },
-    visible: {
-      opacity: 1,
-      y: 0,
-      filter: 'blur(0px)',
-      transition: {
-        duration: 0.5,
+        duration: 0.55,
+        delay: 0.15 + i * 0.035,
         ease: [0.16, 1, 0.3, 1]
       }
-    }
+    })
   };
 
-  const itemVariants = {
+  const fadeInVariant = (delay = 0) => ({
     hidden: { opacity: 0, y: 16 },
     visible: {
       opacity: 1,
       y: 0,
       transition: {
         duration: 0.6,
+        delay,
         ease: [0.16, 1, 0.3, 1]
       }
     }
-  };
+  });
+
+  let globalCharIndex = 0;
 
   return (
-    <section id="home" className="hero-section full-page-section">
+    <section
+      id="home"
+      className="hero-section full-page-section"
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+    >
       <div className="container">
         <div className="hero-grid">
-          {/* Left Column: Personal Introduction */}
+          {/* Left Column: Personal Introduction with Parallax */}
           <motion.div
             className="hero-content"
-            variants={containerVariants}
+            style={{ x: contentParallaxX, y: contentParallaxY }}
             initial="hidden"
-            whileInView="visible"
-            viewport={{ once: false, amount: 0.3 }}
+            animate="visible"
           >
-            {/* Small Glass Badge */}
-            <motion.div variants={itemVariants} className="hero-badge-wrapper">
+            {/* 1. Small Glass Badge */}
+            <motion.div
+              variants={fadeInVariant(0.05)}
+              className="hero-badge-wrapper"
+              onMouseEnter={() => setCursorVariant('hover')}
+              onMouseLeave={() => setCursorVariant('default')}
+            >
               <div className="hero-badge">
                 <Sparkles size={14} />
                 <span>{personalInfo.roleBadge}</span>
               </div>
             </motion.div>
 
-            {/* Main Heading — Revealed Word by Word */}
-            <motion.h1 className="hero-title" aria-label={personalInfo.headline}>
-              {headingWords.map((word, idx) => (
-                <motion.span
-                  key={idx}
-                  variants={wordVariants}
-                  style={{ display: 'inline-block', marginRight: '0.28em' }}
+            {/* 2. Main Heading: Letter-by-Letter Masked Reveal */}
+            <h1 className="hero-title" aria-label={headingText}>
+              {words.map((word, wIdx) => (
+                <span
+                  key={wIdx}
+                  style={{ display: 'inline-block', whiteSpace: 'nowrap', marginRight: '0.25em' }}
                 >
-                  {word}
-                </motion.span>
+                  {Array.from(word).map((char) => {
+                    const charIdx = globalCharIndex++;
+                    return (
+                      <span
+                        key={charIdx}
+                        className="letter-mask"
+                        style={{ display: 'inline-block', overflow: 'hidden', verticalAlign: 'top' }}
+                      >
+                        <motion.span
+                          custom={charIdx}
+                          variants={letterVariants}
+                          style={{ display: 'inline-block' }}
+                        >
+                          {char}
+                        </motion.span>
+                      </span>
+                    );
+                  })}
+                </span>
               ))}
-            </motion.h1>
+            </h1>
 
-            {/* Subtitle — Fades in Smoothly */}
-            <motion.p variants={itemVariants} className="hero-subtitle">
+            {/* 3. Subtitle: Reveals after heading */}
+            <motion.p variants={fadeInVariant(0.4)} className="hero-subtitle">
               {personalInfo.subtitle}
             </motion.p>
 
-            {/* Status Badges Group */}
-            <motion.div variants={itemVariants} className="hero-status-group">
+            {/* 4. Status Badges Group */}
+            <motion.div variants={fadeInVariant(0.5)} className="hero-status-group">
               <div className="hero-status-pill">
                 <GraduationCap size={15} />
                 <span>{personalInfo.statusBadges[0]}</span>
@@ -110,26 +160,28 @@ export default function Hero() {
               </div>
             </motion.div>
 
-            {/* Interest Statement */}
-            <motion.div variants={itemVariants} className="hero-interest">
+            {/* 5. Interest Statement */}
+            <motion.div variants={fadeInVariant(0.6)} className="hero-interest">
               <span>Main Focus:</span>
               <span className="hero-interest-accent">{personalInfo.interest}</span>
             </motion.div>
 
-            {/* Action CTA & Socials */}
-            <motion.div variants={itemVariants} className="hero-actions">
-              {/* Primary button: "View My Work →" */}
-              <motion.a
+            {/* 6 & 7. Action CTA & Socials Area */}
+            <motion.div variants={fadeInVariant(0.7)} className="hero-actions">
+              {/* Primary button: Expanding fill with sliding arrow swap */}
+              <a
                 href="#projects"
                 onClick={scrollToProjects}
-                className="btn btn-primary hero-btn"
-                whileHover={{ scale: 1.03, y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.2 }}
+                className="btn btn-primary hero-btn hero-btn-animated"
+                onMouseEnter={() => setCursorVariant('hover')}
+                onMouseLeave={() => setCursorVariant('default')}
               >
-                <span>View My Work</span>
-                <ArrowRight size={17} />
-              </motion.a>
+                <span className="btn-text">View My Work</span>
+                <span className="btn-arrow-wrapper" aria-hidden="true">
+                  <ArrowRight size={17} className="btn-arrow-1" />
+                  <ArrowRight size={17} className="btn-arrow-2" />
+                </span>
+              </a>
 
               {/* Social Links */}
               <div className="hero-socials" aria-label="Social Profiles">
@@ -140,8 +192,10 @@ export default function Hero() {
                   className="social-icon-btn"
                   aria-label="GitHub Profile"
                   title="GitHub"
-                  whileHover={{ y: -3, scale: 1.05 }}
+                  whileHover={{ y: -3, scale: 1.08 }}
                   whileTap={{ scale: 0.95 }}
+                  onMouseEnter={() => setCursorVariant('hover')}
+                  onMouseLeave={() => setCursorVariant('default')}
                 >
                   <Github size={18} />
                 </motion.a>
@@ -153,8 +207,10 @@ export default function Hero() {
                   className="social-icon-btn"
                   aria-label="LinkedIn Profile"
                   title="LinkedIn"
-                  whileHover={{ y: -3, scale: 1.05 }}
+                  whileHover={{ y: -3, scale: 1.08 }}
                   whileTap={{ scale: 0.95 }}
+                  onMouseEnter={() => setCursorVariant('hover')}
+                  onMouseLeave={() => setCursorVariant('default')}
                 >
                   <Linkedin size={18} />
                 </motion.a>
@@ -164,8 +220,10 @@ export default function Hero() {
                   className="social-icon-btn"
                   aria-label="Email Me"
                   title="Send Email"
-                  whileHover={{ y: -3, scale: 1.05 }}
+                  whileHover={{ y: -3, scale: 1.08 }}
                   whileTap={{ scale: 0.95 }}
+                  onMouseEnter={() => setCursorVariant('hover')}
+                  onMouseLeave={() => setCursorVariant('default')}
                 >
                   <Mail size={18} />
                 </motion.a>
@@ -173,13 +231,13 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Liquid Glass Portfolio Folder */}
+          {/* 8. Right Column: Liquid Glass Portfolio Folder with 3D Parallax */}
           <motion.div
             className="hero-visual"
-            initial={{ opacity: 0, scale: 0.92, filter: 'blur(8px)' }}
-            whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
-            viewport={{ once: false, amount: 0.3 }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            style={{ x: folderParallaxX, y: folderParallaxY }}
+            initial={{ opacity: 0, scale: 0.9, rotateX: 10, filter: 'blur(8px)' }}
+            animate={{ opacity: 1, scale: 1, rotateX: 0, filter: 'blur(0px)' }}
+            transition={{ duration: 0.9, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
           >
             <FolderVisual />
           </motion.div>

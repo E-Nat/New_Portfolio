@@ -1,33 +1,53 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ExternalLink } from 'lucide-react';
+import React, { useState, useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { ExternalLink, ArrowUpRight } from 'lucide-react';
 import { Github } from './Icons';
+import { useCursor } from '../context/CursorContext';
 import '../styles/sections.css';
 
 /**
  * ProjectCard Component
- * Reusable card with subtle 3D tilt on hover, smooth image scale transitions,
- * staggered technology tags, and monochrome liquid-glass styling.
+ * Features realistic 3D perspective tilt, custom cursor "VIEW PROJECT" trigger,
+ * image scale transitions, and diagonal arrow hover animation.
  */
 export default function ProjectCard({ project, index = 0 }) {
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const { setCursorVariant, setCursorText } = useCursor();
+  const cardRef = useRef(null);
+
+  // Mouse tilt motion values
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { damping: 24, stiffness: 260 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [8, -8]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-8, 8]);
 
   const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    setTilt({
-      x: -(y / rect.height) * 8,
-      y: (x / rect.width) * 8
-    });
+    if (!cardRef.current || window.matchMedia('(pointer: coarse)').matches) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handleMouseEnter = () => {
+    setCursorVariant('project');
+    setCursorText('VIEW PROJECT');
   };
 
   const handleMouseLeave = () => {
-    setTilt({ x: 0, y: 0 });
+    mouseX.set(0);
+    mouseY.set(0);
+    setCursorVariant('default');
+    setCursorText('');
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 32, filter: 'blur(6px)' },
+    hidden: { opacity: 0, y: 30, filter: 'blur(4px)' },
     visible: {
       opacity: 1,
       y: 0,
@@ -45,8 +65,8 @@ export default function ProjectCard({ project, index = 0 }) {
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.05,
-        delayChildren: 0.2
+        staggerChildren: 0.04,
+        delayChildren: 0.15
       }
     }
   };
@@ -58,16 +78,19 @@ export default function ProjectCard({ project, index = 0 }) {
 
   return (
     <motion.article
+      ref={cardRef}
       className="project-card"
       variants={cardVariants}
       onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
-      animate={{
-        rotateX: tilt.x,
-        rotateY: tilt.y
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 1000
       }}
-      transition={{ type: 'spring', stiffness: 300, damping: 25 }}
       whileHover={{ y: -6 }}
+      transition={{ duration: 0.2 }}
     >
       {/* Thumbnail with overlay & category tag */}
       <div className="project-thumbnail-wrapper">
@@ -87,7 +110,13 @@ export default function ProjectCard({ project, index = 0 }) {
 
       {/* Card Content */}
       <div className="project-card-body">
-        <h3 className="project-title">{project.title}</h3>
+        <motion.h3
+          className="project-title"
+          whileHover={{ x: 2 }}
+          transition={{ duration: 0.2 }}
+        >
+          {project.title}
+        </motion.h3>
         <p className="project-subtitle">{project.subtitle}</p>
         <p className="project-description">{project.description}</p>
 
@@ -116,6 +145,14 @@ export default function ProjectCard({ project, index = 0 }) {
             aria-label={`View source code for ${project.title} on GitHub`}
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.96 }}
+            onMouseEnter={() => {
+              setCursorVariant('hover');
+              setCursorText('');
+            }}
+            onMouseLeave={() => {
+              setCursorVariant('project');
+              setCursorText('VIEW PROJECT');
+            }}
           >
             <Github size={15} />
             <span>Code</span>
@@ -130,9 +167,23 @@ export default function ProjectCard({ project, index = 0 }) {
               aria-label={`View live demo for ${project.title}`}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.96 }}
+              onMouseEnter={() => {
+                setCursorVariant('hover');
+                setCursorText('');
+              }}
+              onMouseLeave={() => {
+                setCursorVariant('project');
+                setCursorText('VIEW PROJECT');
+              }}
             >
               <span>Demo</span>
-              <ExternalLink size={14} />
+              <motion.span
+                whileHover={{ x: 2, y: -2 }}
+                transition={{ duration: 0.2 }}
+                style={{ display: 'inline-flex' }}
+              >
+                <ArrowUpRight size={14} />
+              </motion.span>
             </motion.a>
           )}
         </div>

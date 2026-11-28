@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Layers } from 'lucide-react';
 import ProjectCard from './ProjectCard';
 import { projectsData, projectCategories } from '../data/projects';
+import { useCursor } from '../context/CursorContext';
 import '../styles/sections.css';
 
 /**

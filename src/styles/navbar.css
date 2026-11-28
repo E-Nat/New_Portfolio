@@ -59,21 +59,61 @@
   padding: 8px 16px;
   min-height: 38px;
   border-radius: var(--radius-pill);
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast);
   cursor: pointer;
   white-space: nowrap;
+  z-index: 1;
 }
 
 .nav-link:hover {
   color: var(--text-primary);
-  background: var(--glass-bg-hover);
 }
 
 .nav-link.active {
   color: var(--text-primary);
+}
+
+/* Animated Glass Pill behind active nav item */
+.nav-active-glass-pill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: var(--radius-pill);
   background: var(--glass-bg-active);
-  box-shadow: var(--glass-highlight);
   border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Vertical Text Roll on Hover */
+.nav-roll-wrapper {
+  display: inline-block;
+  overflow: hidden;
+  height: 1.25em;
+  line-height: 1.25em;
+  position: relative;
+}
+
+.nav-roll-inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-link:hover .nav-roll-inner {
+  transform: translateY(-50%);
+}
+
+.nav-roll-item {
+  display: block;
+  white-space: nowrap;
+}
+
+.nav-roll-item.clone {
+  color: var(--text-primary);
 }
 
 /* Divider inside navbar */

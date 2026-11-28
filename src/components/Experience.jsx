@@ -1,7 +1,8 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { Layout, Code2, Cpu, Users, Award, Briefcase, GraduationCap } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Layout, Code2, Cpu, Users, Briefcase } from 'lucide-react';
 import { experienceData } from '../data/experience';
+import { useCursor } from '../context/CursorContext';
 import '../styles/experience.css';
 
 /**
@@ -9,6 +10,8 @@ import '../styles/experience.css';
  * Highlights core engineering strengths and timeline achievements.
  */
 export default function Experience() {
+  const { setCursorVariant } = useCursor();
+
   const getPillarIcon = (icon) => {
     switch (icon) {
       case 'layout':
@@ -81,6 +84,8 @@ export default function Experience() {
                 className="pillar-card"
                 variants={itemVariants}
                 whileHover={{ y: -4, transition: { duration: 0.2 } }}
+                onMouseEnter={() => setCursorVariant('hover')}
+                onMouseLeave={() => setCursorVariant('default')}
               >
                 <div className="pillar-icon-box">
                   {getPillarIcon(pillar.icon)}

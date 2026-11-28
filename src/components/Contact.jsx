@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import { Mail, Send, MessageSquare, Check, AlertCircle } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
 import { personalInfo } from '../data/skills';
+import { useCursor } from '../context/CursorContext';
 import Footer from './Footer';
 import '../styles/sections.css';
 
@@ -11,6 +12,7 @@ import '../styles/sections.css';
  * Staggered contact cards, interactive message form, and smooth footer.
  */
 export default function Contact() {
+  const { setCursorVariant } = useCursor();
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -106,6 +108,8 @@ export default function Contact() {
               variants={cardVariants}
               whileHover={{ x: 6 }}
               whileTap={{ scale: 0.98 }}
+              onMouseEnter={() => setCursorVariant('hover')}
+              onMouseLeave={() => setCursorVariant('default')}
             >
               <div className="contact-card-icon">
                 <Mail size={20} />
@@ -249,6 +253,8 @@ export default function Contact() {
                 style={{ alignSelf: 'flex-start', marginTop: '6px' }}
                 whileHover={{ scale: 1.03, y: -2 }}
                 whileTap={{ scale: 0.98 }}
+                onMouseEnter={() => setCursorVariant('hover')}
+                onMouseLeave={() => setCursorVariant('default')}
               >
                 <span>{status.submitting ? 'Sending...' : 'Send Message'}</span>
                 <Send size={15} />

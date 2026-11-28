@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'framer-motion';
+import { motion } from 'motion/react';
 import SkillsSection from './SkillsSection';
 import { aboutMeContent } from '../data/skills';
 import '../styles/about-skills.css';

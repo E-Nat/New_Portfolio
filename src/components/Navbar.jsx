@@ -1,16 +1,18 @@
 import React, { useState, useEffect } from 'react';
+import { motion } from 'motion/react';
 import { Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
+import { useCursor } from '../context/CursorContext';
 import '../styles/navbar.css';
 
 /**
  * Navbar Component
- * Floating translucent glass navigation bar with centered items and theme toggle on right.
- * Preserves exact requested navigation items: Home, About, Projects, Skills, Contact.
- * Strictly NO logo and NO name in navbar.
+ * Floating translucent glass navigation bar with vertical text roll on hover,
+ * animated layoutId active indicator, and accessible theme toggle on right.
  */
 export default function Navbar({ activeSection, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { setCursorVariant } = useCursor();
 
   const navItems = [
     { label: 'Home', href: '#home', id: 'home' },
@@ -62,11 +64,10 @@ export default function Navbar({ activeSection, onNavigate }) {
           {/* Centered Navigation Links (Desktop) */}
           <ul className="nav-links">
             {navItems.map((item) => {
-              // Highlight active based on activeSection
               const isActive = activeSection === item.id || 
                 (item.id === 'about' && activeSection === 'skills');
               return (
-                <li key={item.href}>
+                <li key={item.href} style={{ position: 'relative' }}>
                   <a
                     href={item.href}
                     className={`nav-link ${isActive ? 'active' : ''}`}
@@ -74,9 +75,26 @@ export default function Navbar({ activeSection, onNavigate }) {
                       e.preventDefault();
                       handleNavClick(item.href, item.id);
                     }}
+                    onMouseEnter={() => setCursorVariant('hover')}
+                    onMouseLeave={() => setCursorVariant('default')}
                     aria-current={isActive ? 'page' : undefined}
                   >
-                    {item.label}
+                    {/* Animated LayoutId Glass Indicator */}
+                    {isActive && (
+                      <motion.div
+                        layoutId="activeNavIndicator"
+                        className="nav-active-glass-pill"
+                        transition={{ type: 'spring', stiffness: 400, damping: 32 }}
+                      />
+                    )}
+
+                    {/* Vertical Rolling Text on Hover */}
+                    <span className="nav-roll-wrapper">
+                      <span className="nav-roll-inner">
+                        <span className="nav-roll-item primary">{item.label}</span>
+                        <span className="nav-roll-item clone">{item.label}</span>
+                      </span>
+                    </span>
                   </a>
                 </li>
               );
@@ -86,7 +104,12 @@ export default function Navbar({ activeSection, onNavigate }) {
           <div className="nav-divider" />
 
           {/* Theme Toggle Button */}
-          <ThemeToggle />
+          <div
+            onMouseEnter={() => setCursorVariant('hover')}
+            onMouseLeave={() => setCursorVariant('default')}
+          >
+            <ThemeToggle />
+          </div>
 
           {/* Mobile Menu Toggle Button */}
           <button
