@@ -129,7 +129,9 @@ function ProjectDetailsBody({
             ? `Role: ${project.subtitle}`
             : project.subtitle}
         </p>
-        <p className="warp-project-desc">{project.description}</p>
+        {project.description && (
+          <p className="warp-project-desc">{project.description}</p>
+        )}
 
         {/* Optional Key Project Areas / Responsibilities */}
         {project.areas && project.areas.length > 0 && (

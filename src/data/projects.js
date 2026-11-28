@@ -114,6 +114,45 @@ export const projectsData = [
   },
   {
     id: 6,
+    title: "Web-i-Chi",
+    subtitle: "Web Design",
+    image: "/assets/projects/web-i-chi.png",
+    imagePosition: "62% center",
+    category: "Web Design",
+    technologies: ["Angular"],
+    githubUrl: null,
+    liveUrl: "https://web-i-chi.vercel.app/#/",
+    demoLabel: "Demo",
+    featured: false
+  },
+  {
+    id: 7,
+    title: "Vibe Drink",
+    subtitle: "Web Design",
+    image: "/assets/projects/vibe-drink.png",
+    imagePosition: "72% center",
+    category: "Web Design",
+    technologies: ["React"],
+    githubUrl: null,
+    liveUrl: "https://vibedrink.netlify.app/",
+    demoLabel: "Demo",
+    featured: false
+  },
+  {
+    id: 8,
+    title: "Nexus Animation",
+    subtitle: "Web Design",
+    image: "/assets/projects/nexus-animation.png",
+    imagePosition: "center center",
+    category: "Web Design",
+    technologies: ["Angular"],
+    githubUrl: null,
+    liveUrl: "https://nexusanimation.netlify.app/",
+    demoLabel: "Demo",
+    featured: false
+  },
+  {
+    id: 9,
     title: "Vibe Tea & Craft Beverage Experience",
     subtitle: "E-Commerce & Digital Ordering Web App",
     description: "Modern web storefront with liquid-smooth interactive menus, custom sweetness/topping builders, cart checkout flows, and responsive mobile optimization.",
@@ -125,7 +164,7 @@ export const projectsData = [
     featured: false
   },
   {
-    id: 7,
+    id: 10,
     title: "Good Food Artisan Kitchen & Dining",
     subtitle: "Digital Menu & Reservation System",
     description: "High-performance restaurant web experience featuring dynamic menu management, table booking inquiries, and fast load times with minimalist aesthetic.",
@@ -137,7 +176,7 @@ export const projectsData = [
     featured: false
   },
   {
-    id: 8,
+    id: 11,
     title: "Campus Mobile Companion",
     subtitle: "Cross-Platform Mobile Application",
     description: "Native cross-platform mobile client built for high responsiveness, offline caching, push notifications, and seamless campus scheduling integration.",
@@ -150,4 +189,4 @@ export const projectsData = [
   }
 ];
 
-export const projectCategories = ["All", "Web Development", "Mobile"];
+export const projectCategories = ["All", "Web Development", "Web Design", "Mobile"];
