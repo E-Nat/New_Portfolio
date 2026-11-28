@@ -1,14 +1,31 @@
 export const projectsData = [
   {
     id: 1,
-    title: "GenLink KH — Campus & Youth Platform",
-    subtitle: "Lead Domain & Frontend Engineer",
-    description: "An interactive university and campus community platform connecting students through real-time updates, forum discussions, stories, and event discovery.",
-    image: "/assets/projects/good-food-hero.png",
-    category: "Web Development",
-    technologies: ["React", "JavaScript", "Tailwind CSS", "REST API", "Git"],
-    githubUrl: "https://github.com/enat-dev/genlink-kh",
-    liveUrl: "https://genlink-kh.example.com",
+    title: "GenLink KH — Youth Community Platform",
+    subtitle: "Frontend Developer",
+    description: "A platform designed for Cambodian youth, bringing together jobs, events and community features in one digital experience.",
+    image: "/assets/projects/genlink-kh-hero.png",
+    imagePosition: "72% center",
+    category: "Mobile",
+    technologies: ["Flutter", "Java", "Spring Boot", "PostgreSQL", "Liquibase", "Docker"],
+    areas: [
+      "Flutter mobile application",
+      "RESTful backend services",
+      "PostgreSQL data management",
+      "Database versioning with Liquibase",
+      "Docker-based development environment"
+    ],
+    team: [
+      { name: "E-Nat", role: "Frontend Developer" },
+      { name: "TommyBoizzz", role: "Project Leader", github: "https://github.com/TommmyBoizzz" },
+      { name: "RenMakara", role: "Full-Stack Developer", github: "https://github.com/RenMakara" },
+      { name: "rabengbek", role: "Figma Designer", github: "https://github.com/rabengbek" }
+    ],
+    isPrivateRepo: true,
+    githubUrl: null,
+    liveUrl: "https://genlink-admin.vercel.app/admin",
+    demoLabel: "View Admin Demo",
+    demoCredit: "Admin web demo · Credit: RenMakara",
     featured: true
   },
   {

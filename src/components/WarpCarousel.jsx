@@ -1,9 +1,152 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
 import { motion, AnimatePresence, useReducedMotion } from 'motion/react';
-import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowUpRight, Lock } from 'lucide-react';
 import { Github } from './Icons';
 import { useCursor } from '../context/CursorContext';
 import '../styles/warp-carousel.css';
+
+/**
+ * Shared editorial details body rendered inside both desktop and mobile cards.
+ */
+function ProjectDetailsBody({
+  project,
+  index,
+  shouldReduceMotion,
+  isDesktopInteractive,
+  setCursorVariant,
+  setCursorText
+}) {
+  return (
+    <>
+      <div className="warp-content-top">
+        <div className="warp-content-header">
+          <span className="warp-project-number">
+            #{String(index + 1).padStart(2, '0')}
+          </span>
+          {project.featured && (
+            <span className="warp-featured-tag">Featured</span>
+          )}
+        </div>
+
+        <h3 className="warp-project-title">{project.title}</h3>
+        <p className="warp-project-subtitle">
+          {project.areas ? `Role: ${project.subtitle}` : project.subtitle}
+        </p>
+        <p className="warp-project-desc">{project.description}</p>
+
+        {/* Optional Key Project Areas */}
+        {project.areas && project.areas.length > 0 && (
+          <div className="warp-areas-block">
+            <span className="warp-meta-kicker">Project Areas</span>
+            <ul className="warp-areas-list">
+              {project.areas.map((area) => (
+                <li key={area} className="warp-area-item">
+                  {area}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        {/* Technology Stack Tags */}
+        <div className="warp-tags-wrapper">
+          {project.technologies.map((tech) => (
+            <span key={tech} className="warp-tech-pill">{tech}</span>
+          ))}
+        </div>
+
+        {/* Optional Team Credits */}
+        {project.team && project.team.length > 0 && (
+          <div className="warp-team-block">
+            <span className="warp-meta-kicker">Team Credits</span>
+            <div className="warp-team-list">
+              {project.team.map((member) => (
+                <div key={member.name} className="warp-team-member">
+                  {member.github ? (
+                    <a
+                      href={member.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="warp-team-link"
+                      aria-label={`${member.name} GitHub profile`}
+                    >
+                      <span>{member.name}</span>
+                      <ArrowUpRight size={10} aria-hidden="true" />
+                    </a>
+                  ) : (
+                    <span className="warp-team-name">{member.name}</span>
+                  )}
+                  <span className="warp-team-role">— {member.role}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Actions Footer */}
+      <div className="warp-actions-block">
+        <div className="warp-actions-footer">
+          {project.isPrivateRepo ? (
+            <span
+              className="project-private-badge"
+              title="Source code is private and restricted"
+            >
+              <Lock size={13} aria-hidden="true" />
+              <span>Private Source</span>
+            </span>
+          ) : (
+            project.githubUrl && (
+              <motion.a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="project-action-link"
+                aria-label={`View ${project.title} source code on GitHub`}
+                whileHover={shouldReduceMotion || !isDesktopInteractive ? undefined : { scale: 1.03 }}
+                whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+                onMouseEnter={() => {
+                  if (isDesktopInteractive) { setCursorVariant('hover'); setCursorText(''); }
+                }}
+                onMouseLeave={() => {
+                  if (isDesktopInteractive) { setCursorVariant('project'); setCursorText('VIEW PROJECT'); }
+                }}
+              >
+                <Github size={15} />
+                <span>Code</span>
+              </motion.a>
+            )
+          )}
+
+          {project.liveUrl && (
+            <motion.a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="project-action-link primary"
+              aria-label={project.demoLabel ? `${project.demoLabel} for ${project.title}` : `View ${project.title} live demo`}
+              whileHover={shouldReduceMotion || !isDesktopInteractive ? undefined : { scale: 1.03 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
+              onMouseEnter={() => {
+                if (isDesktopInteractive) { setCursorVariant('hover'); setCursorText(''); }
+              }}
+              onMouseLeave={() => {
+                if (isDesktopInteractive) { setCursorVariant('project'); setCursorText('VIEW PROJECT'); }
+              }}
+            >
+              <span>{project.demoLabel || 'Demo'}</span>
+              <ArrowUpRight size={14} />
+            </motion.a>
+          )}
+        </div>
+
+        {project.demoCredit && (
+          <p className="warp-demo-credit">{project.demoCredit}</p>
+        )}
+      </div>
+    </>
+  );
+}
 
 /**
  * WarpCarousel Component
@@ -14,6 +157,8 @@ import '../styles/warp-carousel.css';
 export default function WarpCarousel({ projects }) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [viewportMode, setViewportMode] = useState('desktop');
+  const [stageHeight, setStageHeight] = useState(null);
+  const activeSlideRef = useRef(null);
   const { setCursorVariant, setCursorText } = useCursor();
   const shouldReduceMotion = useReducedMotion();
 
@@ -35,6 +180,27 @@ export default function WarpCarousel({ projects }) {
   useEffect(() => {
     setCurrentIndex(0);
   }, [count]);
+
+  // Keep stage height dynamically synced to the active slide so controls never overlap or clip
+  useLayoutEffect(() => {
+    if (viewportMode === 'mobile') return;
+    const el = activeSlideRef.current;
+    if (!el) return;
+
+    const syncHeight = () => {
+      const h = el.offsetHeight;
+      if (h > 0) setStageHeight(h + 8);
+    };
+    syncHeight();
+
+    const ro = new ResizeObserver(syncHeight);
+    ro.observe(el);
+    window.addEventListener('resize', syncHeight);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener('resize', syncHeight);
+    };
+  }, [safeIndex, viewportMode, count]);
 
   const handleNext = useCallback(() => {
     if (count <= 1) return;
@@ -63,7 +229,6 @@ export default function WarpCarousel({ projects }) {
     else if (offset.x > threshold || velocity.x > 320) handlePrev();
   };
 
-  // Compute 3D slide positions (neighbor previews shown cleanly on >= 1200px only)
   const getCardProps = (index) => {
     if (index === safeIndex) {
       return {
@@ -143,7 +308,6 @@ export default function WarpCarousel({ projects }) {
             exit={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -28 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
-            {/* Top: Project Image */}
             <div className="warp-mobile-image">
               <span className="warp-category-badge">{activeProject.category}</span>
               <img
@@ -155,56 +319,19 @@ export default function WarpCarousel({ projects }) {
               />
             </div>
 
-            {/* Bottom: Opaque Content Panel */}
             <div className="warp-mobile-content">
-              <div className="warp-content-header">
-                <span className="warp-project-number">
-                  #{String(safeIndex + 1).padStart(2, '0')}
-                </span>
-                {activeProject.featured && (
-                  <span className="warp-featured-tag">Featured</span>
-                )}
-              </div>
-
-              <h3 className="warp-project-title">{activeProject.title}</h3>
-              <p className="warp-project-subtitle">{activeProject.subtitle}</p>
-              <p className="warp-project-desc">{activeProject.description}</p>
-
-              <div className="warp-tags-wrapper">
-                {activeProject.technologies.map((tech) => (
-                  <span key={tech} className="warp-tech-pill">{tech}</span>
-                ))}
-              </div>
-
-              <div className="warp-actions-footer">
-                <a
-                  href={activeProject.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="project-action-link"
-                  aria-label={`View ${activeProject.title} source code on GitHub`}
-                >
-                  <Github size={15} />
-                  <span>Code</span>
-                </a>
-                {activeProject.liveUrl && (
-                  <a
-                    href={activeProject.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="project-action-link primary"
-                    aria-label={`View ${activeProject.title} live demo`}
-                  >
-                    <span>Demo</span>
-                    <ArrowUpRight size={14} />
-                  </a>
-                )}
-              </div>
+              <ProjectDetailsBody
+                project={activeProject}
+                index={safeIndex}
+                shouldReduceMotion={shouldReduceMotion}
+                isDesktopInteractive={false}
+                setCursorVariant={setCursorVariant}
+                setCursorText={setCursorText}
+              />
             </div>
           </motion.div>
         </AnimatePresence>
 
-        {/* Navigation Controls */}
         <div className="warp-controls-row">
           <motion.button
             type="button"
@@ -245,6 +372,7 @@ export default function WarpCarousel({ projects }) {
     <div className="warp-carousel-wrapper">
       <motion.div
         className="warp-carousel-stage"
+        style={stageHeight ? { height: `${stageHeight}px` } : undefined}
         drag={count > 1 && !shouldReduceMotion ? 'x' : false}
         dragConstraints={{ left: 0, right: 0 }}
         dragElastic={0.18}
@@ -256,6 +384,7 @@ export default function WarpCarousel({ projects }) {
           return (
             <motion.div
               key={proj.id}
+              ref={isActive ? activeSlideRef : undefined}
               className={`warp-slide-card ${isActive ? 'active-slide' : ''} ${isSide ? 'side-slide' : ''}`}
               animate={{
                 x,
@@ -279,74 +408,27 @@ export default function WarpCarousel({ projects }) {
               aria-hidden={!isActive && !isSide}
             >
               <div className="warp-card-grid">
-                {/* Left: Clean Image Panel */}
                 <div className="warp-image-column">
                   <span className="warp-category-badge">{proj.category}</span>
                   <img
                     src={proj.image}
                     alt={proj.title}
                     className="warp-project-img"
+                    style={proj.imagePosition ? { objectPosition: proj.imagePosition } : undefined}
                     loading="lazy"
                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                   />
                 </div>
 
-                {/* Right: Opaque Editorial Details Panel */}
                 <div className="warp-content-column">
-                  <div className="warp-content-top">
-                    <div className="warp-content-header">
-                      <span className="warp-project-number">
-                        #{String(idx + 1).padStart(2, '0')}
-                      </span>
-                      {proj.featured && (
-                        <span className="warp-featured-tag">Featured</span>
-                      )}
-                    </div>
-
-                    <h3 className="warp-project-title">{proj.title}</h3>
-                    <p className="warp-project-subtitle">{proj.subtitle}</p>
-                    <p className="warp-project-desc">{proj.description}</p>
-
-                    <div className="warp-tags-wrapper">
-                      {proj.technologies.map((tech) => (
-                        <span key={tech} className="warp-tech-pill">{tech}</span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="warp-actions-footer">
-                    <motion.a
-                      href={proj.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="project-action-link"
-                      aria-label={`View ${proj.title} source code on GitHub`}
-                      whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
-                      whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                      onMouseEnter={() => { setCursorVariant('hover'); setCursorText(''); }}
-                      onMouseLeave={() => { setCursorVariant('project'); setCursorText('VIEW PROJECT'); }}
-                    >
-                      <Github size={15} />
-                      <span>Code</span>
-                    </motion.a>
-
-                    {proj.liveUrl && (
-                      <motion.a
-                        href={proj.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="project-action-link primary"
-                        aria-label={`View ${proj.title} live demo`}
-                        whileHover={shouldReduceMotion ? undefined : { scale: 1.03 }}
-                        whileTap={shouldReduceMotion ? undefined : { scale: 0.97 }}
-                        onMouseEnter={() => { setCursorVariant('hover'); setCursorText(''); }}
-                        onMouseLeave={() => { setCursorVariant('project'); setCursorText('VIEW PROJECT'); }}
-                      >
-                        <span>Demo</span>
-                        <ArrowUpRight size={14} />
-                      </motion.a>
-                    )}
-                  </div>
+                  <ProjectDetailsBody
+                    project={proj}
+                    index={idx}
+                    shouldReduceMotion={shouldReduceMotion}
+                    isDesktopInteractive={isActive}
+                    setCursorVariant={setCursorVariant}
+                    setCursorText={setCursorText}
+                  />
                 </div>
               </div>
             </motion.div>
@@ -354,7 +436,6 @@ export default function WarpCarousel({ projects }) {
         })}
       </motion.div>
 
-      {/* Navigation Controls */}
       <div className="warp-controls-row">
         <motion.button
           type="button"
