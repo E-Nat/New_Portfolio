@@ -42,7 +42,7 @@ export default function SkillsSection() {
   };
 
   return (
-    <div id="skills" className="skills-block">
+    <div className="skills-block">
       {/* Section Heading with Slide Reveal */}
       <motion.div
         className="skills-heading-wrapper"

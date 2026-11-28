@@ -4,10 +4,10 @@ import Navbar from './components/Navbar';
 import ScrollProgressIndicator from './components/ScrollProgressIndicator';
 import CustomCursor from './components/CustomCursor';
 import Hero from './components/Hero';
-import AboutSection from './components/AboutSection';
+import AboutMe from './components/AboutMe';
+import Skills from './components/Skills';
 import Education from './components/Education';
 import Projects from './components/Projects';
-import Experience from './components/Experience';
 import Contact from './components/Contact';
 import { CursorProvider } from './context/CursorContext';
 import { useFullPageScroll } from './hooks/useFullPageScroll';
@@ -40,17 +40,17 @@ function App() {
           {/* Section 1: Home */}
           <Hero />
 
-          {/* Section 2: About Me & My Skills */}
-          <AboutSection />
+          {/* Section 2: About Me (Consolidated Intro, Strengths & Timeline) */}
+          <AboutMe />
 
-          {/* Section 3: Education */}
+          {/* Section 3: Technical Skills */}
+          <Skills />
+
+          {/* Section 4: Education */}
           <Education />
 
-          {/* Section 4: Featured Projects */}
+          {/* Section 5: Featured Projects */}
           <Projects />
-
-          {/* Section 5: Why Me / Experience */}
-          <Experience />
 
           {/* Section 6: Contact & Footer */}
           <Contact />

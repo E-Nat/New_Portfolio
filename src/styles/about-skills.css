@@ -2,7 +2,8 @@
    SECTION 2: ABOUT ME & MY SKILLS — FULLY RESPONSIVE
    ========================================================================== */
 
-.about-skills-section {
+.about-skills-section,
+.skills-page-section {
   position: relative;
   width: 100%;
   min-height: 100vh;
@@ -30,7 +31,8 @@
   z-index: 0;
 }
 
-.about-skills-container {
+.about-skills-container,
+.skills-page-container {
   position: relative;
   z-index: 1;
   width: 100%;
