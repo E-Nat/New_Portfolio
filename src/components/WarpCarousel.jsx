@@ -1,14 +1,15 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ChevronLeft, ChevronRight, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { Github } from './Icons';
 import { useCursor } from '../context/CursorContext';
 import '../styles/warp-carousel.css';
 
 /**
  * WarpCarousel Component
- * Advanced 3D Warp perspective carousel with Y-axis rotation,
- * depth translateZ recession, drag/touch gestures, and spring physics.
+ * Desktop: Advanced 3D Warp perspective carousel with Y-axis rotation,
+ *          depth translateZ recession, drag/touch gestures, and spring physics.
+ * Mobile:  Clean stacked single-card view with swipe gestures.
  */
 export default function WarpCarousel({ projects }) {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -36,19 +37,14 @@ export default function WarpCarousel({ projects }) {
     setCurrentIndex((prev) => (prev > 0 ? prev - 1 : count - 1));
   }, [count]);
 
-  // Keyboard navigation when hovering or active in section
+  // Keyboard navigation
   useEffect(() => {
     const handleKeyDown = (e) => {
       const activeTag = document.activeElement?.tagName?.toLowerCase();
       if (activeTag === 'input' || activeTag === 'textarea') return;
-
-      if (e.key === 'ArrowRight') {
-        handleNext();
-      } else if (e.key === 'ArrowLeft') {
-        handlePrev();
-      }
+      if (e.key === 'ArrowRight') handleNext();
+      else if (e.key === 'ArrowLeft') handlePrev();
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [handleNext, handlePrev]);
@@ -56,71 +52,144 @@ export default function WarpCarousel({ projects }) {
   // Drag / swipe gesture handler
   const handleDragEnd = (e, { offset, velocity }) => {
     const threshold = 50;
-    if (offset.x < -threshold || velocity.x < -350) {
-      handleNext();
-    } else if (offset.x > threshold || velocity.x > 350) {
-      handlePrev();
-    }
+    if (offset.x < -threshold || velocity.x < -350) handleNext();
+    else if (offset.x > threshold || velocity.x > 350) handlePrev();
   };
 
-  // Compute 3D warp transforms for each card relative to current
+  // Compute 3D warp transforms for each card (desktop only)
   const getCardProps = (index) => {
     const diff = index - currentIndex;
 
     if (diff === 0) {
-      // Centered active card
-      return {
-        x: '0%',
-        translateZ: 0,
-        rotateY: 0,
-        scale: 1,
-        opacity: 1,
-        zIndex: 10,
-        isActive: true,
-        isSide: false
-      };
+      return { x: '0%', translateZ: 0, rotateY: 0, scale: 1, opacity: 1, zIndex: 10, isActive: true, isSide: false };
     } else if (diff === 1 || (currentIndex === count - 1 && index === 0)) {
-      // Right-side card peeking in 3D
-      return {
-        x: isMobile ? '100%' : '58%',
-        translateZ: isMobile ? -80 : -260,
-        rotateY: -28,
-        scale: isMobile ? 0.9 : 0.82,
-        opacity: isMobile ? 0 : 0.42,
-        zIndex: 5,
-        isActive: false,
-        isSide: true
-      };
+      return { x: '58%', translateZ: -260, rotateY: -28, scale: 0.82, opacity: 0.42, zIndex: 5, isActive: false, isSide: true };
     } else if (diff === -1 || (currentIndex === 0 && index === count - 1)) {
-      // Left-side card peeking in 3D
-      return {
-        x: isMobile ? '-100%' : '-58%',
-        translateZ: isMobile ? -80 : -260,
-        rotateY: 28,
-        scale: isMobile ? 0.9 : 0.82,
-        opacity: isMobile ? 0 : 0.42,
-        zIndex: 5,
-        isActive: false,
-        isSide: true
-      };
+      return { x: '-58%', translateZ: -260, rotateY: 28, scale: 0.82, opacity: 0.42, zIndex: 5, isActive: false, isSide: true };
     } else {
-      // Beyond horizon
       const isRight = diff > 0 || (currentIndex === count - 1 && index === 0);
-      return {
-        x: isRight ? '120%' : '-120%',
-        translateZ: -550,
-        rotateY: isRight ? -50 : 50,
-        scale: 0.65,
-        opacity: 0,
-        zIndex: 1,
-        isActive: false,
-        isSide: false
-      };
+      return { x: isRight ? '120%' : '-120%', translateZ: -550, rotateY: isRight ? -50 : 50, scale: 0.65, opacity: 0, zIndex: 1, isActive: false, isSide: false };
     }
   };
 
   if (!projects || projects.length === 0) return null;
 
+  const project = projects[currentIndex];
+
+  // ─── MOBILE RENDER ────────────────────────────────────────────────────────
+  if (isMobile) {
+    return (
+      <div className="warp-carousel-wrapper">
+        {/* Swipeable mobile card */}
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={project.id}
+            className="warp-mobile-card"
+            drag="x"
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.15}
+            onDragEnd={handleDragEnd}
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: -40 }}
+            transition={{ type: 'spring', stiffness: 280, damping: 28 }}
+          >
+            {/* Project Image */}
+            <div className="warp-mobile-image">
+              <span className="warp-category-badge">{project.category}</span>
+              <img
+                src={project.image}
+                alt={project.title}
+                className="warp-project-img"
+                loading="lazy"
+                onError={(e) => { e.currentTarget.style.display = 'none'; }}
+              />
+            </div>
+
+            {/* Project Content */}
+            <div className="warp-mobile-content">
+              <div className="warp-content-header">
+                <span className="warp-project-number">
+                  #{String(currentIndex + 1).padStart(2, '0')}
+                </span>
+                {project.featured && (
+                  <span className="warp-featured-tag">Featured</span>
+                )}
+              </div>
+
+              <h3 className="warp-project-title">{project.title}</h3>
+              <p className="warp-project-subtitle">{project.subtitle}</p>
+              <p className="warp-project-desc">{project.description}</p>
+
+              {/* Tech Pills */}
+              <div className="warp-tags-wrapper">
+                {project.technologies.map((tech) => (
+                  <span key={tech} className="warp-tech-pill">{tech}</span>
+                ))}
+              </div>
+
+              {/* Actions */}
+              <div className="warp-actions-footer">
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="project-action-link"
+                  aria-label={`View ${project.title} source code on GitHub`}
+                >
+                  <Github size={15} />
+                  <span>Code</span>
+                </a>
+                {project.liveUrl && (
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="project-action-link primary"
+                    aria-label={`View ${project.title} live demo`}
+                  >
+                    <span>Demo</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                )}
+              </div>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Navigation Controls */}
+        <div className="warp-controls-row">
+          <motion.button
+            type="button"
+            className="warp-nav-btn"
+            onClick={handlePrev}
+            aria-label="Previous Project"
+            whileTap={{ scale: 0.92 }}
+          >
+            <ChevronLeft size={20} />
+          </motion.button>
+
+          <span className="warp-nav-counter">
+            {String(currentIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
+          </span>
+
+          <motion.button
+            type="button"
+            className="warp-nav-btn"
+            onClick={handleNext}
+            aria-label="Next Project"
+            whileTap={{ scale: 0.92 }}
+          >
+            <ChevronRight size={20} />
+          </motion.button>
+        </div>
+
+        <p className="warp-drag-hint">Swipe left / right or use arrows</p>
+      </div>
+    );
+  }
+
+  // ─── DESKTOP RENDER (3D Warp) ─────────────────────────────────────────────
   return (
     <div className="warp-carousel-wrapper" style={{ width: '100%' }}>
       {/* 3D Warp Stage */}
@@ -131,58 +200,33 @@ export default function WarpCarousel({ projects }) {
         dragElastic={0.2}
         onDragEnd={handleDragEnd}
       >
-        {projects.map((project, idx) => {
+        {projects.map((proj, idx) => {
           const { x, translateZ, rotateY, scale, opacity, zIndex, isActive, isSide } = getCardProps(idx);
 
           return (
             <motion.div
-              key={project.id}
+              key={proj.id}
               className={`warp-slide-card ${isActive ? 'active-slide' : ''} ${isSide ? 'side-slide' : ''}`}
-              animate={{
-                x,
-                z: translateZ,
-                rotateY,
-                scale,
-                opacity
-              }}
-              transition={{
-                type: 'spring',
-                stiffness: 240,
-                damping: 26,
-                mass: 0.8
-              }}
-              style={{
-                zIndex,
-                pointerEvents: isActive ? 'auto' : isSide ? 'auto' : 'none'
-              }}
-              onClick={() => {
-                if (isSide) setCurrentIndex(idx);
-              }}
+              animate={{ x, z: translateZ, rotateY, scale, opacity }}
+              transition={{ type: 'spring', stiffness: 240, damping: 26, mass: 0.8 }}
+              style={{ zIndex, pointerEvents: isActive ? 'auto' : isSide ? 'auto' : 'none' }}
+              onClick={() => { if (isSide) setCurrentIndex(idx); }}
               onMouseEnter={() => {
-                if (isActive) {
-                  setCursorVariant('project');
-                  setCursorText('VIEW PROJECT');
-                } else if (isSide) {
-                  setCursorVariant('hover');
-                }
+                if (isActive) { setCursorVariant('project'); setCursorText('VIEW PROJECT'); }
+                else if (isSide) { setCursorVariant('hover'); }
               }}
-              onMouseLeave={() => {
-                setCursorVariant('default');
-                setCursorText('');
-              }}
+              onMouseLeave={() => { setCursorVariant('default'); setCursorText(''); }}
             >
               <div className="warp-card-grid">
-                {/* Left: Project Image Thumbnail */}
+                {/* Left: Project Image */}
                 <div className="warp-image-column">
-                  <span className="warp-category-badge">{project.category}</span>
+                  <span className="warp-category-badge">{proj.category}</span>
                   <img
-                    src={project.image}
-                    alt={project.title}
+                    src={proj.image}
+                    alt={proj.title}
                     className="warp-project-img"
                     loading="lazy"
-                    onError={(e) => {
-                      e.currentTarget.style.display = 'none';
-                    }}
+                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
                   />
                 </div>
 
@@ -193,65 +237,49 @@ export default function WarpCarousel({ projects }) {
                       <span className="warp-project-number">
                         #{String(idx + 1).padStart(2, '0')}
                       </span>
-                      {project.featured && (
+                      {proj.featured && (
                         <span className="warp-featured-tag">Featured</span>
                       )}
                     </div>
 
-                    <h3 className="warp-project-title">{project.title}</h3>
-                    <p className="warp-project-subtitle">{project.subtitle}</p>
-                    <p className="warp-project-desc">{project.description}</p>
+                    <h3 className="warp-project-title">{proj.title}</h3>
+                    <p className="warp-project-subtitle">{proj.subtitle}</p>
+                    <p className="warp-project-desc">{proj.description}</p>
 
-                    {/* Tech Pills */}
                     <div className="warp-tags-wrapper">
-                      {project.technologies.map((tech) => (
-                        <span key={tech} className="warp-tech-pill">
-                          {tech}
-                        </span>
+                      {proj.technologies.map((tech) => (
+                        <span key={tech} className="warp-tech-pill">{tech}</span>
                       ))}
                     </div>
                   </div>
 
-                  {/* Actions Footer */}
                   <div className="warp-actions-footer">
                     <motion.a
-                      href={project.githubUrl}
+                      href={proj.githubUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="project-action-link"
-                      aria-label={`View ${project.title} source code on GitHub`}
+                      aria-label={`View ${proj.title} source code on GitHub`}
                       whileHover={{ scale: 1.04 }}
                       whileTap={{ scale: 0.96 }}
-                      onMouseEnter={() => {
-                        setCursorVariant('hover');
-                        setCursorText('');
-                      }}
-                      onMouseLeave={() => {
-                        setCursorVariant('project');
-                        setCursorText('VIEW PROJECT');
-                      }}
+                      onMouseEnter={() => { setCursorVariant('hover'); setCursorText(''); }}
+                      onMouseLeave={() => { setCursorVariant('project'); setCursorText('VIEW PROJECT'); }}
                     >
                       <Github size={15} />
                       <span>Code</span>
                     </motion.a>
 
-                    {project.liveUrl && (
+                    {proj.liveUrl && (
                       <motion.a
-                        href={project.liveUrl}
+                        href={proj.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="project-action-link primary"
-                        aria-label={`View ${project.title} live demo`}
+                        aria-label={`View ${proj.title} live demo`}
                         whileHover={{ scale: 1.04 }}
                         whileTap={{ scale: 0.96 }}
-                        onMouseEnter={() => {
-                          setCursorVariant('hover');
-                          setCursorText('');
-                        }}
-                        onMouseLeave={() => {
-                          setCursorVariant('project');
-                          setCursorText('VIEW PROJECT');
-                        }}
+                        onMouseEnter={() => { setCursorVariant('hover'); setCursorText(''); }}
+                        onMouseLeave={() => { setCursorVariant('project'); setCursorText('VIEW PROJECT'); }}
                       >
                         <span>Demo</span>
                         <ArrowUpRight size={14} />
@@ -280,7 +308,6 @@ export default function WarpCarousel({ projects }) {
           <ChevronLeft size={20} />
         </motion.button>
 
-        {/* Counter Display */}
         <span className="warp-nav-counter">
           {String(currentIndex + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}
         </span>
@@ -299,9 +326,7 @@ export default function WarpCarousel({ projects }) {
         </motion.button>
       </div>
 
-      <p className="warp-drag-hint">
-        {isMobile ? 'Swipe horizontally or use arrows' : 'Drag, use arrow keys, or click arrows'}
-      </p>
+      <p className="warp-drag-hint">Drag, use arrow keys, or click arrows</p>
     </div>
   );
 }

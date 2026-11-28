@@ -1,6 +1,7 @@
 /* ==========================================================================
    ADVANCED 3D WARP CAROUSEL — PROJECTS SECTION
-   Realistic perspective depth, 3D Y-axis rotation, spring settling
+   Desktop: Realistic perspective depth, 3D Y-axis rotation, spring settling
+   Mobile:  Clean stacked single-card layout with swipe gestures
    Strict Monochrome Liquid Glass
    ========================================================================== */
 
@@ -33,7 +34,9 @@
   z-index: 20;
 }
 
-/* 3D Perspective Stage */
+/* ==========================================================================
+   DESKTOP — 3D Warp Stage
+   ========================================================================== */
 .warp-carousel-stage {
   position: relative;
   width: 100%;
@@ -45,14 +48,14 @@
   justify-content: center;
   margin: 12px 0 28px 0;
   cursor: grab;
-  touch-action: pan-y; /* Allows vertical page scroll while swiping horizontal */
+  touch-action: pan-y;
 }
 
 .warp-carousel-stage:active {
   cursor: grabbing;
 }
 
-/* Individual 3D Project Slide Card */
+/* Individual 3D Project Slide Card (Desktop) */
 .warp-slide-card {
   position: absolute;
   width: 860px;
@@ -80,7 +83,7 @@
   pointer-events: auto;
 }
 
-/* Card Editorial Layout (Split 2-Column) */
+/* Card Editorial Layout (Desktop — 2 columns) */
 .warp-card-grid {
   display: grid;
   grid-template-columns: 1.1fr 0.9fr;
@@ -220,9 +223,12 @@
   gap: 12px;
   padding-top: 16px;
   border-top: 1px solid var(--glass-border);
+  flex-wrap: wrap;
 }
 
-/* 3D Carousel Navigation Controls */
+/* ==========================================================================
+   SHARED NAVIGATION CONTROLS (desktop + mobile)
+   ========================================================================== */
 .warp-controls-row {
   display: flex;
   align-items: center;
@@ -278,7 +284,6 @@
   -webkit-backdrop-filter: blur(12px);
 }
 
-/* Subtle hint label below controls */
 .warp-drag-hint {
   font-size: 0.7rem;
   letter-spacing: 0.08em;
@@ -289,64 +294,117 @@
 }
 
 /* ==========================================================================
-   RESPONSIVE DESIGN (TABLET & MOBILE)
+   MOBILE CARD — Replaces the 3D stage entirely on small screens
    ========================================================================== */
-@media (max-width: 900px) {
-  .warp-carousel-stage {
-    height: auto;
-    min-height: 520px;
-    margin: 10px 0 20px 0;
-  }
-
-  .warp-slide-card {
-    position: relative;
-    width: 100%;
-    max-width: 580px;
-  }
-
-  .warp-card-grid {
-    grid-template-columns: 1fr;
-    min-height: auto;
-  }
-
-  .warp-image-column {
-    height: 220px;
-    border-right: none;
-    border-bottom: 1px solid var(--glass-border);
-  }
-
-  .warp-content-column {
-    padding: 24px 20px;
-  }
+.warp-mobile-card {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto 20px auto;
+  border-radius: var(--radius-xl);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border-hover);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
+  overflow: hidden;
+  box-sizing: border-box;
+  cursor: grab;
+  touch-action: pan-y;
 }
 
-@media (max-width: 540px) {
-  .warp-carousel-stage {
-    min-height: 480px;
+.warp-mobile-card:active {
+  cursor: grabbing;
+}
+
+.warp-mobile-image {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.warp-mobile-image .warp-project-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(20%) contrast(1.05);
+}
+
+.warp-mobile-content {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+.warp-mobile-content .warp-project-desc {
+  -webkit-line-clamp: 4;
+}
+
+/* ==========================================================================
+   SHARED: project-action-link button styles
+   ========================================================================== */
+.project-action-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: all var(--transition-normal);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.project-action-link:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.project-action-link.primary {
+  background: var(--text-primary);
+  color: var(--surface);
+  border-color: var(--text-primary);
+}
+
+.project-action-link.primary:hover {
+  opacity: 0.88;
+}
+
+/* ==========================================================================
+   SMALL PHONE TWEAKS (≤ 390px)
+   ========================================================================== */
+@media (max-width: 390px) {
+  .warp-mobile-image {
+    height: 180px;
   }
 
-  .warp-image-column {
-    height: 190px;
-  }
-
-  .warp-content-column {
-    padding: 20px 16px;
+  .warp-mobile-content {
+    padding: 18px 16px;
   }
 
   .warp-project-title {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
   }
 
   .warp-project-desc {
-    font-size: 0.8125rem;
-    margin-bottom: 14px;
+    font-size: 0.8rem;
   }
 
-  .warp-actions-footer {
-    flex-wrap: wrap;
+  .warp-controls-row {
+    gap: 14px;
   }
 
-  .warp-actions-footer a {
-    flex: 1;
+  .warp-projects-container {
+    padding: 0 16px;
   }
 }
