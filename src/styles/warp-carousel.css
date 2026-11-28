@@ -1,28 +1,33 @@
 /* ==========================================================================
    SECTION 04: FEATURED PROJECTS — RESPONSIVE MONOCHROME SHOWCASE
-   Desktop (>= 1200px): Centered 2-column active project + subtle side previews
+   Desktop (>= 1200px): Centered 2-column card (52% Image / 48% Info)
+   Wide Desktop (>= 1380px): Subtle non-overlapping side previews
    Tablet (768px-1199px): Centered 2-column card, side previews hidden
-   Mobile (< 768px): Single-card vertical stack with swipe & wrap
+   Mobile (< 768px): Single-card vertical stack (Image top, Info bottom)
    ========================================================================== */
 
+/* Section Outer Wrapper — Guarantees safe clearance below floating navbar */
 .warp-projects-section {
   position: relative;
   width: 100%;
   min-height: 100vh;
   height: auto !important;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   box-sizing: border-box;
   overflow-x: clip !important;
   overflow-y: visible;
-  padding-top: calc(var(--nav-height) + 40px);
-  padding-bottom: 52px;
+  padding-top: clamp(88px, 12vh, 116px);
+  padding-bottom: clamp(48px, 6vh, 64px);
+  scroll-margin-top: calc(var(--nav-height, 64px) + 24px);
 }
 
+/* Centered Responsive Content Container */
 .warp-projects-container {
   width: 100%;
-  max-width: var(--max-width);
+  max-width: var(--max-width, 1200px);
   margin: 0 auto;
   padding: 0 24px;
   display: flex;
@@ -31,9 +36,39 @@
   box-sizing: border-box;
 }
 
-/* Section Heading Clearance */
+/* Section Heading Clearance & Typography */
 .warp-section-header {
-  margin-bottom: 18px !important;
+  margin-bottom: 20px !important;
+  text-align: center;
+  max-width: 680px;
+}
+
+.warp-section-header .section-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.warp-section-header .section-title {
+  font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  margin: 0 0 8px 0;
+  line-height: 1.2;
+}
+
+.warp-section-header .section-subtitle {
+  font-size: clamp(0.85rem, 1.4vw, 0.95rem);
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
 }
 
 /* ==========================================================================
@@ -44,7 +79,7 @@
   justify-content: center;
   align-items: center;
   gap: 8px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
   flex-wrap: wrap;
   z-index: 20;
 }
@@ -107,13 +142,13 @@
 .warp-carousel-stage {
   position: relative;
   width: 100%;
-  min-height: 410px;
+  min-height: 440px;
   perspective: 1300px;
   transform-style: preserve-3d;
   display: flex;
   align-items: center;
   justify-content: center;
-  margin: 4px 0 18px 0;
+  margin: 6px 0 20px 0;
   cursor: grab;
   touch-action: pan-y;
 }
@@ -122,10 +157,10 @@
   cursor: grabbing;
 }
 
-/* Individual Slide Card (Opaque interior prevents background bleed-through) */
+/* Individual Slide Card (Desktop / Tablet) */
 .warp-slide-card {
   position: absolute;
-  width: min(820px, 68vw);
+  width: min(840px, 86vw);
   border-radius: var(--radius-xl);
   background: var(--surface);
   border: 1px solid var(--glass-border);
@@ -140,17 +175,19 @@
 .warp-slide-card.active-slide {
   border-color: var(--glass-border-hover);
   box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
+  user-select: auto;
 }
 
 .warp-slide-card.side-slide {
   cursor: pointer;
+  user-select: none;
 }
 
-/* Card Editorial Layout (2 Columns) */
+/* Card Editorial Layout: Exactly 52% Image / 48% Info on Desktop */
 .warp-card-grid {
   display: grid;
-  grid-template-columns: 1.02fr 0.98fr;
-  min-height: clamp(445px, 53vh, 495px);
+  grid-template-columns: 52% 48%;
+  min-height: clamp(450px, 52vh, 495px);
   width: 100%;
   align-items: stretch;
 }
@@ -159,7 +196,8 @@
 .warp-image-column {
   position: relative;
   width: 100%;
-  min-height: 360px;
+  height: 100%;
+  min-height: 420px;
   overflow: hidden;
   background: var(--bg-secondary);
   border-right: 1px solid var(--glass-border);
@@ -173,7 +211,7 @@
   object-fit: cover;
   display: block;
   transition: transform 0.5s ease, filter 0.4s ease;
-  filter: grayscale(18%) contrast(1.04);
+  filter: grayscale(14%) contrast(1.03);
 }
 
 .warp-image-column.logo-surface,
@@ -194,25 +232,26 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   object-fit: contain;
   padding: 44px;
   box-sizing: border-box;
-  filter: grayscale(10%) contrast(1.04);
+  filter: grayscale(8%) contrast(1.04);
 }
 
 .warp-slide-card.active-slide:hover .warp-project-img {
-  transform: scale(1.04);
+  transform: scale(1.03);
   filter: grayscale(0%) contrast(1);
 }
 
-/* Right: Opaque Content Panel (Never translucent over background slides) */
+/* Right: Opaque Information Panel */
 .warp-content-column {
   position: relative;
   z-index: 2;
-  padding: 22px 24px 18px;
+  padding: 24px 26px 20px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 12px;
   box-sizing: border-box;
   background: var(--surface);
+  height: 100%;
 }
 
 .warp-content-top {
@@ -221,7 +260,7 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
 }
 
 /* ==========================================================================
-   PROJECT LABELS & BADGES (8-10px micro-editorial metadata)
+   PROJECT LABELS & MICRO-BADGES
    ========================================================================== */
 .warp-projects-section .warp-category-badge {
   position: absolute;
@@ -231,9 +270,9 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   min-height: 0;
   border-radius: 4px;
   font-size: 8px;
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.4;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
   background: var(--glass-nav-bg);
@@ -244,17 +283,15 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   box-shadow: var(--glass-shadow-sm);
   z-index: 2;
   transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    filter 0.22s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .warp-projects-section .warp-category-badge:hover {
   background: var(--glass-bg-hover);
   border-color: var(--glass-border-hover);
   color: var(--text-primary);
-  filter: brightness(1.06);
 }
 
 .warp-content-header {
@@ -262,7 +299,7 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .warp-header-badges {
@@ -274,7 +311,8 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
 }
 
 .warp-projects-section .warp-status-tag,
-.warp-projects-section .warp-course-tag {
+.warp-projects-section .warp-course-tag,
+.warp-projects-section .warp-featured-tag {
   font-family: var(--font-mono);
   font-size: 8px;
   font-weight: 500;
@@ -288,10 +326,9 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   display: inline-flex;
   align-items: center;
   transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    filter 0.22s ease;
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
 }
 
 .warp-projects-section .warp-status-tag {
@@ -300,18 +337,19 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   border: 1px solid var(--glass-border);
 }
 
-.warp-projects-section .warp-course-tag {
+.warp-projects-section .warp-course-tag,
+.warp-projects-section .warp-featured-tag {
   color: var(--text-muted);
   background: var(--badge-bg);
   border: 1px solid var(--badge-border);
 }
 
 .warp-projects-section .warp-status-tag:hover,
-.warp-projects-section .warp-course-tag:hover {
+.warp-projects-section .warp-course-tag:hover,
+.warp-projects-section .warp-featured-tag:hover {
   background: var(--glass-bg-hover);
   border-color: var(--glass-border-hover);
   color: var(--text-primary);
-  filter: brightness(1.06);
 }
 
 .warp-projects-section .warp-project-number {
@@ -319,74 +357,45 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   font-size: 10px;
   font-weight: 500;
   line-height: 1;
-  min-height: 0;
   color: var(--text-muted);
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  display: inline-flex;
-  align-items: center;
-}
-
-.warp-projects-section .warp-featured-tag {
-  font-size: 8px;
-  font-weight: 500;
-  line-height: 1.4;
-  min-height: 0;
   letter-spacing: 0.04em;
-  text-transform: uppercase;
   white-space: nowrap;
-  color: var(--text-muted);
-  background: var(--badge-bg);
-  border: 1px solid var(--badge-border);
-  padding: 2px 6px;
-  border-radius: 4px;
   display: inline-flex;
   align-items: center;
-  transition:
-    background-color 0.22s ease,
-    border-color 0.22s ease,
-    color 0.22s ease,
-    filter 0.22s ease;
 }
 
-.warp-projects-section .warp-featured-tag:hover {
-  background: var(--glass-bg-hover);
-  border-color: var(--glass-border-hover);
-  color: var(--text-primary);
-  filter: brightness(1.06);
-}
-
-/* Project Typography */
+/* Prominent Project Typography */
 .warp-project-title {
-  font-size: clamp(1.2rem, 2.1vw, 1.5rem);
-  font-weight: 800;
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--text-primary);
-  margin: 0 0 5px 0;
-  line-height: 1.24;
+  margin: 0 0 4px 0;
+  line-height: 1.25;
 }
 
 .warp-project-subtitle {
   font-size: 0.8125rem;
   font-weight: 500;
   color: var(--text-muted);
-  margin: 0 0 12px 0;
+  margin: 0 0 10px 0;
+  line-height: 1.35;
 }
 
 .warp-project-desc {
-  font-size: 0.8125rem;
-  line-height: 1.52;
+  font-size: 0.835rem;
+  line-height: 1.55;
   color: var(--text-secondary);
   margin: 0 0 12px 0;
   display: -webkit-box;
-  -webkit-line-clamp: 4;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-/* Optional Key Project Areas (GenLink KH) */
+/* Key Project Areas (Responsibilities) */
 .warp-areas-block {
-  margin-bottom: 11px;
+  margin-bottom: 10px;
 }
 
 .warp-meta-kicker {
@@ -427,7 +436,7 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   background: var(--text-muted);
 }
 
-/* Technology Tags */
+/* Compact Technology Tags */
 .warp-tags-wrapper {
   display: flex;
   flex-wrap: wrap;
@@ -435,10 +444,38 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   margin-bottom: 10px;
 }
 
-/* Optional Training Program Metadata */
+.warp-projects-section .warp-tech-pill {
+  font-size: 9px;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  line-height: 1.3;
+  min-height: 0;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.warp-projects-section .warp-tech-pill:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  color: var(--text-primary);
+}
+
+/* Training Context */
 .warp-training-block {
-  padding-top: 8px;
+  padding-top: 6px;
   border-top: 1px solid var(--glass-border-subtle);
+  margin-bottom: 8px;
 }
 
 .warp-training-text {
@@ -448,24 +485,34 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   margin: 0;
 }
 
-/* Optional Team Credits */
+/* Team Credits Alignment */
 .warp-team-block {
   padding-top: 8px;
   border-top: 1px solid var(--glass-border-subtle);
+  margin-top: 2px;
 }
 
 .warp-team-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 12px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+@media (min-width: 1200px) {
+  .warp-team-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 4px 12px;
+  }
 }
 
 .warp-team-member {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 10.5px;
+  gap: 5px;
+  font-size: 11px;
   line-height: 1.4;
+  color: var(--text-secondary);
 }
 
 .warp-team-link {
@@ -476,12 +523,12 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   color: var(--text-primary);
   text-decoration: none;
   border-bottom: 1px solid var(--glass-border);
-  transition: border-color 0.2s ease, opacity 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .warp-team-link:hover {
   border-color: var(--text-primary);
-  opacity: 0.85;
+  color: var(--text-primary);
 }
 
 .warp-team-name {
@@ -491,44 +538,17 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
 
 .warp-team-role {
   color: var(--text-muted);
+  font-size: 10.5px;
 }
 
-.warp-projects-section .warp-tech-pill {
-  font-size: 9px;
-  font-family: var(--font-mono);
-  font-weight: 400;
-  line-height: 1.3;
-  min-height: 0;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  padding: 3px 6px;
-  border-radius: 4px;
-  background: var(--badge-bg);
-  border: 1px solid var(--badge-border);
-  color: var(--text-muted);
-  display: inline-flex;
-  align-items: center;
-  transition:
-    background-color 0.2s ease,
-    border-color 0.2s ease,
-    color 0.2s ease,
-    filter 0.2s ease;
-}
-
-.warp-projects-section .warp-tech-pill:hover {
-  background: var(--glass-bg-hover);
-  border-color: var(--glass-border-hover);
-  color: var(--text-primary);
-  filter: brightness(1.06);
-}
-
-/* Action Links Footer */
+/* Consistent Action Buttons Footer */
 .warp-actions-block {
   display: flex;
   flex-direction: column;
   gap: 6px;
   padding-top: 12px;
   border-top: 1px solid var(--glass-border);
+  margin-top: auto;
 }
 
 .warp-actions-footer {
@@ -538,49 +558,34 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   flex-wrap: wrap;
 }
 
-.project-private-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 7px 12px;
-  border-radius: var(--radius-sm);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--text-muted);
-  background: var(--badge-bg);
-  border: 1px solid var(--badge-border);
-  cursor: default;
-  user-select: none;
-}
-
-.warp-demo-credit {
-  font-family: var(--font-mono);
-  font-size: 10px;
-  line-height: 1.3;
-  color: var(--text-muted);
-  margin: 0;
-}
-
-.warp-projects-section .project-action-link {
+.warp-projects-section .project-action-link,
+.warp-projects-section .project-private-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 36px;
-  padding: 7px 13px;
+  min-height: 38px;
+  height: 38px;
+  padding: 8px 14px;
   border-radius: var(--radius-sm);
-  font-size: 0.78125rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.015em;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   color: var(--text-primary);
   text-decoration: none;
-  transition: all var(--transition-normal);
+  box-sizing: border-box;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast),
+    box-shadow var(--transition-fast);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
 }
 
 .warp-projects-section .project-action-link:hover {
@@ -596,6 +601,23 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
 
 .warp-projects-section .project-action-link.primary:hover {
   background: var(--btn-primary-hover-bg);
+  border-color: var(--btn-primary-hover-border);
+}
+
+.project-private-badge {
+  color: var(--text-muted);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  cursor: default;
+  user-select: none;
+}
+
+.warp-demo-credit {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.3;
+  color: var(--text-muted);
+  margin: 0;
 }
 
 /* ==========================================================================
@@ -606,8 +628,8 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   align-items: center;
   justify-content: center;
   gap: 18px;
-  margin-top: 4px;
-  z-index: 20;
+  margin-top: 6px;
+  z-index: 25;
 }
 
 .warp-nav-btn {
@@ -616,8 +638,8 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   justify-content: center;
   width: 44px;
   height: 44px;
-  min-width: var(--touch-target-min);
-  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min, 44px);
+  min-height: var(--touch-target-min, 44px);
   border-radius: 50%;
   border: 1px solid var(--glass-border);
   background: var(--glass-bg);
@@ -674,8 +696,8 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
    ========================================================================== */
 .warp-mobile-card {
   width: 100%;
-  max-width: 500px;
-  margin: 0 auto 18px auto;
+  max-width: 480px;
+  margin: 0 auto 16px auto;
   border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--glass-border-hover);
@@ -684,6 +706,8 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   box-sizing: border-box;
   cursor: grab;
   touch-action: pan-y;
+  display: flex;
+  flex-direction: column;
 }
 
 .warp-mobile-card:active {
@@ -693,7 +717,8 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
 .warp-mobile-image {
   position: relative;
   width: 100%;
-  height: 205px;
+  height: 210px;
+  min-height: 210px;
   overflow: hidden;
   background: var(--bg-secondary);
   border-bottom: 1px solid var(--glass-border);
@@ -701,109 +726,111 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
 }
 
 .warp-mobile-content {
-  padding: 20px 18px 18px;
+  padding: 18px 16px 16px;
   display: flex;
   flex-direction: column;
+  gap: 10px;
   box-sizing: border-box;
   background: var(--surface);
 }
 
+.warp-mobile-content .warp-project-title {
+  font-size: 1.22rem;
+  margin-bottom: 4px;
+}
+
 .warp-mobile-content .warp-project-desc {
-  -webkit-line-clamp: 4;
-  margin-bottom: 14px;
+  -webkit-line-clamp: 3;
+  margin-bottom: 10px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
 }
 
 .warp-mobile-content .warp-tags-wrapper {
-  margin-bottom: 16px;
+  margin-bottom: 8px;
+}
+
+.warp-mobile-content .warp-team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.warp-mobile-content .warp-team-member {
+  white-space: normal;
+  flex-wrap: wrap;
+  gap: 4px;
 }
 
 /* ==========================================================================
    RESPONSIVE BREAKPOINTS
-   Tablet (768px - 1199px) & Laptop (1024px)
    ========================================================================== */
-@media (max-width: 1199px) {
+
+/* Tablet (768px - 1199px) */
+@media (max-width: 1199px) and (min-width: 768px) {
   .warp-projects-section {
-    align-items: flex-start;
-    padding-top: calc(var(--nav-height) + 34px) !important;
-    padding-bottom: 44px;
+    padding-top: calc(var(--nav-height, 64px) + 38px) !important;
+    padding-bottom: 48px;
   }
 
   .warp-projects-container {
-    padding: 0 52px; /* Clear right-edge scroll indicator cleanly at 768px & 1024px */
+    padding: 0 40px;
   }
 
   .warp-section-header {
-    margin-bottom: 12px !important;
+    margin-bottom: 16px !important;
   }
 
   .warp-filter-bar {
-    margin-bottom: 14px;
+    margin-bottom: 18px;
   }
 
   .warp-carousel-stage {
-    min-height: 360px;
-    margin: 2px 0 14px 0;
-    overflow: visible;
+    min-height: 420px;
+    margin: 4px 0 16px 0;
   }
 
   .warp-slide-card {
-    width: min(760px, 100%);
+    width: min(740px, 92vw);
   }
 
   .warp-card-grid {
-    grid-template-columns: 0.92fr 1.08fr;
-    min-height: 360px;
+    grid-template-columns: 48% 52%;
+    min-height: 420px;
   }
 
   .warp-image-column {
-    min-height: 360px;
+    min-height: 420px;
   }
 
   .warp-content-column {
-    padding: 18px 18px 16px;
+    padding: 20px 22px 18px;
     gap: 10px;
   }
-}
 
-@media (min-width: 1200px) and (max-height: 820px) {
-  .warp-projects-section {
-    align-items: flex-start;
-    padding-top: calc(var(--nav-height) + 24px) !important;
-    padding-bottom: 32px;
+  .warp-project-title {
+    font-size: 1.3rem;
   }
 
-  .warp-section-header {
-    margin-bottom: 10px !important;
-  }
-
-  .warp-filter-bar {
-    margin-bottom: 12px;
-  }
-
-  .warp-carousel-stage {
-    min-height: 390px;
-    margin: 2px 0 12px 0;
-  }
-
-  .warp-card-grid {
-    min-height: 390px;
-  }
-
-  .warp-image-column {
-    min-height: 390px;
+  .warp-project-desc {
+    -webkit-line-clamp: 3;
+    font-size: 0.8125rem;
   }
 }
 
 /* Mobile (< 768px) */
 @media (max-width: 767px) {
   .warp-projects-section {
-    align-items: flex-start;
-    padding-top: calc(var(--nav-height-mobile) + 36px) !important;
+    padding-top: calc(var(--nav-height-mobile, 56px) + 36px) !important;
     padding-bottom: 56px;
   }
 
   .warp-projects-container {
-    padding: 0 18px;
+    padding: 0 16px;
+  }
+
+  .warp-section-header {
+    margin-bottom: 14px !important;
   }
 
   .warp-filter-bar {
@@ -817,70 +844,113 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
     min-height: 34px;
   }
 
+  .warp-actions-footer {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+
+  .warp-actions-footer .project-action-link,
+  .warp-actions-footer .project-private-badge {
+    width: 100%;
+    min-height: 38px;
+    height: 38px;
+    padding: 7px 12px;
+    font-size: 0.78125rem;
+  }
+
   .warp-areas-list {
     grid-template-columns: 1fr;
   }
 }
 
+/* Compact Mobile (<= 390px) */
 @media (max-width: 390px) {
   .warp-projects-container {
-    padding: 0 14px;
+    padding: 0 12px;
   }
 
   .warp-mobile-image {
-    height: 175px;
+    height: 185px;
+    min-height: 185px;
   }
 
   .warp-mobile-content {
-    padding: 16px 14px;
+    padding: 16px 14px 14px;
   }
 
-  .warp-project-title {
-    font-size: 1.125rem;
+  .warp-mobile-content .warp-project-title {
+    font-size: 1.15rem;
   }
 
-  .warp-project-desc {
-    font-size: 0.8125rem;
+  .warp-mobile-content .warp-project-desc {
+    font-size: 0.8rem;
   }
 
   .warp-controls-row {
     gap: 14px;
   }
 
-  .warp-actions-footer a {
-    flex: 1;
-    min-width: 110px;
+  .warp-actions-footer {
+    grid-template-columns: 1fr;
+  }
+
+  .warp-actions-footer .project-action-link,
+  .warp-actions-footer .project-private-badge {
+    width: 100%;
   }
 }
 
 /* ==========================================================================
-   SCREENSHOT GALLERY LIGHTBOX MODAL (Monochrome Liquid Glass)
+   LIGHT MODE LIQUID GLASS POLISH
+   ========================================================================== */
+html[data-theme="light"] .warp-slide-card,
+html[data-theme="light"] .warp-mobile-card {
+  background: var(--surface);
+  border-color: var(--glass-border);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0, 0, 0, 0.03);
+}
+
+html[data-theme="light"] .warp-content-column,
+html[data-theme="light"] .warp-mobile-content {
+  background: var(--surface);
+}
+
+html[data-theme="light"] .warp-project-desc {
+  color: var(--text-secondary);
+}
+
+html[data-theme="light"] .warp-team-member {
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   SCREENSHOT GALLERY MODAL LIGHTBOX
    ========================================================================== */
 .warp-gallery-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 220;
-  background: rgba(5, 5, 6, 0.78);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 24px;
+  padding: clamp(16px, 3vw, 32px);
   box-sizing: border-box;
 }
 
-html[data-theme="light"] .warp-gallery-backdrop {
-  background: rgba(245, 245, 247, 0.82);
-}
-
 .warp-gallery-modal {
-  width: min(920px, 100%);
-  max-height: 90vh;
-  border-radius: var(--radius-xl);
+  position: relative;
+  width: 100%;
+  max-width: 980px;
+  max-height: 92vh;
   background: var(--surface);
-  border: 1px solid var(--glass-border-hover);
-  box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), 0 24px 64px rgba(0, 0, 0, 0.6);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -889,9 +959,8 @@ html[data-theme="light"] .warp-gallery-backdrop {
 
 .warp-gallery-header {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  align-items: center;
   padding: 16px 20px;
   border-bottom: 1px solid var(--glass-border);
 }
@@ -904,14 +973,15 @@ html[data-theme="light"] .warp-gallery-backdrop {
 
 .warp-gallery-kicker {
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
 .warp-gallery-title {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--text-primary);
   margin: 0;
@@ -928,7 +998,7 @@ html[data-theme="light"] .warp-gallery-backdrop {
   background: var(--glass-bg);
   color: var(--text-primary);
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: all var(--transition-fast);
 }
 
 .warp-gallery-close:hover {
@@ -939,12 +1009,12 @@ html[data-theme="light"] .warp-gallery-backdrop {
 .warp-gallery-viewport {
   position: relative;
   width: 100%;
-  background: var(--bg-primary);
+  max-height: 68vh;
+  overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
-  overflow: hidden;
-  max-height: 68vh;
+  background: var(--bg-secondary);
 }
 
 .warp-gallery-img {
@@ -957,54 +1027,23 @@ html[data-theme="light"] .warp-gallery-backdrop {
 
 .warp-gallery-footer {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
+  align-items: center;
   padding: 14px 20px;
   border-top: 1px solid var(--glass-border);
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
 .warp-gallery-caption {
-  font-family: var(--font-mono);
-  font-size: 0.78125rem;
+  font-size: 0.8125rem;
   color: var(--text-secondary);
   margin: 0;
+  flex: 1 1 auto;
 }
 
 .warp-gallery-controls {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-@media (max-width: 640px) {
-  .warp-gallery-backdrop {
-    padding: 12px;
-  }
-
-  .warp-gallery-footer {
-    justify-content: center;
-    text-align: center;
-  }
-}
-
-/* ==========================================================================
-   REDUCED MOTION ACCESSIBILITY
-   ========================================================================== */
-@media (prefers-reduced-motion: reduce) {
-  .warp-slide-card,
-  .warp-project-img,
-  .warp-category-badge,
-  .warp-status-tag,
-  .warp-course-tag,
-  .warp-featured-tag,
-  .warp-tech-pill,
-  .filter-btn,
-  .warp-nav-btn,
-  .project-action-link {
-    animation: none !important;
-    transition: none !important;
-    transform: none !important;
-  }
+  gap: 10px;
 }

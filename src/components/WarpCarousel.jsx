@@ -105,7 +105,12 @@ function ProjectDetailsBody({
 }) {
   return (
     <>
-      <div className="warp-content-top">
+      <motion.div
+        className="warp-content-top"
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+      >
         <div className="warp-content-header">
           <span className="warp-project-number">
             #{String(index + 1).padStart(2, '0')}
@@ -189,10 +194,15 @@ function ProjectDetailsBody({
             </div>
           </div>
         )}
-      </div>
+      </motion.div>
 
       {/* Actions Footer */}
-      <div className="warp-actions-block">
+      <motion.div
+        className="warp-actions-block"
+        initial={shouldReduceMotion ? false : { opacity: 0, y: 6 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.32, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
+      >
         <div className="warp-actions-footer">
           {project.isPrivateRepo ? (
             <span
@@ -292,7 +302,7 @@ function ProjectDetailsBody({
         {project.demoCredit && (
           <p className="warp-demo-credit">{project.demoCredit}</p>
         )}
-      </div>
+      </motion.div>
     </>
   );
 }
@@ -317,7 +327,8 @@ export default function WarpCarousel({ projects }) {
       const w = window.innerWidth;
       if (w < 768) setViewportMode('mobile');
       else if (w < 1200) setViewportMode('tablet');
-      else setViewportMode('desktop');
+      else if (w < 1380) setViewportMode('desktop');
+      else setViewportMode('wide-desktop');
     };
     updateMode();
     window.addEventListener('resize', updateMode);
@@ -424,17 +435,18 @@ export default function WarpCarousel({ projects }) {
       };
     }
 
-    const showSidePreviews = viewportMode === 'desktop' && count > 1;
+    // Only show subtle side previews on wide desktop (>= 1380px) where ample width exists without overlapping the main card
+    const showSidePreviews = viewportMode === 'wide-desktop' && count > 1;
     const isNext = index === (safeIndex + 1) % count;
     const isPrev = index === (safeIndex - 1 + count) % count;
 
     if (showSidePreviews && isNext) {
       return {
-        x: '82%',
-        translateZ: -240,
-        rotateY: -20,
-        scale: 0.84,
-        opacity: 0.34,
+        x: '104%',
+        translateZ: shouldReduceMotion ? 0 : -160,
+        rotateY: shouldReduceMotion ? 0 : -12,
+        scale: shouldReduceMotion ? 1 : 0.84,
+        opacity: 0.32,
         zIndex: 5,
         isActive: false,
         isSide: true
@@ -443,11 +455,11 @@ export default function WarpCarousel({ projects }) {
 
     if (showSidePreviews && isPrev && count > 2) {
       return {
-        x: '-82%',
-        translateZ: -240,
-        rotateY: 20,
-        scale: 0.84,
-        opacity: 0.34,
+        x: '-104%',
+        translateZ: shouldReduceMotion ? 0 : -160,
+        rotateY: shouldReduceMotion ? 0 : 12,
+        scale: shouldReduceMotion ? 1 : 0.84,
+        opacity: 0.32,
         zIndex: 5,
         isActive: false,
         isSide: true
@@ -457,10 +469,10 @@ export default function WarpCarousel({ projects }) {
     const diff = index - safeIndex;
     const isRight = diff > 0;
     return {
-      x: viewportMode === 'tablet' ? (isRight ? '32px' : '-32px') : isRight ? '115%' : '-115%',
-      translateZ: viewportMode === 'tablet' ? 0 : -450,
-      rotateY: viewportMode === 'tablet' ? 0 : isRight ? -36 : 36,
-      scale: viewportMode === 'tablet' ? 0.96 : 0.72,
+      x: isRight ? '122%' : '-122%',
+      translateZ: shouldReduceMotion ? 0 : -320,
+      rotateY: shouldReduceMotion ? 0 : isRight ? -20 : 20,
+      scale: shouldReduceMotion ? 1 : 0.74,
       opacity: 0,
       zIndex: 1,
       isActive: false,
@@ -491,12 +503,16 @@ export default function WarpCarousel({ projects }) {
           >
             <div className={`warp-mobile-image ${activeProject.imageMode === 'logo' ? 'logo-surface' : ''}`}>
               <span className="warp-category-badge">{activeProject.category}</span>
-              <img
+              <motion.img
+                key={activeProject.id}
                 src={activeProject.image}
                 alt={activeProject.title}
                 className={`warp-project-img ${activeProject.imageMode === 'logo' ? 'logo-thumbnail' : ''}`}
                 style={activeProject.imagePosition ? { objectPosition: activeProject.imagePosition } : undefined}
                 loading="lazy"
+                initial={shouldReduceMotion ? false : { opacity: 0.88, scale: 1.02 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 onError={(e) => { e.currentTarget.style.display = 'none'; }}
               />
             </div>
@@ -601,12 +617,15 @@ export default function WarpCarousel({ projects }) {
               <div className="warp-card-grid">
                 <div className={`warp-image-column ${proj.imageMode === 'logo' ? 'logo-surface' : ''}`}>
                   <span className="warp-category-badge">{proj.category}</span>
-                  <img
+                  <motion.img
                     src={proj.image}
                     alt={proj.title}
                     className={`warp-project-img ${proj.imageMode === 'logo' ? 'logo-thumbnail' : ''}`}
                     style={proj.imagePosition ? { objectPosition: proj.imagePosition } : undefined}
                     loading="lazy"
+                    initial={shouldReduceMotion ? false : { opacity: 0.88, scale: 1.02 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
                     onError={(e) => { e.currentTarget.style.display = 'none'; }}
                   />
                 </div>
