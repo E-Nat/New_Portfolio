@@ -7,17 +7,15 @@ import {
   useSpring,
   useTransform
 } from 'motion/react';
-import handFrontImg from '../assets/hand-front.png';
-import handBackImg from '../assets/hand-back.png';
+import ceramicHandFront from '../assets/ceramic-hand-front.png';
+import ceramicHandBack from '../assets/ceramic-hand-back.png';
 import { useCursor } from '../context/CursorContext';
 import '../styles/folder.css';
 
 /**
  * FolderVisual Component
- * 3D physical matte-black & frosted-glass portfolio folder held from the
- * right-bottom side by a realistic human hand.
- * Features entrance choreography, subtle idle float, mouse-reactive 3D tilt,
- * hover elevation + moving glass reflection, and scroll-linked parallax.
+ * Large matte-black & frosted-glass 3D portfolio folder gripped on its
+ * lower-right edge by a minimal sculptural matte-white 3D ceramic hand.
  */
 export default function FolderVisual({ scrollTargetRef }) {
   const { setCursorVariant } = useCursor();
@@ -77,7 +75,7 @@ export default function FolderVisual({ scrollTargetRef }) {
       {/* Subtle monochrome studio backdrop halo */}
       <div className="folder-ambient-glow" aria-hidden="true" />
 
-      {/* Unified 3D Tilting & Hover-Elevating Rig (Folder + Hand remain attached) */}
+      {/* Unified 3D Tilting & Hover-Elevating Rig (Folder + White Hand move together) */}
       <motion.div
         className="hand-folder-rig"
         style={
@@ -92,21 +90,21 @@ export default function FolderVisual({ scrollTargetRef }) {
         whileHover={shouldReduceMotion ? undefined : { y: -8, scale: 1.02 }}
         transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       >
-        {/* Subtle Idle Floating & Initial Folder Slide-Up + Rotation */}
+        {/* Gentle Entrance & Subtle Idle Floating */}
         <motion.div
           className="hand-folder-float"
           initial={
             shouldReduceMotion
-              ? { opacity: 1, y: 0, rotateZ: -2.5 }
-              : { opacity: 0, y: 42, rotateZ: -7.5, rotateX: 8 }
+              ? { opacity: 1, y: 0, rotateZ: -2 }
+              : { opacity: 0, y: 36, rotateZ: -6, rotateX: 7 }
           }
           animate={
             shouldReduceMotion
-              ? { opacity: 1, y: 0, rotateZ: -2.5 }
+              ? { opacity: 1, y: 0, rotateZ: -2 }
               : {
                   opacity: 1,
                   y: [0, -7, 0],
-                  rotateZ: [-2.5, -1.7, -2.5],
+                  rotateZ: [-2, -1.3, -2],
                   rotateX: 2
                 }
           }
@@ -114,54 +112,51 @@ export default function FolderVisual({ scrollTargetRef }) {
             shouldReduceMotion
               ? { duration: 0 }
               : {
-                  opacity: { duration: 0.75, delay: 0.12, ease: [0.16, 1, 0.3, 1] },
+                  opacity: { duration: 0.8, delay: 0.12, ease: [0.16, 1, 0.3, 1] },
                   rotateX: { duration: 0.9, delay: 0.12, ease: [0.16, 1, 0.3, 1] },
                   y: {
                     duration: 5.8,
                     repeat: Infinity,
                     repeatType: 'mirror',
                     ease: 'easeInOut',
-                    delay: 0.95
+                    delay: 0.9
                   },
                   rotateZ: {
                     duration: 6.4,
                     repeat: Infinity,
                     repeatType: 'mirror',
                     ease: 'easeInOut',
-                    delay: 0.95
+                    delay: 0.9
                   }
                 }
           }
         >
-          {/* Layer 1 (Back): Index knuckle behind right folder edge */}
-          <motion.img
-            src={handBackImg}
+          {/* Layer 1 (Back): Simplified sculptural fingers gripping behind folder edge */}
+          <img
+            src={ceramicHandBack}
             alt=""
             aria-hidden="true"
-            className="hand-layer hand-layer-back"
+            className="ceramic-hand-layer ceramic-hand-back"
             draggable={false}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.75, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
           />
 
-          {/* Layer 2 (Middle): Physical 3D Matte-Black Frosted Portfolio Folder */}
-          <div className="physical-folder-3d" role="img" aria-label="3D Portfolio Folder 2026 held in hand">
+          {/* Layer 2 (Middle): Large Matte-Black & Frosted-Glass 3D Portfolio Folder */}
+          <div className="physical-folder-3d" role="img" aria-label="3D matte black Portfolio folder 2026 held by minimal white 3D hand">
             {/* Protruding Top Folder Tab */}
             <div className="physical-folder-tab" aria-hidden="true">
-              <span className="physical-tab-label">ARCHIVE // 01</span>
+              <span className="physical-tab-label">01 // ARCHIVE</span>
             </div>
 
-            {/* Back Plate & Inner Frosted Paper Edge Thickness */}
+            {/* Back Plate & Inner Frosted Sheet Edge */}
             <div className="physical-folder-backplate" aria-hidden="true" />
             <div className="physical-folder-sheets" aria-hidden="true" />
 
-            {/* Front Matte Charcoal & Frosted Glass Cover */}
+            {/* Front Matte Black & Frosted Glass Cover */}
             <div className="physical-folder-cover">
-              {/* Studio Diagonal Reflection */}
+              {/* Soft Studio Light Reflection */}
               <div className="physical-folder-studio-light" aria-hidden="true" />
 
-              {/* Mouse-Reactive Glass Sheen */}
+              {/* Mouse-Reactive Moving Glass Reflection */}
               <motion.div
                 className="folder-glass-sheen"
                 style={{
@@ -174,15 +169,13 @@ export default function FolderVisual({ scrollTargetRef }) {
                 aria-hidden="true"
               />
 
-              {/* Subtle Vertical Matte Spine Crease */}
+              {/* Subtle Vertical Spine Highlight */}
               <div className="physical-folder-spine" aria-hidden="true" />
 
-              {/* Editorial Cover Typography */}
+              {/* Folder Cover Typography */}
               <div className="physical-folder-content">
                 <div className="physical-folder-top">
-                  <p className="physical-folder-subtitle">
-                    WEB DEVELOPER | SOFTWARE ENGINEERING
-                  </p>
+                  <p className="physical-folder-subtitle">WEB DEVELOPER</p>
                   <div className="physical-folder-rule" aria-hidden="true" />
                 </div>
 
@@ -195,26 +188,17 @@ export default function FolderVisual({ scrollTargetRef }) {
                 </div>
               </div>
 
-              {/* Natural Contact Shadow Cast by Thumb onto Folder Surface */}
-              <motion.div
-                className="folder-thumb-contact-shadow"
-                aria-hidden="true"
-                initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ duration: 0.75, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
-              />
+              {/* Subtle Contact Shadow Cast by White Hand Thumb */}
+              <div className="folder-thumb-contact-shadow" aria-hidden="true" />
             </div>
           </div>
 
-          {/* Layer 3 (Front): Realistic Human Thumb, Palm & Forearm Gripping Folder */}
-          <motion.img
-            src={handFrontImg}
-            alt="Human hand holding dark 3D portfolio folder"
-            className="hand-layer hand-layer-front"
+          {/* Layer 3 (Front): Minimal White 3D Ceramic Hand Thumb & Wrist Gripping Lower-Right */}
+          <img
+            src={ceramicHandFront}
+            alt="Minimal stylized white 3D sculptural hand gripping black portfolio folder"
+            className="ceramic-hand-layer ceramic-hand-front"
             draggable={false}
-            initial={shouldReduceMotion ? { opacity: 1 } : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.75, delay: 0.38, ease: [0.16, 1, 0.3, 1] }}
           />
         </motion.div>
       </motion.div>

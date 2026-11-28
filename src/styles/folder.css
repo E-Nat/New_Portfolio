@@ -1,14 +1,13 @@
 /* ==========================================================================
-   3D HAND-HELD PORTFOLIO FOLDER — HOME HERO VISUAL
-   Physical matte-black & frosted-glass folder with silver-grey edge highlights,
-   layered thumb/index grip, studio shadows, and Light/Dark theme support.
+   MINIMAL WHITE 3D HAND & MATTE BLACK PORTFOLIO FOLDER — HOME HERO VISUAL
+   Monochrome black, white, and grey editorial composition.
    ========================================================================== */
 
 .hand-folder-stage {
   position: relative;
   width: 100%;
-  max-width: 540px;
-  aspect-ratio: 540 / 470;
+  max-width: 500px;
+  aspect-ratio: 500 / 460;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -18,15 +17,15 @@
   -webkit-user-select: none;
 }
 
-/* Soft Monochrome Studio Ambient Glow */
+/* Soft Monochrome Studio Ambient Halo */
 .folder-ambient-glow {
   position: absolute;
   top: 48%;
-  left: 38%;
+  left: 44%;
   transform: translate(-50%, -50%);
-  width: 68%;
-  height: 68%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.14) 0%, transparent 72%);
+  width: 70%;
+  height: 70%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.13) 0%, transparent 72%);
   filter: blur(44px);
   opacity: 0.55;
   pointer-events: none;
@@ -34,11 +33,11 @@
 }
 
 html[data-theme="light"] .folder-ambient-glow {
-  background: radial-gradient(circle, rgba(0, 0, 0, 0.09) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.08) 0%, transparent 70%);
   opacity: 0.7;
 }
 
-/* Tilting & Hover-Elevating Container */
+/* Tilting & Hover-Elevating Rig */
 .hand-folder-rig {
   position: relative;
   width: 100%;
@@ -57,46 +56,47 @@ html[data-theme="light"] .folder-ambient-glow {
 }
 
 /* ==========================================================================
-   REALISTIC HUMAN HAND LAYERS (Aligned identically behind & in front)
+   SMALL MINIMAL WHITE 3D CERAMIC HAND LAYERS
+   Aligned identically behind & in front of the folder's lower-right edge
    ========================================================================== */
-.hand-layer {
+.ceramic-hand-layer {
   position: absolute;
-  left: 42%;
-  top: 40%;
-  width: 66%;
+  left: 53%;
+  top: 50%;
+  width: 44%;
   height: auto;
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;
-  will-change: opacity;
-  /* Softly dissolve forearm tail so it enters smoothly without a hard crop edge */
-  -webkit-mask-image: linear-gradient(115deg, #000 72%, rgba(0, 0, 0, 0.55) 86%, transparent 99%);
-  mask-image: linear-gradient(115deg, #000 72%, rgba(0, 0, 0, 0.55) 86%, transparent 99%);
+  /* Softly dissolve bottom wrist edge cleanly without a hard horizontal line */
+  -webkit-mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0.45) 92%, transparent 99%);
+  mask-image: linear-gradient(to bottom, #000 82%, rgba(0, 0, 0, 0.45) 92%, transparent 99%);
 }
 
-.hand-layer-back {
+.ceramic-hand-back {
   z-index: 1;
-  filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.38));
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.36));
 }
 
-.hand-layer-front {
+.ceramic-hand-front {
   z-index: 3;
-  filter: drop-shadow(-4px 10px 18px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(-3px 8px 14px rgba(0, 0, 0, 0.42));
 }
 
-html[data-theme="light"] .hand-layer-front {
-  filter: drop-shadow(-3px 8px 14px rgba(0, 0, 0, 0.24));
+html[data-theme="light"] .ceramic-hand-back,
+html[data-theme="light"] .ceramic-hand-front {
+  filter: drop-shadow(-2px 8px 14px rgba(0, 0, 0, 0.22));
 }
 
 /* ==========================================================================
-   PHYSICAL 3D MATTE-BLACK / FROSTED PORTFOLIO FOLDER
+   LARGE MATTE BLACK & FROSTED GLASS 3D PORTFOLIO FOLDER
    ========================================================================== */
 .physical-folder-3d {
   position: absolute;
-  left: 3%;
-  top: 5%;
-  width: 61%;
-  height: 82%;
+  left: 8%;
+  top: 7%;
+  width: 66%;
+  height: 83%;
   z-index: 2;
   transform-style: preserve-3d;
   border-radius: 18px;
@@ -122,7 +122,7 @@ html[data-theme="light"] .hand-layer-front {
 
 .physical-tab-label {
   font-family: var(--font-mono);
-  font-size: clamp(0.54rem, 0.85vw, 0.65rem);
+  font-size: clamp(0.54rem, 0.82vw, 0.65rem);
   font-weight: 600;
   letter-spacing: 0.14em;
   color: rgba(255, 255, 255, 0.62);
@@ -140,7 +140,7 @@ html[data-theme="light"] .hand-layer-front {
 }
 
 html[data-theme="light"] .physical-folder-backplate {
-  box-shadow: 0 28px 58px rgba(0, 0, 0, 0.28), 0 8px 20px rgba(0, 0, 0, 0.14);
+  box-shadow: 0 28px 58px rgba(0, 0, 0, 0.26), 0 8px 20px rgba(0, 0, 0, 0.12);
 }
 
 /* Frosted Inner Sheet Stack Peeking at Top Lip */
@@ -156,7 +156,7 @@ html[data-theme="light"] .physical-folder-backplate {
   z-index: 1;
 }
 
-/* Front Matte Charcoal + Frosted Glass Cover */
+/* Front Matte Black + Frosted Glass Cover */
 .physical-folder-cover {
   position: relative;
   width: 100%;
@@ -165,10 +165,10 @@ html[data-theme="light"] .physical-folder-backplate {
   background:
     linear-gradient(145deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.015) 38%, rgba(0, 0, 0, 0.32) 100%),
     linear-gradient(160deg, #1b1b1f 0%, #101013 55%, #09090b 100%);
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.34),
-    inset 1px 0 0 rgba(255, 255, 255, 0.16),
+    inset 1px 0 0 rgba(255, 255, 255, 0.18),
     inset 0 -1px 0 rgba(255, 255, 255, 0.08),
     0 20px 44px rgba(0, 0, 0, 0.55);
   backdrop-filter: blur(22px);
@@ -179,7 +179,7 @@ html[data-theme="light"] .physical-folder-backplate {
 }
 
 .hand-folder-rig:hover .physical-folder-cover {
-  border-color: rgba(255, 255, 255, 0.36);
+  border-color: rgba(255, 255, 255, 0.38);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.44),
     inset 1px 0 0 rgba(255, 255, 255, 0.24),
@@ -251,22 +251,22 @@ html[data-theme="light"] .physical-folder-backplate {
 .physical-folder-top {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .physical-folder-subtitle {
   font-family: var(--font-mono);
-  font-size: clamp(0.56rem, 0.85vw, 0.6875rem);
+  font-size: clamp(0.6rem, 0.9vw, 0.72rem);
   font-weight: 500;
-  letter-spacing: 0.11em;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.68);
+  letter-spacing: 0.14em;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
   margin: 0;
   text-transform: uppercase;
 }
 
 .physical-folder-rule {
-  width: 42px;
+  width: 38px;
   height: 1px;
   background: rgba(255, 255, 255, 0.3);
 }
@@ -275,7 +275,7 @@ html[data-theme="light"] .physical-folder-backplate {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding-right: 16%;
+  padding-right: 12%;
 }
 
 .physical-folder-title {
@@ -312,16 +312,16 @@ html[data-theme="light"] .physical-folder-backplate {
   color: rgba(255, 255, 255, 0.78);
 }
 
-/* Contact Shadow Under Gripping Thumb */
+/* Contact Shadow Under White Sculptural Thumb */
 .folder-thumb-contact-shadow {
   position: absolute;
-  right: -10px;
+  right: -6px;
   bottom: 4%;
-  width: 34%;
-  height: 48%;
-  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
-  filter: blur(10px);
-  transform: rotate(-28deg);
+  width: 28%;
+  height: 38%;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.35) 45%, transparent 75%);
+  filter: blur(9px);
+  transform: rotate(-30deg);
   pointer-events: none;
   z-index: 4;
 }
@@ -331,14 +331,14 @@ html[data-theme="light"] .physical-folder-backplate {
    ========================================================================== */
 @media (max-width: 992px) {
   .hand-folder-stage {
-    max-width: 440px;
+    max-width: 420px;
     margin: 0 auto;
   }
 }
 
 @media (max-width: 640px) {
   .hand-folder-stage {
-    max-width: 340px;
+    max-width: 320px;
   }
 
   .physical-folder-tab {
@@ -363,13 +363,13 @@ html[data-theme="light"] .physical-folder-backplate {
   }
 
   .physical-folder-subtitle {
-    font-size: 0.54rem;
+    font-size: 0.56rem;
   }
 }
 
 @media (max-width: 374px) {
   .hand-folder-stage {
-    max-width: 290px;
+    max-width: 280px;
   }
 }
 
