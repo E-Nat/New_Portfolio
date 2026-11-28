@@ -1,0 +1,280 @@
+/* ==========================================================================
+   LIQUID GLASS PORTFOLIO FOLDER COMPONENT
+   Floating transparent glass folder with "My Portfolio", "Portfolio",
+   frosted glass effect, soft reflections, 3D depth, floating animation.
+   ========================================================================== */
+
+.folder-container {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  perspective: 1200px;
+  padding: 20px 0;
+}
+
+/* Floating animation wrapper */
+.folder-floating-wrapper {
+  position: relative;
+  width: 100%;
+  animation: float 6s ease-in-out infinite;
+  transform-style: preserve-3d;
+  transition: transform 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Ambient liquid light glow under folder */
+.folder-ambient-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 240px;
+  background: radial-gradient(circle, var(--text-muted) 0%, transparent 70%);
+  opacity: 0.12;
+  filter: blur(40px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Main Folder Outer Shell */
+.glass-folder {
+  position: relative;
+  width: 100%;
+  border-radius: var(--radius-xl);
+  background: var(--folder-bg);
+  border: 1px solid var(--folder-border);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
+  padding: 32px 28px 28px 28px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Folder Top Tab */
+.folder-tab {
+  position: absolute;
+  top: 0;
+  left: 28px;
+  padding: 8px 18px;
+  background: var(--folder-tab-bg);
+  border-left: 1px solid var(--folder-border);
+  border-right: 1px solid var(--folder-border);
+  border-bottom: 1px solid var(--folder-border);
+  border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.folder-tab-text {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.folder-tab-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  opacity: 0.7;
+}
+
+/* Reflection Sheen Across Folder */
+.folder-glass-sheen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--folder-reflection);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Inner Layers (3D Depth) */
+.folder-inner-stack {
+  position: relative;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  z-index: 2;
+}
+
+/* Top Sheet peeking */
+.folder-sheet-back {
+  border-radius: var(--radius-md);
+  background: var(--folder-inner-bg);
+  border: 1px solid var(--glass-border);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.folder-sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.folder-label-main {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.folder-label-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  padding: 4px 8px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+}
+
+/* Mini preview items inside the folder */
+.folder-preview-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.folder-preview-card {
+  height: 54px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+  transition: all var(--transition-normal);
+}
+
+.folder-preview-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  transform: translateY(-2px);
+}
+
+.folder-preview-icon {
+  color: var(--text-secondary);
+}
+
+.folder-preview-title {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Front Flap Glass Bar */
+.folder-front-flap {
+  margin-top: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-radius: var(--radius-md);
+  background: var(--glass-bg-active);
+  border: 1px solid var(--glass-border-hover);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--glass-highlight);
+}
+
+.folder-flap-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.folder-flap-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.folder-flap-count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.folder-flap-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+/* Decorative Floating Chips around the folder */
+.folder-floating-badge-1 {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-nav-bg);
+  border: 1px solid var(--glass-border-hover);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--glass-shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  animation: float-subtle 4s ease-in-out infinite alternate;
+  z-index: 4;
+}
+
+.folder-floating-badge-2 {
+  position: absolute;
+  bottom: -10px;
+  left: -8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-nav-bg);
+  border: 1px solid var(--glass-border-hover);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--glass-shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  animation: float-subtle 5s ease-in-out infinite alternate 1s;
+  z-index: 4;
+}
+
+@media (max-width: 640px) {
+  .folder-container {
+    max-width: 100%;
+    padding: 10px 0;
+  }
+
+  .folder-floating-badge-1,
+  .folder-floating-badge-2 {
+    display: none; /* Keep clean on small mobile */
+  }
+}

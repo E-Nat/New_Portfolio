@@ -1,0 +1,139 @@
+/* ==========================================================================
+   CSS VARIABLES — STRICT MONOCHROME DESIGN SYSTEM
+   ONLY: #000000, #FFFFFF, and Neutral Greys
+   NO: Purple, Blue, Pink, Green, Orange, or colorful accents.
+   ========================================================================== */
+
+:root {
+  /* Common System Values */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-pill: 9999px;
+
+  --transition-fast: 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  --nav-height: 64px;
+  --max-width: 1200px;
+}
+
+/* ==========================================================================
+   DARK THEME (Default)
+   Clean black background (#000000 / #080808) with pure white typography
+   ========================================================================== */
+html[data-theme="dark"] {
+  --bg-primary: #050505;
+  --bg-secondary: #0d0d0d;
+  --bg-tertiary: #141414;
+  
+  --text-primary: #ffffff;
+  --text-secondary: #a3a3a3;
+  --text-muted: #737373;
+  --text-faint: #404040;
+
+  /* Glass surfaces - subtle grey transparency */
+  --glass-bg: rgba(255, 255, 255, 0.035);
+  --glass-bg-hover: rgba(255, 255, 255, 0.07);
+  --glass-bg-active: rgba(255, 255, 255, 0.12);
+  --glass-nav-bg: rgba(10, 10, 10, 0.72);
+  
+  /* Glass borders - thin translucent neutral grey */
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-subtle: rgba(255, 255, 255, 0.05);
+  --glass-border-hover: rgba(255, 255, 255, 0.22);
+  --glass-border-focus: rgba(255, 255, 255, 0.35);
+
+  /* Glass reflections and inner highlights */
+  --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.15);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+  --glass-shadow-sm: 0 4px 16px 0 rgba(0, 0, 0, 0.3);
+  --glass-shadow-lg: 0 16px 48px 0 rgba(0, 0, 0, 0.6);
+
+  /* Primary Monochrome Accent Elements */
+  --btn-primary-bg: #ffffff;
+  --btn-primary-text: #000000;
+  --btn-primary-hover-bg: #e5e5e5;
+  --btn-primary-border: #ffffff;
+
+  --badge-bg: rgba(255, 255, 255, 0.06);
+  --badge-text: #e5e5e5;
+  --badge-border: rgba(255, 255, 255, 0.14);
+
+  /* Liquid Ambient Shapes */
+  --liquid-blob-1: rgba(255, 255, 255, 0.035);
+  --liquid-blob-2: rgba(255, 255, 255, 0.02);
+  --grid-line-color: rgba(255, 255, 255, 0.03);
+
+  /* Folder 3D Layers */
+  --folder-bg: rgba(255, 255, 255, 0.04);
+  --folder-tab-bg: rgba(255, 255, 255, 0.06);
+  --folder-inner-bg: rgba(20, 20, 20, 0.65);
+  --folder-reflection: linear-gradient(135deg, rgba(255,255,255,0.18) 0%, rgba(255,255,255,0.02) 60%, transparent 100%);
+  --folder-border: rgba(255, 255, 255, 0.16);
+
+  color-scheme: dark;
+}
+
+/* ==========================================================================
+   LIGHT THEME
+   Clean pure white background (#ffffff) with black typography (#000000)
+   ========================================================================== */
+html[data-theme="light"] {
+  --bg-primary: #ffffff;
+  --bg-secondary: #fafafa;
+  --bg-tertiary: #f4f4f4;
+
+  --text-primary: #000000;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --text-faint: #d4d4d4;
+
+  /* Glass surfaces - subtle grey transparency */
+  --glass-bg: rgba(0, 0, 0, 0.02);
+  --glass-bg-hover: rgba(0, 0, 0, 0.05);
+  --glass-bg-active: rgba(0, 0, 0, 0.09);
+  --glass-nav-bg: rgba(255, 255, 255, 0.78);
+
+  /* Glass borders - thin translucent neutral grey */
+  --glass-border: rgba(0, 0, 0, 0.08);
+  --glass-border-subtle: rgba(0, 0, 0, 0.04);
+  --glass-border-hover: rgba(0, 0, 0, 0.2);
+  --glass-border-focus: rgba(0, 0, 0, 0.35);
+
+  /* Glass reflections and inner highlights */
+  --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.04);
+  --glass-shadow-sm: 0 2px 10px 0 rgba(0, 0, 0, 0.03);
+  --glass-shadow-lg: 0 16px 40px 0 rgba(0, 0, 0, 0.06);
+
+  /* Primary Monochrome Accent Elements */
+  --btn-primary-bg: #000000;
+  --btn-primary-text: #ffffff;
+  --btn-primary-hover-bg: #262626;
+  --btn-primary-border: #000000;
+
+  --badge-bg: rgba(0, 0, 0, 0.04);
+  --badge-text: #171717;
+  --badge-border: rgba(0, 0, 0, 0.1);
+
+  /* Liquid Ambient Shapes */
+  --liquid-blob-1: rgba(0, 0, 0, 0.025);
+  --liquid-blob-2: rgba(0, 0, 0, 0.015);
+  --grid-line-color: rgba(0, 0, 0, 0.025);
+
+  /* Folder 3D Layers */
+  --folder-bg: rgba(255, 255, 255, 0.85);
+  --folder-tab-bg: rgba(245, 245, 245, 0.9);
+  --folder-inner-bg: rgba(250, 250, 250, 0.8);
+  --folder-reflection: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 50%, rgba(0,0,0,0.02) 100%);
+  --folder-border: rgba(0, 0, 0, 0.12);
+
+  color-scheme: light;
+}
