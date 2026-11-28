@@ -111,6 +111,9 @@ function ProjectDetailsBody({
             #{String(index + 1).padStart(2, '0')}
           </span>
           <div className="warp-header-badges">
+            {project.courseLabel && (
+              <span className="warp-course-tag">{project.courseLabel}</span>
+            )}
             {project.statusBadge && (
               <span className="warp-status-tag">{project.statusBadge}</span>
             )}
@@ -148,6 +151,14 @@ function ProjectDetailsBody({
             <span key={tech} className="warp-tech-pill">{tech}</span>
           ))}
         </div>
+
+        {/* Optional Training Program Context */}
+        {project.training && (
+          <div className="warp-training-block">
+            <span className="warp-meta-kicker">Training</span>
+            <p className="warp-training-text">{project.training}</p>
+          </div>
+        )}
 
         {/* Optional Team Credits */}
         {project.team && project.team.length > 0 && (

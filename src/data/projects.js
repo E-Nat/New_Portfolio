@@ -95,6 +95,23 @@ export const projectsData = [
   },
   {
     id: 4,
+    title: "Good Food Good Mood",
+    subtitle: "Food Website",
+    courseLabel: "COURSE PROJECT",
+    statusBadge: "COMPLETED",
+    description: "A web development project completed as part of the iSTAD Web Development Course, demonstrating practical application of web development skills.",
+    training: "iSTAD Training Center — Web Development Course",
+    image: "/assets/projects/good-food-good-mood.png",
+    imagePosition: "left center",
+    category: "Web Development",
+    technologies: ["React", "React Router", "Tailwind CSS", "Framer Motion", "CSS3", "Vite"],
+    githubUrl: null,
+    liveUrl: "https://goodfoodgoodmoood.netlify.app/",
+    demoLabel: "View Website",
+    featured: false
+  },
+  {
+    id: 5,
     title: "School Management Information System",
     subtitle: "Full-Stack Web Application",
     description: "Comprehensive educational administration portal featuring student enrollment records, attendance tracking, faculty course allocation, and automated grading analytics.",
@@ -106,7 +123,7 @@ export const projectsData = [
     featured: true
   },
   {
-    id: 5,
+    id: 6,
     title: "Vibe Tea & Craft Beverage Experience",
     subtitle: "E-Commerce & Digital Ordering Web App",
     description: "Modern web storefront with liquid-smooth interactive menus, custom sweetness/topping builders, cart checkout flows, and responsive mobile optimization.",
@@ -118,7 +135,7 @@ export const projectsData = [
     featured: false
   },
   {
-    id: 6,
+    id: 7,
     title: "Good Food Artisan Kitchen & Dining",
     subtitle: "Digital Menu & Reservation System",
     description: "High-performance restaurant web experience featuring dynamic menu management, table booking inquiries, and fast load times with minimalist aesthetic.",
@@ -130,7 +147,7 @@ export const projectsData = [
     featured: false
   },
   {
-    id: 7,
+    id: 8,
     title: "Campus Mobile Companion",
     subtitle: "Cross-Platform Mobile Application",
     description: "Native cross-platform mobile client built for high responsiveness, offline caching, push notifications, and seamless campus scheduling integration.",

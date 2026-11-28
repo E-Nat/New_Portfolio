@@ -268,10 +268,13 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
 .warp-header-badges {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 5px;
 }
 
-.warp-projects-section .warp-status-tag {
+.warp-projects-section .warp-status-tag,
+.warp-projects-section .warp-course-tag {
   font-family: var(--font-mono);
   font-size: 8px;
   font-weight: 500;
@@ -280,13 +283,35 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   white-space: nowrap;
-  color: var(--text-secondary);
-  background: var(--glass-bg-hover);
-  border: 1px solid var(--glass-border);
   padding: 2px 6px;
   border-radius: 4px;
   display: inline-flex;
   align-items: center;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    filter 0.22s ease;
+}
+
+.warp-projects-section .warp-status-tag {
+  color: var(--text-secondary);
+  background: var(--glass-bg-hover);
+  border: 1px solid var(--glass-border);
+}
+
+.warp-projects-section .warp-course-tag {
+  color: var(--text-muted);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+}
+
+.warp-projects-section .warp-status-tag:hover,
+.warp-projects-section .warp-course-tag:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  color: var(--text-primary);
+  filter: brightness(1.06);
 }
 
 .warp-projects-section .warp-project-number {
@@ -354,7 +379,7 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   color: var(--text-secondary);
   margin: 0 0 12px 0;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -408,6 +433,19 @@ html[data-theme="light"] .warp-mobile-image.logo-surface {
   flex-wrap: wrap;
   gap: 5px;
   margin-bottom: 10px;
+}
+
+/* Optional Training Program Metadata */
+.warp-training-block {
+  padding-top: 8px;
+  border-top: 1px solid var(--glass-border-subtle);
+}
+
+.warp-training-text {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin: 0;
 }
 
 /* Optional Team Credits */
@@ -958,6 +996,8 @@ html[data-theme="light"] .warp-gallery-backdrop {
   .warp-slide-card,
   .warp-project-img,
   .warp-category-badge,
+  .warp-status-tag,
+  .warp-course-tag,
   .warp-featured-tag,
   .warp-tech-pill,
   .filter-btn,
