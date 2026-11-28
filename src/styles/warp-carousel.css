@@ -115,34 +115,38 @@
   filter: grayscale(0%) contrast(1);
 }
 
-.warp-category-badge {
+.warp-projects-section .warp-category-badge {
   position: absolute;
   top: 14px;
   left: 14px;
-  padding: 3px 9px;
-  border-radius: 6px;
-  font-size: 0.65625rem; /* 10.5px */
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: 0.06em;
+  padding: 3px 7px;
+  min-height: 0;
+  border-radius: 4px;
+  font-size: 8px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
+  white-space: nowrap;
   background: var(--glass-nav-bg);
-  color: var(--text-primary);
+  color: var(--text-secondary);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--glass-shadow-sm);
   z-index: 2;
   transition:
     background-color 0.22s ease,
     border-color 0.22s ease,
+    color 0.22s ease,
     filter 0.22s ease;
 }
 
-.warp-category-badge:hover {
+.warp-projects-section .warp-category-badge:hover {
   background: var(--glass-bg-hover);
   border-color: var(--glass-border-hover);
-  filter: brightness(1.08);
+  color: var(--text-primary);
+  filter: brightness(1.06);
 }
 
 /* Right: Content Column */
@@ -162,28 +166,32 @@
   margin-bottom: 12px;
 }
 
-.warp-project-number {
+.warp-projects-section .warp-project-number {
   font-family: var(--font-mono);
-  font-size: 0.75rem; /* 12px */
+  font-size: 10px;
   font-weight: 500;
   line-height: 1;
+  min-height: 0;
   color: var(--text-muted);
-  letter-spacing: 0.05em;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
 }
 
-.warp-featured-tag {
-  font-size: 0.59375rem; /* 9.5px */
-  font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: 0.07em;
+.warp-projects-section .warp-featured-tag {
+  font-size: 8px;
+  font-weight: 500;
+  line-height: 1.4;
+  min-height: 0;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--text-secondary);
+  white-space: nowrap;
+  color: var(--text-muted);
   background: var(--badge-bg);
   border: 1px solid var(--badge-border);
   padding: 2px 6px;
-  border-radius: 5px;
+  border-radius: 4px;
   display: inline-flex;
   align-items: center;
   transition:
@@ -193,7 +201,7 @@
     filter 0.22s ease;
 }
 
-.warp-featured-tag:hover {
+.warp-projects-section .warp-featured-tag:hover {
   background: var(--glass-bg-hover);
   border-color: var(--glass-border-hover);
   color: var(--text-primary);
@@ -235,15 +243,21 @@
   margin-bottom: 24px;
 }
 
-.warp-tech-pill {
-  font-size: 0.71875rem; /* 11.5px */
+.warp-projects-section .warp-tech-pill {
+  font-size: 9px;
   font-family: var(--font-mono);
-  line-height: 1.35;
-  padding: 3px 8px;
-  border-radius: 5px;
+  font-weight: 400;
+  line-height: 1.3;
+  min-height: 0;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  padding: 3px 6px;
+  border-radius: 4px;
   background: var(--badge-bg);
   border: 1px solid var(--badge-border);
-  color: var(--text-secondary);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
@@ -251,7 +265,7 @@
     filter 0.2s ease;
 }
 
-.warp-tech-pill:hover {
+.warp-projects-section .warp-tech-pill:hover {
   background: var(--glass-bg-hover);
   border-color: var(--glass-border-hover);
   color: var(--text-primary);
@@ -426,21 +440,9 @@
    SMALL PHONE TWEAKS (≤ 540px & ≤ 390px)
    ========================================================================== */
 @media (max-width: 540px) {
-  .warp-category-badge {
+  .warp-projects-section .warp-category-badge {
     top: 12px;
     left: 12px;
-    font-size: 0.625rem; /* 10px */
-    padding: 2.5px 8px;
-  }
-
-  .warp-featured-tag {
-    font-size: 0.5625rem; /* 9px */
-    padding: 2px 5px;
-  }
-
-  .warp-tech-pill {
-    font-size: 0.6875rem; /* 11px */
-    padding: 2.5px 7px;
   }
 }
 
