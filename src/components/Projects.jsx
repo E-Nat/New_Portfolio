@@ -1,39 +1,31 @@
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
 import { Layers } from 'lucide-react';
-import ProjectCard from './ProjectCard';
+import WarpCarousel from './WarpCarousel';
 import { projectsData, projectCategories } from '../data/projects';
 import { useCursor } from '../context/CursorContext';
-import '../styles/sections.css';
+import '../styles/warp-carousel.css';
 
 /**
  * Projects Component (Section 3 — Projects)
- * Full-page slide presentation with category filters and staggered cards.
+ * Integrates the cinematic 3D Warp Carousel with perspective movement,
+ * depth translateZ recession, drag/touch gestures, and category filters.
  */
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('All');
+  const { setCursorVariant } = useCursor();
 
   const filteredProjects = activeCategory === 'All'
     ? projectsData
     : projectsData.filter((p) => p.category === activeCategory);
 
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1
-      }
-    }
-  };
-
   return (
-    <section id="projects" className="section full-page-section">
-      <div className="container">
+    <section id="projects" className="warp-projects-section full-page-section">
+      <div className="warp-projects-container">
         {/* Section Header with smooth entrance */}
         <motion.div
           className="section-header"
+          style={{ marginBottom: '20px' }}
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: false, amount: 0.3 }}
@@ -51,7 +43,7 @@ export default function Projects() {
 
         {/* Category Filter Tabs */}
         <motion.div
-          className="projects-filter-bar"
+          className="warp-filter-bar"
           role="tablist"
           aria-label="Project categories"
           initial={{ opacity: 0, y: 14 }}
@@ -69,24 +61,16 @@ export default function Projects() {
               onClick={() => setActiveCategory(cat)}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
+              onMouseEnter={() => setCursorVariant('hover')}
+              onMouseLeave={() => setCursorVariant('default')}
             >
               {cat}
             </motion.button>
           ))}
         </motion.div>
 
-        {/* Projects Grid with Framer Motion Stagger */}
-        <motion.div
-          className="projects-grid"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: false, amount: 0.15 }}
-        >
-          {filteredProjects.map((project, idx) => (
-            <ProjectCard key={project.id} project={project} index={idx} />
-          ))}
-        </motion.div>
+        {/* 3D Warp Carousel Showcase */}
+        <WarpCarousel projects={filteredProjects} />
       </div>
     </section>
   );
