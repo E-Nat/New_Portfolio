@@ -1,7 +1,15 @@
 /* ==========================================================================
-   ABOUT ME SECTION STYLES — STRICT MONOCHROME EDITORIAL
-   Contains strictly ONE cohesive professional introduction.
+   ABOUT ME SECTION STYLES — COMPACT MONOCHROME EDITORIAL CARDS
+   Frosted-glass surfaces, thin borders, balanced 2-column composition.
    ========================================================================== */
+
+html[data-theme="dark"] .about-me-section {
+  --about-card-sheen: rgba(255, 255, 255, 0.1);
+}
+
+html[data-theme="light"] .about-me-section {
+  --about-card-sheen: rgba(0, 0, 0, 0.045);
+}
 
 .about-me-section {
   position: relative;
@@ -14,18 +22,15 @@
   box-sizing: border-box;
   overflow: visible;
   padding-top: calc(var(--nav-height) + 40px);
-  padding-bottom: 80px;
+  padding-bottom: 72px;
 }
 
 /* Subtle Architectural Grid Background Accent */
 .about-grid-bg {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-size: 48px 48px;
-  background-image: 
+  background-image:
     linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse at 50% 50%, black 50%, transparent 95%);
@@ -38,44 +43,33 @@
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 920px;
+  max-width: 1020px;
   margin: 0 auto;
   padding: 0 24px;
   box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
 }
 
-/* Minimalist Editorial Liquid Glass Frame */
-.about-editorial-frame {
-  position: relative;
-  width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-xl);
-  padding: 56px 64px;
-  backdrop-filter: blur(28px);
-  -webkit-backdrop-filter: blur(28px);
-  box-shadow: var(--glass-highlight), var(--glass-shadow-lg), 0 4px 20px rgba(0, 0, 0, 0.04);
-  box-sizing: border-box;
+/* ==========================================================================
+   TOP EDITORIAL INTRODUCTION
+   ========================================================================== */
+.about-intro-header {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
+  max-width: 720px;
 }
 
-.about-editorial-frame:hover {
-  border-color: var(--glass-border-hover);
-  box-shadow: var(--glass-highlight), 0 20px 48px var(--shadow);
-}
-
-/* Tag Badge */
 .about-tag-badge {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 5px 14px;
-  font-size: 0.78125rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-primary);
   background: var(--glass-bg);
@@ -84,17 +78,16 @@
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
-  margin-bottom: 20px;
+  margin-bottom: 16px;
 }
 
-/* Large Main Heading (Letter-by-Letter) */
 .about-main-heading {
-  font-size: clamp(2.3rem, 5.5vw, 3.8rem);
+  font-size: clamp(2.15rem, 4.8vw, 3.35rem);
   font-weight: 850;
   letter-spacing: -0.04em;
   color: var(--text-primary);
-  line-height: 1.15;
-  margin: 0 0 14px 0;
+  line-height: 1.12;
+  margin: 0 0 16px 0;
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -120,48 +113,222 @@
   display: inline-block;
 }
 
-/* Subtitle */
-.about-subtitle {
-  font-family: var(--font-mono);
-  font-size: clamp(0.9rem, 2vw, 1.05rem);
-  font-weight: 500;
-  color: var(--text-muted);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  margin: 0 0 24px 0;
-}
-
-/* Editorial Accent Divider */
-.about-editorial-divider {
-  width: 56px;
-  height: 2px;
-  background: var(--text-primary);
-  opacity: 0.35;
-  margin-bottom: 28px;
-}
-
-/* Description Paragraphs Stack */
-.about-editorial-text-stack {
-  width: 100%;
+.about-intro-copy {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 8px;
 }
 
-.about-editorial-p {
-  font-size: clamp(1.05rem, 2.1vw, 1.22rem);
-  line-height: 1.82;
-  color: var(--text-secondary);
-  font-weight: 400;
-  letter-spacing: -0.01em;
+.about-intro-lead {
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
   margin: 0;
 }
 
-.about-editorial-lead {
+.about-intro-sub {
+  font-size: clamp(0.925rem, 1.7vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   EDITORIAL INFORMATION CARDS GRID (2-Column Desktop / 1-Column Mobile)
+   ========================================================================== */
+.about-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  perspective: 1200px;
+}
+
+.about-info-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 26px;
+  border-radius: var(--radius-lg);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
+  box-sizing: border-box;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    border-color var(--transition-normal),
+    background-color var(--transition-normal),
+    box-shadow var(--transition-normal);
+}
+
+.about-info-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+}
+
+/* Moving Glass Reflection Overlay */
+.about-card-sheen {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+  z-index: 0;
+}
+
+.about-info-card:hover .about-card-sheen {
+  opacity: 1;
+}
+
+/* Card Top Meta & Icon Row */
+.about-card-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.about-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.about-card-index {
+  color: var(--text-muted);
+}
+
+.about-card-sep {
+  color: var(--text-faint);
+}
+
+.about-card-label {
+  color: var(--text-secondary);
+}
+
+.about-card-icon {
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
   color: var(--text-primary);
-  font-size: clamp(1.125rem, 2.3vw, 1.3rem);
-  line-height: 1.76;
+  transition:
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color var(--transition-normal),
+    background-color var(--transition-normal);
+}
+
+.about-info-card:hover .about-card-icon {
+  transform: scale(1.08) rotate(-4deg);
+  border-color: var(--glass-border-hover);
+}
+
+/* Card Body */
+.about-card-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.about-card-title {
+  font-size: 1.08rem;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  line-height: 1.35;
+  margin: 0 0 6px 0;
+}
+
+.about-card-subtitle {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Training List Entries */
+.about-card-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.about-card-list-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.about-card-list-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.about-card-list-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+/* Interests Pills */
+.about-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-interest-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
   font-weight: 500;
+  color: var(--text-primary);
+  background: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.about-info-card:hover .about-interest-pill {
+  border-color: var(--glass-border-hover);
 }
 
 /* ==========================================================================
@@ -169,21 +336,24 @@
    ========================================================================== */
 @media (max-width: 860px) {
   .about-me-section {
-    padding-top: calc(var(--nav-height) + 24px);
-    padding-bottom: 60px;
+    padding-top: calc(var(--nav-height) + 28px);
+    padding-bottom: 56px;
   }
 
-  .about-editorial-frame {
-    padding: 40px 32px;
-    border-radius: var(--radius-lg);
+  .about-editorial-container {
+    gap: 26px;
   }
 
-  .about-main-heading {
-    font-size: clamp(2rem, 5vw, 2.8rem);
+  .about-cards-grid {
+    gap: 14px;
+  }
+
+  .about-info-card {
+    padding: 20px 22px;
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .about-me-section {
     padding-top: calc(var(--nav-height-mobile) + 20px);
     padding-bottom: 48px;
@@ -191,36 +361,27 @@
 
   .about-editorial-container {
     padding: 0 16px;
-  }
-
-  .about-editorial-frame {
-    padding: 30px 20px;
-    border-radius: var(--radius-md);
+    gap: 22px;
   }
 
   .about-main-heading {
-    font-size: 1.85rem;
-    margin-bottom: 10px;
+    font-size: 1.95rem;
+    margin-bottom: 12px;
   }
 
-  .about-subtitle {
-    font-size: 0.8125rem;
-    margin-bottom: 18px;
+  .about-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
   }
 
-  .about-editorial-divider {
-    margin-bottom: 20px;
-    width: 40px;
+  .about-info-card {
+    padding: 18px 18px;
+    gap: 16px;
+    border-radius: var(--radius-md);
   }
 
-  .about-editorial-p {
-    font-size: 0.95rem;
-    line-height: 1.68;
-  }
-
-  .about-editorial-lead {
+  .about-card-title {
     font-size: 1rem;
-    line-height: 1.65;
   }
 }
 
@@ -229,8 +390,10 @@
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
   .about-char-span,
-  .about-editorial-frame,
-  .about-editorial-divider {
+  .about-info-card,
+  .about-card-icon,
+  .about-card-sheen,
+  .about-interest-pill {
     animation: none !important;
     transition: none !important;
     transform: none !important;

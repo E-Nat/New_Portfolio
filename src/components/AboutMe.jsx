@@ -1,24 +1,147 @@
-import React from 'react';
-import { motion } from 'motion/react';
-import { User } from 'lucide-react';
+import React, { useRef } from 'react';
+import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
+import { Briefcase, Compass, GraduationCap, Terminal, User } from 'lucide-react';
 import { aboutMeData } from '../data/aboutMe';
+import { useCursor } from '../context/CursorContext';
 import '../styles/about-me.css';
+
+const CARD_ICONS = {
+  graduation: GraduationCap,
+  briefcase: Briefcase,
+  terminal: Terminal,
+  compass: Compass
+};
+
+/**
+ * EditorialInfoCard
+ * Monochrome frosted-glass card with subtle 3D pointer tilt,
+ * moving glass sheen reflection, and smooth icon hover transition.
+ */
+function EditorialInfoCard({ card, index, variants }) {
+  const { setCursorVariant } = useCursor();
+  const cardRef = useRef(null);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const springConfig = { damping: 24, stiffness: 240 };
+  const smoothX = useSpring(mouseX, springConfig);
+  const smoothY = useSpring(mouseY, springConfig);
+
+  const rotateX = useTransform(smoothY, [-0.5, 0.5], [3, -3]);
+  const rotateY = useTransform(smoothX, [-0.5, 0.5], [-3, 3]);
+  const sheenX = useTransform(smoothX, [-0.5, 0.5], ['15%', '85%']);
+  const sheenY = useTransform(smoothY, [-0.5, 0.5], ['15%', '85%']);
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current || window.matchMedia('(pointer: coarse)').matches) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
+    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
+  };
+
+  const handleMouseEnter = () => {
+    setCursorVariant('hover');
+  };
+
+  const handleMouseLeave = () => {
+    mouseX.set(0);
+    mouseY.set(0);
+    setCursorVariant('default');
+  };
+
+  const IconComponent = CARD_ICONS[card.icon] || Compass;
+
+  return (
+    <motion.article
+      ref={cardRef}
+      className="about-info-card"
+      variants={variants}
+      style={{
+        rotateX,
+        rotateY,
+        transformPerspective: 900
+      }}
+      whileHover={{ y: -3 }}
+      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      onMouseMove={handleMouseMove}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      aria-label={`${card.category}: ${card.title || ''}`}
+    >
+      {/* Soft Moving Monochrome Glass Reflection */}
+      <motion.div
+        className="about-card-sheen"
+        style={{
+          background: useTransform(
+            [sheenX, sheenY],
+            ([x, y]) =>
+              `radial-gradient(circle 180px at ${x} ${y}, var(--about-card-sheen) 0%, transparent 75%)`
+          )
+        }}
+        aria-hidden="true"
+      />
+
+      {/* Card Header Row */}
+      <div className="about-card-header">
+        <div className="about-card-meta">
+          <span className="about-card-index">{card.number}</span>
+          <span className="about-card-sep" aria-hidden="true">/</span>
+          <span className="about-card-label">{card.category}</span>
+        </div>
+
+        <div className="about-card-icon" aria-hidden="true">
+          <IconComponent size={16} strokeWidth={1.8} />
+        </div>
+      </div>
+
+      {/* Card Content */}
+      <div className="about-card-body">
+        {card.type === 'primary' && (
+          <>
+            <h3 className="about-card-title">{card.title}</h3>
+            <p className="about-card-subtitle">{card.subtitle}</p>
+          </>
+        )}
+
+        {card.type === 'list' && (
+          <ul className="about-card-list">
+            {card.entries.map((entry) => (
+              <li key={entry.title} className="about-card-list-item">
+                <span className="about-card-list-title">{entry.title}</span>
+                <span className="about-card-list-meta">{entry.meta}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {card.type === 'tags' && (
+          <div className="about-card-tags">
+            {card.items.map((item) => (
+              <span key={item} className="about-interest-pill">
+                {item}
+              </span>
+            ))}
+          </div>
+        )}
+      </div>
+    </motion.article>
+  );
+}
 
 /**
  * AboutMe Component (Section 02)
- * Minimalist editorial presentation containing strictly one short professional introduction.
- * Features letter-by-letter heading reveals, subtle Liquid Glass framing,
- * and progressive text animations with generous whitespace.
+ * Compact editorial introduction paired with a balanced 2x2 monochrome
+ * Liquid Glass information-card grid.
  */
 export default function AboutMe() {
-  // Heading letter-by-letter animation variants
   const headingContainerVariants = {
     hidden: { opacity: 1 },
     visible: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.03,
-        delayChildren: 0.12
+        staggerChildren: 0.028,
+        delayChildren: 0.08
       }
     }
   };
@@ -35,17 +158,27 @@ export default function AboutMe() {
     }
   };
 
-  const paragraphVariants = {
+  const gridVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.09,
+        delayChildren: 0.22
+      }
+    }
+  };
+
+  const cardVariants = {
     hidden: { opacity: 0, y: 20 },
-    visible: (i) => ({
+    visible: {
       opacity: 1,
       y: 0,
       transition: {
-        duration: 0.65,
-        delay: 0.25 + i * 0.14,
+        duration: 0.55,
         ease: [0.16, 1, 0.3, 1]
       }
-    })
+    }
   };
 
   const titleWords = aboutMeData.heading.split(' ');
@@ -56,27 +189,25 @@ export default function AboutMe() {
       <div className="about-grid-bg" aria-hidden="true" />
 
       <div className="container about-editorial-container">
-        {/* Minimalist Editorial Liquid Glass Frame */}
-        <motion.div
-          className="about-editorial-frame"
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.05 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-        >
-          {/* Top Tag Badge */}
-          <div className="about-tag-badge">
+        {/* Top Editorial Introduction */}
+        <div className="about-intro-header">
+          <motion.div
+            className="about-tag-badge"
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
             <User size={13} />
             <span>{aboutMeData.sectionTag}</span>
-          </div>
+          </motion.div>
 
-          {/* Large Main Heading (Letter-by-Letter) */}
           <motion.h2
             className="about-main-heading"
             variants={headingContainerVariants}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, amount: 0.05 }}
+            viewport={{ once: true, amount: 0.1 }}
             aria-label={aboutMeData.heading}
           >
             {titleWords.map((word, wIdx) => (
@@ -91,49 +222,41 @@ export default function AboutMe() {
                     </motion.span>
                   </span>
                 ))}
-                {wIdx < titleWords.length - 1 && <span className="about-title-space">&nbsp;</span>}
+                {wIdx < titleWords.length - 1 && (
+                  <span className="about-title-space">&nbsp;</span>
+                )}
               </span>
             ))}
           </motion.h2>
 
-          {/* Subtitle */}
-          <motion.p
-            className="about-subtitle"
+          <motion.div
+            className="about-intro-copy"
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.55, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
+            viewport={{ once: true, amount: 0.1 }}
+            transition={{ duration: 0.55, delay: 0.16, ease: [0.16, 1, 0.3, 1] }}
           >
-            {aboutMeData.subtitle}
-          </motion.p>
+            <p className="about-intro-lead">{aboutMeData.intro[0]}</p>
+            <p className="about-intro-sub">{aboutMeData.intro[1]}</p>
+          </motion.div>
+        </div>
 
-          {/* Decorative Minimalist Dividing Line */}
-          <motion.div
-            className="about-editorial-divider"
-            initial={{ scaleX: 0, opacity: 0 }}
-            whileInView={{ scaleX: 1, opacity: 1 }}
-            viewport={{ once: true, amount: 0.05 }}
-            transition={{ duration: 0.7, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            style={{ originX: 0 }}
-            aria-hidden="true"
-          />
-
-          {/* Description Paragraphs Stack */}
-          <div className="about-editorial-text-stack">
-            {aboutMeData.description.map((paragraph, idx) => (
-              <motion.p
-                key={idx}
-                custom={idx}
-                variants={paragraphVariants}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, amount: 0.05 }}
-                className={`about-editorial-p ${idx === 0 ? 'about-editorial-lead' : ''}`}
-              >
-                {paragraph}
-              </motion.p>
-            ))}
-          </div>
+        {/* Balanced Two-Column Editorial Information Cards */}
+        <motion.div
+          className="about-cards-grid"
+          variants={gridVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.1 }}
+        >
+          {aboutMeData.cards.map((card, idx) => (
+            <EditorialInfoCard
+              key={card.id}
+              card={card}
+              index={idx}
+              variants={cardVariants}
+            />
+          ))}
         </motion.div>
       </div>
     </section>
