@@ -5,44 +5,20 @@ import '../styles/navbar.css';
 
 /**
  * Navbar Component
- * Floating glass navigation bar with centered items and right theme toggle.
- * Strictly NO logo and NO name beside logo as required.
+ * Floating translucent glass navigation bar with centered items and theme toggle on right.
+ * Preserves exact requested navigation items: Home, About, Projects, Skills, Contact.
+ * Strictly NO logo and NO name in navbar.
  */
-export default function Navbar() {
-  const [activeSection, setActiveSection] = useState('home');
+export default function Navbar({ activeSection, onNavigate }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { label: 'Home', href: '#home' },
-    { label: 'About', href: '#about' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Skills', href: '#skills' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', href: '#home', id: 'home' },
+    { label: 'About', href: '#about', id: 'about' },
+    { label: 'Projects', href: '#projects', id: 'projects' },
+    { label: 'Skills', href: '#skills', id: 'skills' },
+    { label: 'Contact', href: '#contact', id: 'contact' },
   ];
-
-  // Scroll spy to highlight active nav item
-  useEffect(() => {
-    const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'contact'];
-      const scrollPos = window.scrollY + 200;
-
-      for (const sectionId of sections) {
-        const el = document.getElementById(sectionId);
-        if (el) {
-          const top = el.offsetTop;
-          const height = el.offsetHeight;
-          if (scrollPos >= top && scrollPos < top + height) {
-            setActiveSection(sectionId);
-            break;
-          }
-        }
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
 
   // Close mobile drawer on escape
   useEffect(() => {
@@ -55,11 +31,15 @@ export default function Navbar() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [mobileMenuOpen]);
 
-  const handleNavClick = (href) => {
+  const handleNavClick = (href, id) => {
     setMobileMenuOpen(false);
-    const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
+    if (onNavigate) {
+      onNavigate(id);
+    } else {
+      const target = document.querySelector(href);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
     }
   };
 
@@ -70,8 +50,9 @@ export default function Navbar() {
           {/* Centered Navigation Links (Desktop) */}
           <ul className="nav-links">
             {navItems.map((item) => {
-              const sectionId = item.href.replace('#', '');
-              const isActive = activeSection === sectionId;
+              // Highlight active based on activeSection
+              const isActive = activeSection === item.id || 
+                (item.id === 'about' && activeSection === 'skills');
               return (
                 <li key={item.href}>
                   <a
@@ -79,7 +60,7 @@ export default function Navbar() {
                     className={`nav-link ${isActive ? 'active' : ''}`}
                     onClick={(e) => {
                       e.preventDefault();
-                      handleNavClick(item.href);
+                      handleNavClick(item.href, item.id);
                     }}
                     aria-current={isActive ? 'page' : undefined}
                   >
@@ -118,8 +99,7 @@ export default function Navbar() {
       {/* Mobile Drawer Menu */}
       <div className={`mobile-drawer ${mobileMenuOpen ? 'open' : ''}`} role="dialog" aria-modal="true">
         {navItems.map((item) => {
-          const sectionId = item.href.replace('#', '');
-          const isActive = activeSection === sectionId;
+          const isActive = activeSection === item.id;
           return (
             <a
               key={item.href}
@@ -127,7 +107,7 @@ export default function Navbar() {
               className={`nav-link ${isActive ? 'active' : ''}`}
               onClick={(e) => {
                 e.preventDefault();
-                handleNavClick(item.href);
+                handleNavClick(item.href, item.id);
               }}
             >
               {item.label}

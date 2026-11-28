@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { FolderGit2, Layers } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Layers } from 'lucide-react';
 import ProjectCard from './ProjectCard';
 import { projectsData, projectCategories } from '../data/projects';
 import '../styles/sections.css';
 
 /**
- * Projects Component
- * Displays filtered list of projects with modern monochrome liquid glass cards.
+ * Projects Component (Section 3 — Projects)
+ * Full-page slide presentation with category filters and staggered cards.
  */
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -15,43 +16,76 @@ export default function Projects() {
     ? projectsData
     : projectsData.filter((p) => p.category === activeCategory);
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: 0.1
+      }
+    }
+  };
+
   return (
-    <section id="projects" className="section">
+    <section id="projects" className="section full-page-section">
       <div className="container">
-        {/* Section Header */}
-        <div className="section-header">
+        {/* Section Header with smooth entrance */}
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div className="section-tag">
             <Layers size={13} />
             <span>Curated Works</span>
           </div>
-          <h2 className="section-title">Featured Projects</h2>
+          <h2 className="section-title">Featured Projects ↘</h2>
           <p className="section-subtitle">
             A selection of web applications and system solutions engineered for performance, clean UI, and real-world utility.
           </p>
-        </div>
+        </motion.div>
 
         {/* Category Filter Tabs */}
-        <div className="projects-filter-bar" role="tablist" aria-label="Project categories">
+        <motion.div
+          className="projects-filter-bar"
+          role="tablist"
+          aria-label="Project categories"
+          initial={{ opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+        >
           {projectCategories.map((cat) => (
-            <button
+            <motion.button
               key={cat}
               type="button"
               role="tab"
               aria-selected={activeCategory === cat}
               className={`filter-btn ${activeCategory === cat ? 'active' : ''}`}
               onClick={() => setActiveCategory(cat)}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
             >
               {cat}
-            </button>
+            </motion.button>
           ))}
-        </div>
+        </motion.div>
 
-        {/* Projects Grid */}
-        <div className="projects-grid">
-          {filteredProjects.map((project) => (
-            <ProjectCard key={project.id} project={project} />
+        {/* Projects Grid with Framer Motion Stagger */}
+        <motion.div
+          className="projects-grid"
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: false, amount: 0.15 }}
+        >
+          {filteredProjects.map((project, idx) => (
+            <ProjectCard key={project.id} project={project} index={idx} />
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 @import './variables.css';
 
 /* ==========================================================================
-   GLOBAL RESET & BASE STYLES
+   GLOBAL RESET & FULL-PAGE SCROLL SNAP STYLES
    ========================================================================== */
 *, *::before, *::after {
   box-sizing: border-box;
@@ -12,10 +12,18 @@
 html {
   font-family: var(--font-sans);
   scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
   -webkit-text-size-adjust: 100%;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Softer scroll snap proximity on tablets and mobile to avoid trapping on tall content */
+@media (max-width: 900px) {
+  html {
+    scroll-snap-type: y proximity;
+  }
 }
 
 body {
@@ -29,7 +37,7 @@ body {
 
 /* Custom Minimalist Monochrome Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg-primary);
@@ -40,6 +48,30 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-muted);
+}
+
+/* ==========================================================================
+   FULL-PAGE PRESENTATION SECTION SLIDES
+   ========================================================================== */
+.full-page-section {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  scroll-snap-align: start;
+  scroll-snap-stop: normal;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--nav-height) + 20px) 0 40px 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 900px) {
+  .full-page-section {
+    min-height: 100vh;
+    height: auto;
+    padding: calc(var(--nav-height) + 24px) 0 60px 0;
+  }
 }
 
 /* ==========================================================================
@@ -60,14 +92,8 @@ body {
 
 .section {
   position: relative;
-  padding: 100px 0;
+  padding: 80px 0;
   z-index: 1;
-}
-
-@media (max-width: 768px) {
-  .section {
-    padding: 70px 0;
-  }
 }
 
 /* ==========================================================================
@@ -75,8 +101,8 @@ body {
    ========================================================================== */
 .section-header {
   text-align: center;
-  max-width: 640px;
-  margin: 0 auto 56px auto;
+  max-width: 680px;
+  margin: 0 auto 40px auto;
 }
 
 .section-tag {
@@ -94,7 +120,7 @@ body {
   border-radius: var(--radius-pill);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .section-title {
@@ -102,7 +128,7 @@ body {
   font-weight: 700;
   letter-spacing: -0.03em;
   color: var(--text-primary);
-  margin-bottom: 14px;
+  margin-bottom: 12px;
   line-height: 1.2;
 }
 

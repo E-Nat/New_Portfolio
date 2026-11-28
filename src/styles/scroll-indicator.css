@@ -1,0 +1,94 @@
+/* ==========================================================================
+   MINIMAL MONOCHROME SCROLL PROGRESS INDICATOR
+   Fixed on the right side, showing 5 sections with smooth click navigation
+   ========================================================================== */
+
+.scroll-indicator-wrapper {
+  position: fixed;
+  right: 28px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-nav-bg);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
+  transition: opacity var(--transition-normal);
+}
+
+.indicator-dot-btn {
+  position: relative;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  outline: none;
+}
+
+.indicator-dot-btn:focus-visible .indicator-dot-inner {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+.indicator-dot-inner {
+  width: 7px;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--text-muted);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.indicator-dot-btn:hover .indicator-dot-inner {
+  background: var(--text-secondary);
+  transform: scale(1.3);
+}
+
+.indicator-dot-btn.active .indicator-dot-inner {
+  height: 24px;
+  background: var(--text-primary);
+  box-shadow: 0 0 10px var(--glass-border-hover);
+}
+
+/* Tooltip on Hover */
+.indicator-tooltip {
+  position: absolute;
+  right: calc(100% + 14px);
+  white-space: nowrap;
+  padding: 5px 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+  background: var(--glass-nav-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: all var(--transition-fast);
+}
+
+.indicator-dot-btn:hover .indicator-tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Hide or compact on smaller screens to keep viewport clean */
+@media (max-width: 768px) {
+  .scroll-indicator-wrapper {
+    display: none;
+  }
+}

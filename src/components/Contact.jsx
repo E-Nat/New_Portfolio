@@ -1,13 +1,14 @@
 import React, { useState } from 'react';
+import { motion } from 'framer-motion';
 import { Mail, Send, MessageSquare, Check, AlertCircle } from 'lucide-react';
 import { Github, Linkedin } from './Icons';
 import { personalInfo } from '../data/skills';
+import Footer from './Footer';
 import '../styles/sections.css';
 
 /**
- * Contact Component
- * Professional contact section with email, GitHub, LinkedIn,
- * and an interactive message form with validation feedback.
+ * Contact Component (Section 5 — Contact)
+ * Staggered contact cards, interactive message form, and smooth footer.
  */
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -37,7 +38,6 @@ export default function Contact() {
 
     setStatus({ submitting: true, submitted: false, error: null });
 
-    // Simulate instant responsive submission
     setTimeout(() => {
       setStatus({
         submitting: false,
@@ -48,29 +48,64 @@ export default function Contact() {
     }, 800);
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.12,
+        delayChildren: 0.1
+      }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, x: -20 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] }
+    }
+  };
+
   return (
-    <section id="contact" className="section">
-      <div className="container">
-        {/* Section Header */}
-        <div className="section-header">
+    <section id="contact" className="section full-page-section" style={{ flexDirection: 'column', justifyContent: 'space-between' }}>
+      <div className="container" style={{ width: '100%', margin: 'auto 0' }}>
+        {/* Section Header with smooth slide-in */}
+        <motion.div
+          className="section-header"
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: false, amount: 0.3 }}
+          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        >
           <div className="section-tag">
             <MessageSquare size={13} />
             <span>Get in Touch</span>
           </div>
-          <h2 className="section-title">Let's Connect</h2>
+          <h2 className="section-title">Let's Connect ↘</h2>
           <p className="section-subtitle">
             I am currently looking for job and internship opportunities in Web Development. Reach out to discuss open roles or collaborations.
           </p>
-        </div>
+        </motion.div>
 
         <div className="contact-grid">
           {/* Left Column: Direct Links & Info */}
-          <div className="contact-info-panel">
+          <motion.div
+            className="contact-info-panel"
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: false, amount: 0.2 }}
+          >
             {/* Email Card */}
-            <a
+            <motion.a
               href={`mailto:${personalInfo.socialLinks.email}`}
               className="contact-card-link"
               title="Send an email"
+              variants={cardVariants}
+              whileHover={{ x: 6 }}
+              whileTap={{ scale: 0.98 }}
             >
               <div className="contact-card-icon">
                 <Mail size={20} />
@@ -79,15 +114,18 @@ export default function Contact() {
                 <span className="contact-card-label">Email</span>
                 <span className="contact-card-val">{personalInfo.socialLinks.email}</span>
               </div>
-            </a>
+            </motion.a>
 
             {/* LinkedIn Card */}
-            <a
+            <motion.a
               href={personalInfo.socialLinks.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="contact-card-link"
               title="Visit LinkedIn Profile"
+              variants={cardVariants}
+              whileHover={{ x: 6 }}
+              whileTap={{ scale: 0.98 }}
             >
               <div className="contact-card-icon">
                 <Linkedin size={20} />
@@ -96,15 +134,18 @@ export default function Contact() {
                 <span className="contact-card-label">LinkedIn</span>
                 <span className="contact-card-val">in/sokny-enat</span>
               </div>
-            </a>
+            </motion.a>
 
             {/* GitHub Card */}
-            <a
+            <motion.a
               href={personalInfo.socialLinks.github}
               target="_blank"
               rel="noopener noreferrer"
               className="contact-card-link"
               title="Visit GitHub Repositories"
+              variants={cardVariants}
+              whileHover={{ x: 6 }}
+              whileTap={{ scale: 0.98 }}
             >
               <div className="contact-card-icon">
                 <Github size={20} />
@@ -113,11 +154,17 @@ export default function Contact() {
                 <span className="contact-card-label">GitHub</span>
                 <span className="contact-card-val">github.com/enat-dev</span>
               </div>
-            </a>
-          </div>
+            </motion.a>
+          </motion.div>
 
           {/* Right Column: Contact Form */}
-          <div className="contact-form-panel">
+          <motion.div
+            className="contact-form-panel"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: false, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.15 }}
+          >
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="form-group">
                 <label htmlFor="contact-name" className="form-label">
@@ -195,19 +242,24 @@ export default function Contact() {
                 </div>
               )}
 
-              <button
+              <motion.button
                 type="submit"
                 className="btn btn-primary"
                 disabled={status.submitting}
                 style={{ alignSelf: 'flex-start', marginTop: '6px' }}
+                whileHover={{ scale: 1.03, y: -2 }}
+                whileTap={{ scale: 0.98 }}
               >
                 <span>{status.submitting ? 'Sending...' : 'Send Message'}</span>
                 <Send size={15} />
-              </button>
+              </motion.button>
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
+
+      {/* Embedded Minimal Footer */}
+      <Footer />
     </section>
   );
 }
