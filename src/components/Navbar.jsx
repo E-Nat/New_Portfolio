@@ -65,8 +65,7 @@ export default function Navbar({ activeSection, onNavigate }) {
           {/* Centered Navigation Links (Desktop) */}
           <ul className="nav-links">
             {navItems.map((item) => {
-              const isActive = activeSection === item.id || 
-                (item.id === 'about' && activeSection === 'skills');
+              const isActive = activeSection === item.id;
               return (
                 <li key={item.href} style={{ position: 'relative' }}>
                   <a

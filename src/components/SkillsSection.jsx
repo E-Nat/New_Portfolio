@@ -1,16 +1,14 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useReducedMotion, useSpring, useTransform } from 'motion/react';
-import { Cpu } from 'lucide-react';
-import { TechIcon } from './TechIcons';
-import { skillRows, skillsHeader } from '../data/skills';
+import { skillsEditorial } from '../data/skills';
 import { useCursor } from '../context/CursorContext';
 
 /**
- * SkillPill Component
- * Compact monochrome Liquid Glass technology pill with sequential entrance,
- * restrained scale + lift hover, brightened border, and pointer-tracked sheen.
+ * EditorialTechPill
+ * Compact outlined Liquid Glass pill that softly fills on hover
+ * with subtle scale, lift, and pointer-tracked monochrome reflection.
  */
-function SkillPill({ skill, variants, shouldReduceMotion }) {
+function EditorialTechPill({ label, variants, shouldReduceMotion }) {
   const { setCursorVariant } = useCursor();
   const pillRef = useRef(null);
 
@@ -44,134 +42,205 @@ function SkillPill({ skill, variants, shouldReduceMotion }) {
   };
 
   return (
-    <motion.div
+    <motion.span
       ref={pillRef}
-      className="skill-glass-pill"
+      className="toc-tech-pill"
       variants={variants}
-      whileHover={shouldReduceMotion ? undefined : { scale: 1.05, y: -3 }}
-      transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+      whileHover={shouldReduceMotion ? undefined : { scale: 1.045, y: -2 }}
+      transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
       role="listitem"
     >
-      {/* Subtle Moving Monochrome Glass Reflection */}
       <motion.span
-        className="skill-pill-sheen"
+        className="toc-pill-sheen"
         style={{
           background: useTransform(
             [sheenX, sheenY],
             ([x, y]) =>
-              `radial-gradient(circle 72px at ${x} ${y}, var(--skill-pill-sheen) 0%, transparent 75%)`
+              `radial-gradient(circle 68px at ${x} ${y}, var(--toc-pill-sheen) 0%, transparent 75%)`
           )
         }}
         aria-hidden="true"
       />
-
-      <span className="skill-pill-icon" aria-hidden="true">
-        <TechIcon name={skill.icon || skill.name} size={15} />
-      </span>
-      <span className="skill-pill-label">{skill.name}</span>
-    </motion.div>
+      <span className="toc-pill-label">{label}</span>
+    </motion.span>
   );
 }
 
 /**
  * SkillsSection Component (Section 03 — Skills)
- * Minimal two-row animated Liquid Glass technology showcase on desktop,
- * wrapping gracefully on tablet and mobile without horizontal overflow.
+ * Editorial Table-of-Contents inspired asymmetric showcase:
+ * Left: Oversized "TECH / STACK ↘" typography & short description.
+ * Right: Grouped technology categories with sequential Liquid Glass pills.
  */
 export default function SkillsSection() {
   const shouldReduceMotion = useReducedMotion();
 
-  const pillVariants = {
-    hidden: shouldReduceMotion
-      ? { opacity: 1, y: 0, scale: 1 }
-      : { opacity: 0, y: 16, scale: 0.9 },
+  const headingVariants = {
+    hidden: {},
     visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
       transition: {
-        duration: 0.45,
+        staggerChildren: shouldReduceMotion ? 0 : 0.035,
+        delayChildren: shouldReduceMotion ? 0 : 0.06
+      }
+    }
+  };
+
+  const charVariants = {
+    hidden: shouldReduceMotion ? { y: '0%', opacity: 1 } : { y: '112%', opacity: 0 },
+    visible: {
+      y: '0%',
+      opacity: 1,
+      transition: {
+        duration: 0.5,
         ease: [0.16, 1, 0.3, 1]
       }
     }
   };
 
-  const getRowVariants = (rowIndex) => ({
-    hidden: { opacity: 0 },
+  const groupListVariants = {
+    hidden: {},
     visible: {
-      opacity: 1,
       transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.045,
-        delayChildren: shouldReduceMotion ? 0 : 0.14 + rowIndex * 0.24
+        staggerChildren: shouldReduceMotion ? 0 : 0.08,
+        delayChildren: shouldReduceMotion ? 0 : 0.14
       }
     }
-  });
+  };
+
+  const groupItemVariants = {
+    hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.45,
+        ease: [0.16, 1, 0.3, 1],
+        staggerChildren: shouldReduceMotion ? 0 : 0.032,
+        delayChildren: shouldReduceMotion ? 0 : 0.04
+      }
+    }
+  };
+
+  const pillVariants = {
+    hidden: shouldReduceMotion ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 12, scale: 0.94 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      scale: 1,
+      transition: {
+        duration: 0.4,
+        ease: [0.16, 1, 0.3, 1]
+      }
+    }
+  };
 
   return (
-    <div className="skills-block skills-two-row-showcase">
-      {/* Centered Editorial Heading with Subtle Arrow Motion */}
+    <div className="skills-toc-layout">
+      {/* LEFT SIDE: Oversized Editorial Heading & Description */}
+      <div className="skills-toc-left">
+        <motion.span
+          className="skills-toc-kicker"
+          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {skillsEditorial.indexTag}
+        </motion.span>
+
+        <motion.h2
+          className="skills-toc-heading"
+          variants={headingVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          aria-label="TECH STACK"
+        >
+          {skillsEditorial.lines.map((line, lineIdx) => (
+            <span key={line} className="skills-toc-line">
+              {line.split('').map((char, charIdx) => (
+                <span key={`${lineIdx}-${charIdx}`} className="skills-char-mask">
+                  <motion.span variants={charVariants} className="skills-char-span">
+                    {char}
+                  </motion.span>
+                </span>
+              ))}
+              {lineIdx === skillsEditorial.lines.length - 1 && (
+                <span className="skills-char-mask skills-arrow-mask" aria-hidden="true">
+                  <motion.span variants={charVariants} className="skills-char-span">
+                    <motion.span
+                      className="skills-toc-arrow"
+                      animate={
+                        shouldReduceMotion
+                          ? undefined
+                          : { x: [0, 3, 0], y: [0, 3, 0] }
+                      }
+                      transition={{
+                        duration: 2.8,
+                        repeat: Infinity,
+                        ease: 'easeInOut',
+                        delay: 0.7
+                      }}
+                    >
+                      {skillsEditorial.arrow}
+                    </motion.span>
+                  </motion.span>
+                </span>
+              )}
+            </span>
+          ))}
+        </motion.h2>
+
+        <motion.p
+          className="skills-toc-desc"
+          initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {skillsEditorial.description}
+        </motion.p>
+      </div>
+
+      {/* RIGHT SIDE: Grouped Editorial Categories & Technology Pills */}
       <motion.div
-        className="skills-heading-wrapper skills-centered-header"
-        initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
+        className="skills-toc-right"
+        variants={groupListVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, amount: 0.12 }}
       >
-        <div className="section-tag">
-          <Cpu size={13} />
-          <span>{skillsHeader.tag}</span>
-        </div>
-
-        <h2 className="section-main-heading skills-showcase-title">
-          <span>{skillsHeader.title}</span>
-          <motion.span
-            className="heading-arrow"
-            aria-hidden="true"
-            animate={
-              shouldReduceMotion
-                ? undefined
-                : { x: [0, 2.5, 0], y: [0, 2.5, 0] }
-            }
-            transition={{
-              duration: 2.8,
-              repeat: Infinity,
-              ease: 'easeInOut'
-            }}
-          >
-            {skillsHeader.arrow}
-          </motion.span>
-        </h2>
-
-        <p className="skills-sub-lead">{skillsHeader.subtitle}</p>
-      </motion.div>
-
-      {/* Two-Row Liquid Glass Technology Showcase */}
-      <div className="skills-rows-stack">
-        {skillRows.map((row, rowIndex) => (
+        {skillsEditorial.groups.map((group) => (
           <motion.div
-            key={row.id}
-            className="skills-pill-row"
-            variants={getRowVariants(rowIndex)}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            role="list"
-            aria-label={row.label}
+            key={group.id}
+            className="skills-toc-group"
+            variants={groupItemVariants}
           >
-            {row.items.map((skill) => (
-              <SkillPill
-                key={skill.name}
-                skill={skill}
-                variants={pillVariants}
-                shouldReduceMotion={shouldReduceMotion}
-              />
-            ))}
+            <div className="skills-toc-group-header">
+              <span className="skills-toc-group-num">{group.number}</span>
+              <h3 className="skills-toc-group-title">{group.title}</h3>
+            </div>
+
+            <div
+              className="skills-toc-pills"
+              role="list"
+              aria-label={`${group.title} technologies`}
+            >
+              {group.items.map((tech) => (
+                <EditorialTechPill
+                  key={tech}
+                  label={tech}
+                  variants={pillVariants}
+                  shouldReduceMotion={shouldReduceMotion}
+                />
+              ))}
+            </div>
           </motion.div>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 }

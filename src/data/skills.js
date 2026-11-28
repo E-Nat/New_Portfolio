@@ -2,43 +2,56 @@
  * Skills & Personal Data Configuration
  */
 
-export const skillRows = [
-  {
-    id: "row-1",
-    label: "Core & Application Stack",
-    items: [
-      { name: "HTML5", icon: "html5" },
-      { name: "CSS3", icon: "css3" },
-      { name: "JavaScript", icon: "javascript" },
-      { name: "React", icon: "react" },
-      { name: "Tailwind CSS", icon: "tailwindcss" },
-      { name: "Flutter", icon: "flutter" },
-      { name: "Dart", icon: "dart" },
-      { name: "Java", icon: "java" },
-      { name: "Spring Boot", icon: "springboot" }
-    ]
-  },
-  {
-    id: "row-2",
-    label: "DevOps, Version Control & Tooling",
-    items: [
-      { name: "Docker", icon: "docker" },
-      { name: "Jenkins", icon: "jenkins" },
-      { name: "Kubernetes", icon: "kubernetes" },
-      { name: "Ansible", icon: "ansible" },
-      { name: "Git", icon: "git" },
-      { name: "GitHub", icon: "github" },
-      { name: "SonarQube", icon: "sonarqube" },
-      { name: "Nexus", icon: "nexus" }
-    ]
-  }
-];
-
-export const skillsHeader = {
-  tag: "Tech Stack",
-  title: "My Skills",
+export const skillsEditorial = {
+  indexTag: "03 / Index",
+  lines: ["TECH", "STACK"],
   arrow: "↘",
-  subtitle: "Core technologies and tools I use across web, mobile, backend, and DevOps workflows."
+  description: "Technologies and tools I use to build digital experiences.",
+  groups: [
+    {
+      id: "frontend",
+      number: "01",
+      title: "Frontend",
+      items: ["HTML5", "CSS3", "JavaScript", "React", "Tailwind CSS"]
+    },
+    {
+      id: "mobile",
+      number: "02",
+      title: "Mobile",
+      items: ["Flutter", "Dart"]
+    },
+    {
+      id: "backend",
+      number: "03",
+      title: "Backend",
+      items: ["Java", "Spring Boot", "C#", ".NET", "ASP.NET Core"]
+    },
+    {
+      id: "database",
+      number: "04",
+      title: "Database",
+      items: ["SQL Server", "Entity Framework Core"]
+    },
+    {
+      id: "devops",
+      number: "05",
+      title: "DevOps & Tools",
+      items: [
+        "Docker",
+        "Jenkins",
+        "Kubernetes",
+        "Ansible",
+        "Linux",
+        "Git",
+        "GitHub",
+        "SonarQube",
+        "Nexus",
+        "Nginx",
+        "Postman",
+        "Figma"
+      ]
+    }
+  ]
 };
 
 export const personalInfo = {
