@@ -10,11 +10,16 @@ export default function ThemeToggle() {
   const [theme, setTheme] = useState('dark');
 
   useEffect(() => {
-    // Check saved theme or system preference
-    const savedTheme = localStorage.getItem('enat_portfolio_theme');
+    // Check url param, saved theme, or system preference
+    const params = new URLSearchParams(window.location.search);
+    const queryTheme = params.get('theme');
+    const savedTheme = queryTheme || localStorage.getItem('enat_portfolio_theme');
     if (savedTheme) {
       setTheme(savedTheme);
       document.documentElement.setAttribute('data-theme', savedTheme);
+      if (queryTheme) {
+        localStorage.setItem('enat_portfolio_theme', queryTheme);
+      }
     } else {
       const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
       const initial = prefersLight ? 'light' : 'dark';

@@ -15,8 +15,13 @@
     <script>
       (function() {
         try {
-          var saved = localStorage.getItem('enat_portfolio_theme');
+          var params = new URLSearchParams(window.location.search);
+          var queryTheme = params.get('theme');
+          var saved = queryTheme || localStorage.getItem('enat_portfolio_theme');
           var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          if (queryTheme) {
+            localStorage.setItem('enat_portfolio_theme', queryTheme);
+          }
           document.documentElement.setAttribute('data-theme', theme);
         } catch (e) {
           document.documentElement.setAttribute('data-theme', 'dark');

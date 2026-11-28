@@ -34,6 +34,17 @@
    Clean black background (#000000 / #050505) with pure white typography
    ========================================================================== */
 html[data-theme="dark"] {
+  /* Core palette tokens & aliases */
+  --bg: #050505;
+  --text: #ffffff;
+  --muted: #a3a3a3;
+  --glass: rgba(255, 255, 255, 0.035);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --surface: #0d0d0d;
+  --inner-surface: #141414;
+  --shadow: rgba(0, 0, 0, 0.45);
+  --grid: rgba(255, 255, 255, 0.03);
+
   --bg-primary: #050505;
   --bg-secondary: #0d0d0d;
   --bg-tertiary: #141414;
@@ -50,7 +61,6 @@ html[data-theme="dark"] {
   --glass-nav-bg: rgba(10, 10, 10, 0.78);
   
   /* Glass borders - thin translucent neutral grey */
-  --glass-border: rgba(255, 255, 255, 0.1);
   --glass-border-subtle: rgba(255, 255, 255, 0.05);
   --glass-border-hover: rgba(255, 255, 255, 0.22);
   --glass-border-focus: rgba(255, 255, 255, 0.35);
@@ -75,6 +85,7 @@ html[data-theme="dark"] {
   --liquid-blob-1: rgba(255, 255, 255, 0.035);
   --liquid-blob-2: rgba(255, 255, 255, 0.02);
   --grid-line-color: rgba(255, 255, 255, 0.03);
+  --vignette-color: rgba(0, 0, 0, 0.35);
 
   /* Folder 3D Layers */
   --folder-bg: rgba(255, 255, 255, 0.04);
@@ -88,57 +99,68 @@ html[data-theme="dark"] {
 
 /* ==========================================================================
    LIGHT THEME
-   Clean pure white background (#ffffff) with black typography (#000000)
+   Refined monochrome Liquid Glass: #FFFFFF, #111111, #555555, #E2E2E2, #FAFAFA, #F4F4F4
    ========================================================================== */
 html[data-theme="light"] {
-  --bg-primary: #ffffff;
-  --bg-secondary: #fafafa;
-  --bg-tertiary: #f4f4f4;
+  /* Core requested variables & aliases */
+  --bg: #FFFFFF;
+  --text: #111111;
+  --muted: #555555;
+  --glass: rgba(255, 255, 255, 0.85);
+  --glass-border: #E2E2E2;
+  --surface: #FAFAFA;
+  --inner-surface: #F4F4F4;
+  --shadow: rgba(0, 0, 0, 0.07);
+  --grid: rgba(0, 0, 0, 0.035);
 
-  --text-primary: #000000;
-  --text-secondary: #525252;
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #FAFAFA;
+  --bg-tertiary: #F4F4F4;
+
+  --text-primary: #111111;
+  --text-secondary: #555555;
   --text-muted: #737373;
   --text-faint: #d4d4d4;
 
-  /* Glass surfaces - subtle grey transparency */
-  --glass-bg: rgba(0, 0, 0, 0.02);
-  --glass-bg-hover: rgba(0, 0, 0, 0.05);
-  --glass-bg-active: rgba(0, 0, 0, 0.09);
-  --glass-nav-bg: rgba(255, 255, 255, 0.82);
+  /* Glass surfaces - clean frosted white layering */
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-bg-hover: rgba(245, 245, 245, 0.95);
+  --glass-bg-active: #EEEEEE;
+  --glass-nav-bg: rgba(255, 255, 255, 0.88);
 
-  /* Glass borders - thin translucent neutral grey */
-  --glass-border: rgba(0, 0, 0, 0.08);
-  --glass-border-subtle: rgba(0, 0, 0, 0.04);
-  --glass-border-hover: rgba(0, 0, 0, 0.2);
-  --glass-border-focus: rgba(0, 0, 0, 0.35);
+  /* Glass borders - crisp neutral grey */
+  --glass-border-subtle: #EEEEEE;
+  --glass-border-hover: #C5C5C5;
+  --glass-border-focus: #111111;
 
-  /* Glass reflections and inner highlights */
-  --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.85);
-  --glass-shadow: 0 8px 30px 0 rgba(0, 0, 0, 0.04);
-  --glass-shadow-sm: 0 2px 10px 0 rgba(0, 0, 0, 0.03);
-  --glass-shadow-lg: 0 16px 40px 0 rgba(0, 0, 0, 0.06);
+  /* Glass reflections and soft natural shadows */
+  --glass-highlight: inset 0 1px 1px 0 rgba(255, 255, 255, 0.95);
+  --glass-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  --glass-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.04);
+  --glass-shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.08);
 
   /* Primary Monochrome Accent Elements */
-  --btn-primary-bg: #000000;
-  --btn-primary-text: #ffffff;
-  --btn-primary-hover-bg: #262626;
-  --btn-primary-border: #000000;
+  --btn-primary-bg: #111111;
+  --btn-primary-text: #FFFFFF;
+  --btn-primary-hover-bg: #2b2b2b;
+  --btn-primary-border: #111111;
 
   --badge-bg: rgba(0, 0, 0, 0.04);
-  --badge-text: #171717;
-  --badge-border: rgba(0, 0, 0, 0.1);
+  --badge-text: #111111;
+  --badge-border: #E2E2E2;
 
   /* Liquid Ambient Shapes */
-  --liquid-blob-1: rgba(0, 0, 0, 0.025);
-  --liquid-blob-2: rgba(0, 0, 0, 0.015);
-  --grid-line-color: rgba(0, 0, 0, 0.025);
+  --liquid-blob-1: rgba(0, 0, 0, 0.02);
+  --liquid-blob-2: rgba(0, 0, 0, 0.012);
+  --grid-line-color: rgba(0, 0, 0, 0.035);
+  --vignette-color: rgba(0, 0, 0, 0.02);
 
-  /* Folder 3D Layers */
-  --folder-bg: rgba(255, 255, 255, 0.85);
-  --folder-tab-bg: rgba(245, 245, 245, 0.9);
-  --folder-inner-bg: rgba(250, 250, 250, 0.8);
-  --folder-reflection: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.4) 50%, rgba(0,0,0,0.02) 100%);
-  --folder-border: rgba(0, 0, 0, 0.12);
+  /* Folder 3D Layers - Tactile separation from white background */
+  --folder-bg: #FAFAFA;
+  --folder-tab-bg: #F0F0F0;
+  --folder-inner-bg: #F4F4F4;
+  --folder-reflection: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(255, 255, 255, 0.45) 40%, rgba(0, 0, 0, 0.02) 100%);
+  --folder-border: #E2E2E2;
 
   color-scheme: light;
 }

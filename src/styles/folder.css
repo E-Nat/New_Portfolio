@@ -47,11 +47,12 @@
   border: 1px solid var(--folder-border);
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
-  box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
-  padding: 32px 24px 24px 24px;
+  box-shadow: var(--glass-highlight), var(--glass-shadow-lg), 0 2px 8px rgba(0, 0, 0, 0.04);
+  padding: 34px 24px 24px 24px;
   overflow: hidden;
   z-index: 1;
   box-sizing: border-box;
+  transition: border-color var(--transition-normal), box-shadow var(--transition-normal);
 }
 
 /* Folder Top Tab */
@@ -59,7 +60,7 @@
   position: absolute;
   top: 0;
   left: 24px;
-  padding: 7px 16px;
+  padding: 7px 18px;
   background: var(--folder-tab-bg);
   border-left: 1px solid var(--folder-border);
   border-right: 1px solid var(--folder-border);
@@ -70,6 +71,7 @@
   gap: 8px;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
 }
 
 .folder-tab-text {
@@ -113,11 +115,12 @@
 .folder-sheet-back {
   border-radius: var(--radius-md);
   background: var(--folder-inner-bg);
-  border: 1px solid var(--glass-border);
-  padding: 18px 16px;
+  border: 1px solid var(--folder-border);
+  padding: 18px 18px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 14px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
 }
 
 .folder-sheet-header {
@@ -137,11 +140,12 @@
 .folder-label-tag {
   font-family: var(--font-mono);
   font-size: 0.75rem;
+  font-weight: 500;
   color: var(--text-muted);
   padding: 3px 8px;
   border-radius: var(--radius-xs);
-  border: 1px solid var(--glass-border);
-  background: var(--glass-bg);
+  border: 1px solid var(--folder-border);
+  background: var(--folder-bg);
 }
 
 /* Mini preview items */
@@ -153,16 +157,23 @@
 }
 
 .folder-preview-card {
-  height: 50px;
+  height: 52px;
   border-radius: var(--radius-sm);
-  background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
+  background: var(--folder-bg);
+  border: 1px solid var(--folder-border);
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   gap: 4px;
   transition: all var(--transition-normal);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+}
+
+.folder-preview-card:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--bg-primary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .folder-preview-icon {
@@ -180,13 +191,13 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 12px 16px;
+  padding: 13px 18px;
   border-radius: var(--radius-md);
-  background: var(--glass-bg-active);
-  border: 1px solid var(--glass-border-hover);
+  background: var(--folder-tab-bg);
+  border: 1px solid var(--folder-border);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  box-shadow: var(--glass-highlight);
+  box-shadow: var(--glass-highlight), 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
 .folder-flap-meta {
@@ -218,12 +229,12 @@
 /* Floating Badges */
 .folder-floating-badge-1 {
   position: absolute;
-  top: -10px;
-  right: -6px;
-  padding: 6px 12px;
+  top: -12px;
+  right: -8px;
+  padding: 7px 14px;
   border-radius: var(--radius-pill);
   background: var(--glass-nav-bg);
-  border: 1px solid var(--glass-border-hover);
+  border: 1px solid var(--folder-border);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--glass-shadow-sm);
@@ -239,12 +250,12 @@
 
 .folder-floating-badge-2 {
   position: absolute;
-  bottom: -8px;
-  left: -6px;
-  padding: 6px 12px;
+  bottom: -10px;
+  left: -8px;
+  padding: 7px 14px;
   border-radius: var(--radius-pill);
   background: var(--glass-nav-bg);
-  border: 1px solid var(--glass-border-hover);
+  border: 1px solid var(--folder-border);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--glass-shadow-sm);
