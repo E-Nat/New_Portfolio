@@ -113,10 +113,24 @@ function TeamCredits({ team }) {
   );
 }
 
+const CONTAIN_IMAGES = [
+  'genlink-kh-hero.png',
+  'garage-live-demo.png',
+  'sroksmart-logo.png',
+  'good-food-good-mood.png',
+  'web-i-chi.png',
+  'vibe-drink.png',
+  'nexus-animation.png',
+  'vibe-black-tea.png'
+];
+
 function ProjectCard({ project, index, isActive, shouldReduceMotion }) {
   const { setCursorVariant } = useCursor();
   const isLogo = project.imageMode === 'logo';
   const isBlurred = project.isBlurredPreview;
+  const shouldContain =
+    !isBlurred &&
+    (isLogo || CONTAIN_IMAGES.some((name) => project.image?.includes(name)));
 
   return (
     <article
@@ -124,69 +138,65 @@ function ProjectCard({ project, index, isActive, shouldReduceMotion }) {
       onMouseEnter={() => setCursorVariant('hover')}
       onMouseLeave={() => setCursorVariant('default')}
     >
-      {/* Top Meta Row */}
-      <div className="hs-card-meta">
-        <span className="hs-project-num">PROJECT {pad2(index + 1)}</span>
-        <div className="hs-meta-right">
-          {project.statusBadge && <StatusBadge label={project.statusBadge} />}
-          {project.courseLabel && <span className="hs-course-label">{project.courseLabel}</span>}
-          <span className="hs-project-category">{project.category}</span>
-        </div>
-      </div>
+      <div className="hs-card-grid">
+        {/* Left: Preview Image */}
+        <motion.div
+          className={`hs-image-wrap${isLogo ? ' hs-image-wrap--logo' : ''}${shouldContain ? ' hs-image-wrap--contain' : ''}${isBlurred ? ' hs-image-wrap--blurred' : ''}`}
+          animate={
+            shouldReduceMotion
+              ? { scale: 1 }
+              : isActive
+              ? { scale: 1 }
+              : { scale: 0.975 }
+          }
+          transition={{ duration: 0.45, ease: EASE }}
+        >
+          <img
+            src={project.image}
+            alt={project.title}
+            className={`hs-img${shouldContain ? ' hs-img--contain' : ''}${isBlurred ? ' hs-img--blur' : ''}`}
+            style={!shouldContain && project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
+            loading="lazy"
+            draggable={false}
+          />
+          {isBlurred && (
+            <div className="hs-blur-pill" aria-label="Private preview">
+              <Lock size={14} />
+              <span>Private Preview</span>
+            </div>
+          )}
+        </motion.div>
 
-      {/* Title & Role */}
-      <motion.div
-        className="hs-title-block"
-        animate={
-          shouldReduceMotion
-            ? { opacity: 1, y: 0 }
-            : isActive
-            ? { opacity: 1, y: 0 }
-            : { opacity: 0.55, y: 4 }
-        }
-        transition={{ duration: 0.4, ease: EASE }}
-      >
-        <h3 className="hs-project-title">{project.title}</h3>
-        {project.subtitle && <p className="hs-project-subtitle">{project.subtitle}</p>}
-      </motion.div>
-
-      {/* Preview Image */}
-      <motion.div
-        className={`hs-image-wrap${isLogo ? ' hs-image-wrap--logo' : ''}${isBlurred ? ' hs-image-wrap--blurred' : ''}`}
-        animate={
-          shouldReduceMotion
-            ? { scale: 1 }
-            : isActive
-            ? { scale: 1 }
-            : { scale: 0.975 }
-        }
-        transition={{ duration: 0.45, ease: EASE }}
-      >
-        <img
-          src={project.image}
-          alt={project.title}
-          className={`hs-img${isBlurred ? ' hs-img--blur' : ''}`}
-          style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
-          loading="lazy"
-          draggable={false}
-        />
-        {isBlurred && (
-          <div className="hs-blur-pill" aria-label="Private preview">
-            <Lock size={14} />
-            <span>Private Preview</span>
+        {/* Right: Information Panel */}
+        <div className="hs-info-panel">
+          <div className="hs-card-meta">
+            <span className="hs-project-num">PROJECT {pad2(index + 1)}</span>
+            <div className="hs-meta-right">
+              {project.statusBadge && <StatusBadge label={project.statusBadge} />}
+              {project.courseLabel && <span className="hs-course-label">{project.courseLabel}</span>}
+              <span className="hs-project-category">{project.category}</span>
+            </div>
           </div>
-        )}
-      </motion.div>
 
-      {/* Bottom Info Row */}
-      <div className="hs-card-footer">
-        <div className="hs-footer-left">
+          <motion.div
+            className="hs-title-block"
+            animate={
+              shouldReduceMotion
+                ? { opacity: 1, y: 0 }
+                : isActive
+                ? { opacity: 1, y: 0 }
+                : { opacity: 0.55, y: 4 }
+            }
+            transition={{ duration: 0.4, ease: EASE }}
+          >
+            <h3 className="hs-project-title">{project.title}</h3>
+            {project.subtitle && <p className="hs-project-subtitle">{project.subtitle}</p>}
+          </motion.div>
+
           {project.description && <p className="hs-desc">{project.description}</p>}
           {project.training && <p className="hs-training">{project.training}</p>}
           {project.demoCredit && <p className="hs-demo-credit">{project.demoCredit}</p>}
-        </div>
 
-        <div className="hs-footer-right">
           {project.technologies && project.technologies.length > 0 && (
             <div className="hs-tags">
               {project.technologies.map((t, ti) => (
