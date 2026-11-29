@@ -237,9 +237,6 @@ function CircleNode({ node, index, shouldReduceMotion }) {
       <div className="am-node-info">
         <span className="am-node-label-kicker">{node.label}</span>
         {node.title && <h3 className="am-node-title">{node.title}</h3>}
-        {!node.title && node.courses && (
-          <h3 className="am-node-title">{node.courses[0].title}</h3>
-        )}
         <NodeContent node={node} />
       </div>
     </motion.div>
