@@ -163,12 +163,9 @@ export default function Contact() {
               viewport={{ once: false, amount: 0.25 }}
             >
               <motion.p variants={fadeUpVariant(0.35)} className="contact-bio-text lead">
-                I'm a fourth-year Computer Science & Engineering student passionate about web development.
-              </motion.p>
-              <motion.p variants={fadeUpVariant(0.45)} className="contact-bio-text">
                 I'm currently looking for internship and job opportunities where I can grow my skills, contribute to real-world projects, and learn from experienced developers.
               </motion.p>
-              <motion.p variants={fadeUpVariant(0.55)} className="contact-bio-text">
+              <motion.p variants={fadeUpVariant(0.45)} className="contact-bio-text">
                 Have an opportunity or project in mind? I'd love to hear from you.
               </motion.p>
             </motion.div>
