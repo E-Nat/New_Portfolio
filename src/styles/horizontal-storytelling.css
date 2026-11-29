@@ -28,15 +28,15 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding-top: calc(var(--nav-height, 64px) + 14px);
-  padding-bottom: 20px;
+  padding-top: calc(var(--nav-height, 64px) + 18px);
+  padding-bottom: 18px;
   box-sizing: border-box;
   overflow: hidden;
 }
 
 .hs-top-chrome {
   width: 100%;
-  max-width: 1000px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 24px;
   box-sizing: border-box;
@@ -92,22 +92,22 @@
 }
 
 /* ==========================================================================
-   PROJECT CARD (~1000px max-width, compact proportions)
+   PROJECT CARD (~1080px max-width, refined monochrome proportions)
    ========================================================================== */
 .hs-card {
   width: 100%;
-  max-width: 1000px;
+  max-width: 1080px;
   display: flex;
   flex-direction: column;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  padding: 14px 20px;
+  padding: 18px 22px;
   box-sizing: border-box;
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  box-shadow: var(--glass-highlight), var(--glass-shadow-sm);
-  transition: border-color var(--transition-normal);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: var(--glass-highlight);
+  transition: border-color var(--transition-normal), background-color var(--transition-normal);
 }
 
 .hs-card.is-active {
@@ -119,14 +119,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .hs-project-num {
   font-family: var(--font-mono);
   font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
@@ -140,41 +140,41 @@
 
 .hs-project-category {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
+  font-size: 0.625rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  padding: 2px 9px;
+  padding: 3px 10px;
   border: 1px solid var(--glass-border);
+  background: var(--badge-bg);
   border-radius: var(--radius-pill);
 }
 
 .hs-title-block {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .hs-project-title {
-  /* 32–38px on desktop */
-  font-size: clamp(1.45rem, 2.5vw, 2.3rem);
-  font-weight: 750;
-  letter-spacing: -0.03em;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--text-primary);
-  line-height: 1.15;
-  margin: 0 0 2px 0;
+  line-height: 1.18;
+  margin: 0 0 3px 0;
 }
 
 .hs-project-subtitle {
-  font-size: 0.8rem;
+  font-size: 0.8125rem;
   color: var(--text-muted);
   margin: 0;
 }
 
-/* ── Preview Image (320–360px on desktop) ───────────────────────────────── */
+/* ── Preview Image (280–330px on desktop) ───────────────────────────────── */
 .hs-image-wrap {
   position: relative;
   width: 100%;
-  height: clamp(230px, 31vh, 340px);
+  height: clamp(260px, 32vh, 330px);
   overflow: hidden;
   border-radius: 6px;
   border: 1px solid var(--glass-border);
@@ -207,7 +207,7 @@ html[data-theme='light'] .hs-image-wrap--logo {
 }
 
 .hs-card:hover .hs-image-wrap:not(.hs-image-wrap--blurred) .hs-img {
-  transform: scale(1.03);
+  transform: scale(1.025);
 }
 
 .hs-img--blur {
@@ -424,7 +424,7 @@ html[data-theme='light'] .hs-image-wrap--logo {
    ========================================================================== */
 .hs-controls-bar {
   width: 100%;
-  max-width: 1000px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 8px 24px 0;
   box-sizing: border-box;
