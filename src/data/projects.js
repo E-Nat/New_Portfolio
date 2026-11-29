@@ -186,6 +186,22 @@ export const projectsData = [
     githubUrl: "https://github.com/E-Nat/Jobby",
     liveUrl: "https://github.com/E-Nat/Jobby",
     featured: false
+  },
+  {
+    id: 12,
+    title: "Have Been Together",
+    subtitle: "Web Design · Private Project",
+    statusBadge: "PRIVATE",
+    description: "A personal website created as a private project, exploring interactive web experiences, relationship memories, animations, and responsive design.",
+    image: "/assets/projects/have-been-together.png",
+    isBlurredPreview: true,
+    category: "Web Design / Personal Project",
+    filterCategory: "Web Design",
+    technologies: ["React", "JavaScript", "CSS", "Animations", "Responsive Design"],
+    isPrivateRepo: true,
+    githubUrl: null,
+    liveUrl: null,
+    featured: false
   }
 ];
 

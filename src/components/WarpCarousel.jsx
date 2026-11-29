@@ -92,6 +92,40 @@ function ScreenshotGalleryModal({ galleryState, onClose, onPrev, onNext, shouldR
 }
 
 /**
+ * Shared media panel with category badge and optional blurred private overlay.
+ */
+function ProjectMediaPanel({ project, className, transitionDuration, shouldReduceMotion }) {
+  const isLogo = project.imageMode === 'logo';
+  const isBlurred = Boolean(project.isBlurredPreview);
+
+  return (
+    <div className={`${className}${isLogo ? ' logo-surface' : ''}${isBlurred ? ' private-preview-surface' : ''}`}>
+      <span className="warp-category-badge">{project.category}</span>
+      <motion.img
+        key={project.id}
+        src={project.image}
+        alt={isBlurred ? `${project.title} (blurred private preview)` : project.title}
+        className={`warp-project-img${isLogo ? ' logo-thumbnail' : ''}${isBlurred ? ' blurred-thumbnail' : ''}`}
+        style={project.imagePosition ? { objectPosition: project.imagePosition } : undefined}
+        loading="lazy"
+        initial={shouldReduceMotion ? false : { opacity: 0.88, scale: isBlurred ? 1.08 : 1.02 }}
+        animate={{ opacity: 1, scale: isBlurred ? 1.06 : 1 }}
+        transition={{ duration: transitionDuration, ease: [0.16, 1, 0.3, 1] }}
+        onError={(e) => { e.currentTarget.style.display = 'none'; }}
+      />
+      {isBlurred && (
+        <div className="warp-private-overlay" aria-hidden="true">
+          <div className="warp-private-overlay-pill">
+            <Lock size={13} strokeWidth={2} />
+            <span>Private Project</span>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/**
  * Shared editorial details body rendered inside both desktop and mobile cards.
  */
 function ProjectDetailsBody({
@@ -501,21 +535,12 @@ export default function WarpCarousel({ projects }) {
             exit={shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -28 }}
             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className={`warp-mobile-image ${activeProject.imageMode === 'logo' ? 'logo-surface' : ''}`}>
-              <span className="warp-category-badge">{activeProject.category}</span>
-              <motion.img
-                key={activeProject.id}
-                src={activeProject.image}
-                alt={activeProject.title}
-                className={`warp-project-img ${activeProject.imageMode === 'logo' ? 'logo-thumbnail' : ''}`}
-                style={activeProject.imagePosition ? { objectPosition: activeProject.imagePosition } : undefined}
-                loading="lazy"
-                initial={shouldReduceMotion ? false : { opacity: 0.88, scale: 1.02 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-                onError={(e) => { e.currentTarget.style.display = 'none'; }}
-              />
-            </div>
+            <ProjectMediaPanel
+              project={activeProject}
+              className="warp-mobile-image"
+              transitionDuration={0.35}
+              shouldReduceMotion={shouldReduceMotion}
+            />
 
             <div className="warp-mobile-content">
               <ProjectDetailsBody
@@ -615,20 +640,12 @@ export default function WarpCarousel({ projects }) {
               aria-hidden={!isActive && !isSide}
             >
               <div className="warp-card-grid">
-                <div className={`warp-image-column ${proj.imageMode === 'logo' ? 'logo-surface' : ''}`}>
-                  <span className="warp-category-badge">{proj.category}</span>
-                  <motion.img
-                    src={proj.image}
-                    alt={proj.title}
-                    className={`warp-project-img ${proj.imageMode === 'logo' ? 'logo-thumbnail' : ''}`}
-                    style={proj.imagePosition ? { objectPosition: proj.imagePosition } : undefined}
-                    loading="lazy"
-                    initial={shouldReduceMotion ? false : { opacity: 0.88, scale: 1.02 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.38, ease: [0.16, 1, 0.3, 1] }}
-                    onError={(e) => { e.currentTarget.style.display = 'none'; }}
-                  />
-                </div>
+                <ProjectMediaPanel
+                  project={proj}
+                  className="warp-image-column"
+                  transitionDuration={0.38}
+                  shouldReduceMotion={shouldReduceMotion}
+                />
 
                 <div className="warp-content-column">
                   <ProjectDetailsBody
