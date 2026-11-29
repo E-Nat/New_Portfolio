@@ -35,7 +35,7 @@
 
 .hs-top-chrome {
   width: 100%;
-  max-width: 1140px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 0 24px;
   box-sizing: border-box;
@@ -50,12 +50,16 @@
 }
 
 .hs-top-chrome .section-title {
-  font-size: clamp(1.2rem, 1.8vw, 1.55rem);
-  margin: 0;
+  font-size: clamp(1.45rem, 2.4vw, 1.9rem);
+  margin-bottom: 4px;
+}
+
+.hs-top-chrome .section-subtitle {
+  font-size: 0.8125rem;
 }
 
 .hs-top-chrome .warp-filter-bar {
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 /* ── Horizontal Stage & Track ───────────────────────────────────────────── */
@@ -91,11 +95,11 @@
    ========================================================================== */
 .hs-card {
   width: 100%;
-  max-width: 1140px;
+  max-width: 1080px;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
   border-radius: var(--radius-lg);
-  padding: 22px 24px;
+  padding: 18px;
   box-sizing: border-box;
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
@@ -109,8 +113,8 @@
 
 .hs-card-grid {
   display: grid;
-  grid-template-columns: 54% 46%;
-  gap: 28px;
+  grid-template-columns: 52% 48%;
+  gap: 22px;
   align-items: center;
 }
 
@@ -119,7 +123,7 @@
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
-  max-height: clamp(290px, 44vh, 410px);
+  max-height: clamp(240px, 38vh, 350px);
   overflow: hidden;
   border-radius: var(--radius-sm);
   border: 1px solid var(--glass-border);
@@ -421,7 +425,7 @@ html[data-theme='light'] .hs-image-wrap--logo {
    ========================================================================== */
 .hs-controls-bar {
   width: 100%;
-  max-width: 1140px;
+  max-width: 1080px;
   margin: 0 auto;
   padding: 8px 24px 0;
   box-sizing: border-box;
@@ -515,7 +519,7 @@ html[data-theme='light'] .hs-image-wrap--logo {
   }
 
   .hs-image-wrap {
-    max-height: 310px;
+    max-height: 270px;
   }
 
   .hs-project-title {
