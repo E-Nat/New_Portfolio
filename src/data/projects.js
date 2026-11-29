@@ -152,42 +152,6 @@ export const projectsData = [
     featured: false
   },
   {
-    id: 9,
-    title: "Vibe Tea & Craft Beverage Experience",
-    subtitle: "E-Commerce & Digital Ordering Web App",
-    description: "Modern web storefront with liquid-smooth interactive menus, custom sweetness/topping builders, cart checkout flows, and responsive mobile optimization.",
-    image: "/assets/projects/vibe-drink-craft.jpg",
-    category: "Web Development",
-    technologies: ["React", "Tailwind CSS", "JavaScript", "Docker", "Git"],
-    githubUrl: "https://github.com/E-Nat/VIBE_DRINK",
-    liveUrl: "https://vibe-craft.example.com",
-    featured: false
-  },
-  {
-    id: 10,
-    title: "Good Food Artisan Kitchen & Dining",
-    subtitle: "Digital Menu & Reservation System",
-    description: "High-performance restaurant web experience featuring dynamic menu management, table booking inquiries, and fast load times with minimalist aesthetic.",
-    image: "/assets/projects/good-food-special.png",
-    category: "Web Development",
-    technologies: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
-    githubUrl: "https://github.com/E-Nat/react-food-project",
-    liveUrl: "https://good-food.example.com",
-    featured: false
-  },
-  {
-    id: 11,
-    title: "Campus Mobile Companion",
-    subtitle: "Cross-Platform Mobile Application",
-    description: "Native cross-platform mobile client built for high responsiveness, offline caching, push notifications, and seamless campus scheduling integration.",
-    image: "/assets/projects/vibe-black-tea.png",
-    category: "Mobile",
-    technologies: ["Flutter", "Dart", "REST API", "Firebase"],
-    githubUrl: "https://github.com/E-Nat/Jobby",
-    liveUrl: "https://github.com/E-Nat/Jobby",
-    featured: false
-  },
-  {
     id: 12,
     title: "Have Been Together",
     subtitle: "Web Design · Private Project",
