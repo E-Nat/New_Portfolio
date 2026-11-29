@@ -1,71 +1,105 @@
 /* ==========================================================================
    SECTION 05 — FINAL EDITORIAL CONTACT SECTION
-   Full-screen editorial layout, large typography, vertical contact list,
-   floating 3D portrait frame, and animated decorative SVG curve.
+   Two-column desktop layout · Compact typography · Full responsive coverage
    Strict Monochrome Liquid Glass.
+   Viewports tested: 1920 / 1440 / 1024 / 768 / 430 / 390 / 375px
    ========================================================================== */
 
+/* ── Section Shell ──────────────────────────────────────────────────────── */
 .contact-final-section {
   position: relative;
   width: 100%;
+  min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   box-sizing: border-box;
   overflow: hidden;
+  /* Clear floating nav */
+  padding-top: calc(var(--nav-height, 64px) + 32px);
 }
 
-/* Subtle Thin Grid Lines Overlay */
+/* ── Subtle Grid Overlay ────────────────────────────────────────────────── */
 .contact-grid-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background-size: 48px 48px;
-  background-image: 
-    linear-gradient(to right, var(--grid-line-color) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid-line-color) 1px, transparent 1px);
+  background-image:
+    linear-gradient(to right, var(--grid-line-color, rgba(255,255,255,0.04)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line-color, rgba(255,255,255,0.04)) 1px, transparent 1px);
   mask-image: radial-gradient(ellipse at 50% 50%, black 50%, transparent 95%);
   -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 50%, transparent 95%);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Main Content Container */
+/* ── Decorative SVG Curved Line ─────────────────────────────────────────── */
+.contact-svg-curved-line {
+  position: absolute;
+  bottom: 70px;
+  left: 0;
+  width: 100%;
+  height: 160px;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+.curved-line-path {
+  fill: none;
+  stroke: var(--glass-border-hover);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* ── Main Content Wrapper ───────────────────────────────────────────────── */
 .contact-main-wrapper {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: var(--max-width);
-  margin: auto auto;
-  padding: 40px 24px 20px 24px;
+  max-width: var(--max-width, 1200px);
+  margin: 0 auto;
+  /* top: nav already cleared by section padding-top */
+  padding: 24px 24px 32px;
   box-sizing: border-box;
+  /* Allow it to grow so footer is pushed to bottom */
+  flex: 1;
+  display: flex;
+  align-items: center;
 }
 
+/* ── Two-Column Grid ────────────────────────────────────────────────────── */
 .contact-editorial-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 56px;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 48px;
   align-items: center;
   width: 100%;
 }
 
-/* Left Column: Heading, Text & Contact Links */
+/* ── Left Column ────────────────────────────────────────────────────────── */
 .contact-left-column {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  gap: 0;
 }
 
-/* Large Bold Main Heading */
+/* ── Heading — capped at 72px desktop, 56px tablet, 42px mobile ──────────── */
 .contact-editorial-heading {
-  font-size: clamp(2.8rem, 6.2vw, 5rem);
+  /* 
+   * clamp(min, preferred, max)
+   * At 1440px viewport: 4.5vw ≈ 65px  ✓
+   * At 1920px viewport: hits max 4.5rem = 72px ✓
+   * At 1024px viewport: 4.5vw ≈ 46px — tablet override raises to 48px
+   */
+  font-size: clamp(2.4rem, 4.5vw, 4.5rem);
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1.07;
   letter-spacing: -0.04em;
   color: var(--text-primary);
-  margin-bottom: 24px;
+  margin: 0 0 20px 0;
 }
 
 .heading-line-mask {
@@ -73,46 +107,55 @@
   overflow: hidden;
 }
 
-/* Introduction Paragraphs */
+/* ── Bio Paragraphs ─────────────────────────────────────────────────────── */
 .contact-bio-paragraphs {
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  max-width: 580px;
-  margin-bottom: 36px;
+  gap: 10px;
+  max-width: 540px;
+  margin-bottom: 28px;
 }
 
 .contact-bio-text {
-  font-size: clamp(0.95rem, 2vw, 1.05rem);
-  line-height: 1.7;
+  /* Desktop: 15–17px range */
+  font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+  line-height: 1.68;
   color: var(--text-secondary);
+  margin: 0;
 }
 
 .contact-bio-text.lead {
   color: var(--text-primary);
   font-weight: 500;
+  /* Slightly larger lead line */
+  font-size: clamp(0.9375rem, 1.3vw, 1.125rem);
 }
 
-/* Vertical Contact Links List */
+/* ── Contact Links List ─────────────────────────────────────────────────── */
 .contact-links-list {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 480px;
-  gap: 2px;
+  max-width: 460px;
+  gap: 0;
 }
 
 .contact-link-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 4px;
+  /* Compact: 11–12px vertical padding, not 14px */
+  padding: 11px 4px;
   border-bottom: 1px solid var(--glass-border);
   text-decoration: none;
   color: var(--text-secondary);
   transition: border-color var(--transition-normal), color var(--transition-normal);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+}
+
+.contact-link-row:first-child {
+  border-top: 1px solid var(--glass-border);
 }
 
 .contact-link-row:hover {
@@ -123,12 +166,14 @@
 .contact-link-left {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 12px;
 }
 
+/* Icon box — slightly smaller: 34px instead of 38px */
 .contact-link-icon-box {
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -145,20 +190,30 @@
   transform: scale(1.1) rotate(4deg);
 }
 
+/* Label: 15px */
 .contact-link-label {
-  font-size: 0.95rem;
+  font-size: 0.9375rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--text-primary);
+  line-height: 1.3;
 }
 
+/* Value: 13px mono */
 .contact-link-val {
   font-size: 0.8125rem;
   font-family: var(--font-mono);
   color: var(--text-muted);
+  line-height: 1.4;
+  /* Truncate long values on mobile */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 260px;
 }
 
 .contact-link-arrow {
+  flex-shrink: 0;
   color: var(--text-muted);
   transition: transform var(--transition-fast), color var(--transition-fast);
 }
@@ -168,7 +223,7 @@
   transform: translate(3px, -3px);
 }
 
-/* Right Column: Floating 3D Portrait Frame */
+/* ── Right Column: Portrait ─────────────────────────────────────────────── */
 .contact-right-column {
   display: flex;
   justify-content: center;
@@ -180,7 +235,8 @@
 .contact-portrait-container {
   position: relative;
   width: 100%;
-  max-width: 340px;
+  /* Reduced from 340px to 290px for better balance */
+  max-width: 290px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -199,9 +255,14 @@
   box-shadow: var(--glass-highlight), var(--glass-shadow-lg);
   overflow: hidden;
   box-sizing: border-box;
-  padding: 10px;
+  padding: 8px;
   animation: float 7s ease-in-out infinite;
   transform-style: preserve-3d;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
 }
 
 .contact-portrait-inner {
@@ -226,16 +287,13 @@
   filter: grayscale(10%) contrast(1);
 }
 
-/* Soft Reflection Sheen across Portrait */
+/* Glass Sheen on Portrait */
 .contact-portrait-sheen {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background: linear-gradient(
     135deg,
-    rgba(255, 255, 255, 0.2) 0%,
+    rgba(255, 255, 255, 0.18) 0%,
     rgba(255, 255, 255, 0.03) 45%,
     transparent 100%
   );
@@ -243,23 +301,23 @@
   z-index: 2;
 }
 
-/* Floating Status Pill on Portrait */
+/* Floating Status Badge */
 .contact-portrait-status {
   position: absolute;
-  bottom: 24px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 18px;
+  gap: 7px;
+  padding: 7px 15px;
   border-radius: var(--radius-pill);
   background: var(--glass-nav-bg);
   border: 1px solid var(--glass-border-hover);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   box-shadow: var(--glass-shadow-sm);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   color: var(--text-primary);
@@ -267,37 +325,29 @@
   z-index: 3;
 }
 
-/* ==========================================================================
-   DECORATIVE ANIMATED SVG CURVED LINE
-   ========================================================================== */
-.contact-svg-curved-line {
-  position: absolute;
-  bottom: 70px;
-  left: 0;
-  width: 100%;
-  height: 180px;
-  pointer-events: none;
-  z-index: 0;
-  overflow: visible;
+.status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--text-primary);
+  animation: pulse-dot 2s ease-in-out infinite;
+  flex-shrink: 0;
 }
 
-.curved-line-path {
-  fill: none;
-  stroke: var(--glass-border-hover);
-  stroke-width: 1.5;
-  stroke-linecap: round;
-  vector-effect: non-scaling-stroke;
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.85); }
 }
 
 /* ==========================================================================
-   MINIMAL FINAL FOOTER
+   MINIMAL FOOTER
    ========================================================================== */
 .contact-footer {
   position: relative;
   z-index: 2;
   width: 100%;
   border-top: 1px solid var(--glass-border);
-  padding: 24px 0;
+  padding: 20px 0;
   box-sizing: border-box;
   background: var(--glass-nav-bg);
   backdrop-filter: blur(16px);
@@ -309,14 +359,14 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 12px;
 }
 
 .contact-footer-copy {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 0.8125rem;
+  gap: 10px;
+  font-size: 0.8rem;
   color: var(--text-muted);
   flex-wrap: wrap;
 }
@@ -329,10 +379,10 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.8125rem;
+  font-size: 0.8rem;
   font-weight: 500;
-  min-height: 38px;
-  padding: 6px 16px;
+  min-height: 36px;
+  padding: 5px 14px;
   border-radius: var(--radius-pill);
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -351,34 +401,112 @@
 }
 
 /* ==========================================================================
-   RESPONSIVE DESIGN (TABLET & MOBILE)
+   RESPONSIVE — TABLET: 768px – 1199px
+   Two-column, reduced sizing
    ========================================================================== */
-@media (max-width: 900px) {
-  .contact-editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    text-align: left;
+@media (max-width: 1199px) and (min-width: 768px) {
+  .contact-final-section {
+    padding-top: calc(var(--nav-height, 64px) + 24px);
   }
 
-  .contact-main-wrapper {
-    padding: 30px 20px 20px 20px;
+  .contact-editorial-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 32px;
+  }
+
+  .contact-editorial-heading {
+    /* Tablet: 48–56px */
+    font-size: clamp(2.8rem, 5vw, 3.5rem);
+    margin-bottom: 16px;
+  }
+
+  .contact-bio-text {
+    font-size: 0.9375rem;
+  }
+
+  .contact-bio-text.lead {
+    font-size: 1rem;
+  }
+
+  .contact-bio-paragraphs {
+    gap: 8px;
+    margin-bottom: 22px;
   }
 
   .contact-portrait-container {
-    max-width: 280px;
-    margin: 10px auto 0 auto;
+    max-width: 240px;
   }
 
-  .contact-svg-curved-line {
-    opacity: 0.35;
-    height: 120px;
-    bottom: 90px;
+  .contact-link-label {
+    font-size: 0.875rem;
+  }
+
+  .contact-link-val {
+    font-size: 0.75rem;
+    max-width: 200px;
   }
 }
 
-@media (max-width: 500px) {
+/* 1024px specifically — reduce gap further */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .contact-editorial-grid {
+    gap: 24px;
+  }
+
+  .contact-portrait-container {
+    max-width: 220px;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — MOBILE: below 768px
+   Single column · Portrait last · Compact everything
+   ========================================================================== */
+@media (max-width: 767px) {
+  .contact-final-section {
+    padding-top: calc(var(--nav-height-mobile, 56px) + 20px);
+  }
+
+  .contact-main-wrapper {
+    padding: 16px 16px 24px;
+    align-items: flex-start;
+  }
+
+  .contact-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  /* Portrait moves to right column which renders after left in DOM —
+     on mobile, right column stacks below so it appears after contact info. */
+  .contact-right-column {
+    justify-content: flex-start;
+  }
+
+  .contact-portrait-container {
+    max-width: 200px;
+    margin: 0;
+  }
+
   .contact-editorial-heading {
-    font-size: 2.6rem;
+    /* Mobile: 38–44px */
+    font-size: clamp(2.2rem, 10vw, 2.75rem);
+    margin-bottom: 14px;
+  }
+
+  .contact-bio-paragraphs {
+    gap: 8px;
+    margin-bottom: 20px;
+    max-width: 100%;
+  }
+
+  .contact-bio-text {
+    font-size: 0.875rem;
+    line-height: 1.65;
+  }
+
+  .contact-bio-text.lead {
+    font-size: 0.9375rem;
   }
 
   .contact-links-list {
@@ -386,17 +514,152 @@
   }
 
   .contact-link-row {
-    padding: 12px 0;
+    padding: 10px 2px;
+  }
+
+  .contact-link-icon-box {
+    width: 30px;
+    height: 30px;
+  }
+
+  .contact-link-label {
+    font-size: 0.875rem;
+  }
+
+  .contact-link-val {
+    font-size: 0.75rem;
+    max-width: 180px;
+  }
+
+  .contact-link-left {
+    gap: 10px;
+  }
+
+  .contact-svg-curved-line {
+    opacity: 0.3;
+    height: 100px;
+    bottom: 80px;
   }
 
   .contact-footer-inner {
     flex-direction: column;
     align-items: center;
     text-align: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   .contact-footer-copy {
     justify-content: center;
+    font-size: 0.75rem;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — COMPACT MOBILE: 390px and below
+   ========================================================================== */
+@media (max-width: 430px) {
+  .contact-main-wrapper {
+    padding: 12px 14px 20px;
+  }
+
+  .contact-editorial-heading {
+    font-size: clamp(2rem, 10.5vw, 2.5rem);
+  }
+
+  .contact-link-val {
+    max-width: 150px;
+    font-size: 0.6875rem;
+  }
+
+  .contact-portrait-container {
+    max-width: 180px;
+  }
+
+  .contact-portrait-status {
+    font-size: 0.625rem;
+    padding: 5px 11px;
+    gap: 5px;
+    bottom: 14px;
+  }
+}
+
+@media (max-width: 390px) {
+  .contact-main-wrapper {
+    padding: 10px 12px 20px;
+  }
+
+  .contact-editorial-heading {
+    font-size: 1.9rem;
+    letter-spacing: -0.035em;
+  }
+
+  .contact-bio-text {
+    font-size: 0.8125rem;
+  }
+
+  .contact-link-label {
+    font-size: 0.8125rem;
+  }
+
+  .contact-link-val {
+    max-width: 130px;
+    font-size: 0.6875rem;
+  }
+
+  .contact-portrait-container {
+    max-width: 160px;
+  }
+}
+
+/* 375px — tightest phone */
+@media (max-width: 375px) {
+  .contact-editorial-heading {
+    font-size: 1.75rem;
+  }
+
+  .contact-link-icon-box {
+    width: 28px;
+    height: 28px;
+  }
+
+  .contact-link-val {
+    max-width: 120px;
+  }
+}
+
+/* ==========================================================================
+   LIGHT MODE OVERRIDES
+   ========================================================================== */
+html[data-theme='light'] .contact-portrait-sheen {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.55) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    transparent 100%
+  );
+}
+
+html[data-theme='light'] .contact-footer {
+  background: rgba(255, 255, 255, 0.72);
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .contact-portrait-frame {
+    animation: none !important;
+  }
+
+  .status-dot {
+    animation: none !important;
+  }
+
+  .contact-link-row,
+  .contact-link-icon-box,
+  .contact-link-arrow,
+  .contact-back-top-btn,
+  .contact-portrait-img {
+    transition: none !important;
   }
 }

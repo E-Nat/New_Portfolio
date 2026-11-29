@@ -24,8 +24,8 @@ export default function Contact() {
   const smoothX = useSpring(mouseX, springConfig);
   const smoothY = useSpring(mouseY, springConfig);
 
-  const portraitRotateX = useTransform(smoothY, [-0.5, 0.5], [10, -10]);
-  const portraitRotateY = useTransform(smoothX, [-0.5, 0.5], [-10, 10]);
+  const portraitRotateX = useTransform(smoothY, [-0.5, 0.5], [5, -5]);
+  const portraitRotateY = useTransform(smoothX, [-0.5, 0.5], [-5, 5]);
 
   const handlePortraitMouseMove = (e) => {
     if (!portraitRef.current || window.matchMedia('(pointer: coarse)').matches) return;
@@ -79,14 +79,14 @@ export default function Contact() {
       label: 'Email',
       value: personalInfo.socialLinks.email,
       href: `mailto:${personalInfo.socialLinks.email}`,
-      icon: <Mail size={18} />
+      icon: <Mail size={15} />
     },
     {
       id: 'telegram',
       label: 'Telegram',
       value: personalInfo.socialLinks.telegramHandle,
       href: personalInfo.socialLinks.telegram,
-      icon: <Telegram size={18} />,
+      icon: <Telegram size={15} />,
       isExternal: true
     },
     {
@@ -94,7 +94,7 @@ export default function Contact() {
       label: 'GitHub',
       value: 'github.com/E-Nat',
       href: personalInfo.socialLinks.github,
-      icon: <Github size={18} />,
+      icon: <Github size={15} />,
       isExternal: true
     },
     {
@@ -102,7 +102,7 @@ export default function Contact() {
       label: 'LinkedIn',
       value: 'linkedin.com/in/sokny-enat-293307377',
       href: personalInfo.socialLinks.linkedin,
-      icon: <Linkedin size={18} />,
+      icon: <Linkedin size={15} />,
       isExternal: true
     }
   ];
@@ -204,7 +204,7 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  <ArrowUpRight size={18} className="contact-link-arrow" />
+                  <ArrowUpRight size={15} className="contact-link-arrow" />
                 </motion.a>
               ))}
             </motion.div>
