@@ -455,7 +455,8 @@ html[data-theme="light"] .warp-mobile-card:hover .warp-private-overlay {
   color: var(--text-secondary);
   margin: 0 0 12px 0;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  /* Desktop base: show up to 4 lines for readability */
+  -webkit-line-clamp: 4;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -836,7 +837,7 @@ html[data-theme="light"] .warp-mobile-card:hover .warp-private-overlay {
 /* Tablet (768px - 1199px) */
 @media (max-width: 1199px) and (min-width: 768px) {
   .warp-projects-section {
-    padding-top: calc(var(--nav-height, 64px) + 38px) !important;
+    padding-top: calc(var(--nav-height, 64px) + 40px) !important;
     padding-bottom: 48px;
   }
 
@@ -862,7 +863,7 @@ html[data-theme="light"] .warp-mobile-card:hover .warp-private-overlay {
   }
 
   .warp-card-grid {
-    grid-template-columns: 48% 52%;
+    grid-template-columns: 52% 48%;
     min-height: 420px;
   }
 
@@ -966,6 +967,34 @@ html[data-theme="light"] .warp-mobile-card:hover .warp-private-overlay {
   .warp-actions-footer .project-action-link,
   .warp-actions-footer .project-private-badge {
     width: 100%;
+  }
+}
+
+/* Mid-mobile: 391px – 430px — slightly taller image than 375px bucket */
+@media (min-width: 391px) and (max-width: 430px) {
+  .warp-mobile-image {
+    height: 200px;
+    min-height: 200px;
+  }
+}
+
+/* Wide desktop ≥ 1920px — give the container a little more breathing room */
+@media (min-width: 1920px) {
+  .warp-projects-container {
+    max-width: 1320px;
+    padding: 0 32px;
+  }
+
+  .warp-slide-card {
+    width: min(960px, 72vw);
+  }
+
+  .warp-card-grid {
+    min-height: clamp(500px, 54vh, 540px);
+  }
+
+  .warp-image-column {
+    min-height: clamp(500px, 54vh, 540px);
   }
 }
 

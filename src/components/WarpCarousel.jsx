@@ -476,11 +476,11 @@ export default function WarpCarousel({ projects }) {
 
     if (showSidePreviews && isNext) {
       return {
-        x: '104%',
+        x: '108%',
         translateZ: shouldReduceMotion ? 0 : -160,
         rotateY: shouldReduceMotion ? 0 : -12,
         scale: shouldReduceMotion ? 1 : 0.84,
-        opacity: 0.32,
+        opacity: 0.28,
         zIndex: 5,
         isActive: false,
         isSide: true
@@ -489,11 +489,11 @@ export default function WarpCarousel({ projects }) {
 
     if (showSidePreviews && isPrev && count > 2) {
       return {
-        x: '-104%',
+        x: '-108%',
         translateZ: shouldReduceMotion ? 0 : -160,
         rotateY: shouldReduceMotion ? 0 : 12,
         scale: shouldReduceMotion ? 1 : 0.84,
-        opacity: 0.32,
+        opacity: 0.28,
         zIndex: 5,
         isActive: false,
         isSide: true
