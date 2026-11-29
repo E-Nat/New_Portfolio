@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Layers } from 'lucide-react';
-import WarpCarousel from './WarpCarousel';
+import ProjectGallery from './ProjectGallery';
 import { projectsData, projectCategories } from '../data/projects';
 import { useCursor } from '../context/CursorContext';
 import '../styles/warp-carousel.css';
 
 /**
  * Projects Component (Section 04 — Featured Projects)
- * Centered showcase with Liquid Glass category filters and responsive
- * 3D carousel (desktop) / single-card showcase (tablet & mobile).
+ * Interactive hover-reveal grid gallery with Liquid Glass category filters.
+ * Desktop: 3-col | Tablet: 2-col | Mobile: 1-col + tap drawer
  */
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -24,7 +24,7 @@ export default function Projects() {
   return (
     <section id="projects" className="warp-projects-section full-page-section">
       <div className="warp-projects-container">
-        {/* Section Header with safe clearance below floating navbar */}
+        {/* Section Header */}
         <motion.div
           className="section-header warp-section-header"
           initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
@@ -70,8 +70,8 @@ export default function Projects() {
           ))}
         </motion.div>
 
-        {/* Responsive Project Showcase */}
-        <WarpCarousel key={activeCategory} projects={filteredProjects} />
+        {/* Interactive Project Gallery Grid */}
+        <ProjectGallery key={activeCategory} projects={filteredProjects} />
       </div>
     </section>
   );

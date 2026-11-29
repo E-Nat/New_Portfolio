@@ -1,0 +1,762 @@
+/* ==========================================================================
+   PROJECT GALLERY — Interactive Hover Grid
+   Desktop:  3 columns  | Tablet: 2 columns | Mobile: 1 column
+   Theme:    Monochrome Liquid Glass (dark + light)
+   Animate:  Framer Motion variants + CSS transitions
+   ========================================================================== */
+
+/* ── Grid wrapper ───────────────────────────────────────────────────────── */
+.pg-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-top: 8px;
+}
+
+/* ── Empty state ────────────────────────────────────────────────────────── */
+.pg-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 64px 24px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   CARD
+   ========================================================================== */
+.pg-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow-sm);
+  cursor: pointer;
+  outline: none;
+}
+
+.pg-card:focus-visible {
+  box-shadow: 0 0 0 2px var(--text-primary);
+}
+
+/* ── Image wrapper ──────────────────────────────────────────────────────── */
+.pg-card-image-wrap {
+  position: relative;
+  width: 100%;
+  /* 16:10 aspect ratio — balanced for screenshots */
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+}
+
+.pg-card-image-wrap--blurred {
+  cursor: not-allowed;
+}
+
+.pg-card-image-inner {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+}
+
+/* Project image */
+.pg-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: filter 0.4s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Logo mode — contain instead of cover, with padding */
+.pg-card-img--logo {
+  object-fit: contain;
+  padding: 24px;
+  background: #0a0a0a;
+}
+
+html[data-theme='light'] .pg-card-img--logo {
+  background: #f5f5f5;
+}
+
+/* Blurred private preview */
+.pg-card-img--blur {
+  filter: blur(18px) brightness(0.6) !important;
+}
+
+/* Private overlay pill */
+.pg-blur-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ── Hover overlay ──────────────────────────────────────────────────────── */
+.pg-card-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20px 18px 18px;
+  gap: 8px;
+  /* Dark gradient from bottom */
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.92) 0%,
+    rgba(0, 0, 0, 0.72) 40%,
+    rgba(0, 0, 0, 0.18) 75%,
+    rgba(0, 0, 0, 0.0) 100%
+  );
+  box-sizing: border-box;
+  pointer-events: none; /* enabled per-child below */
+}
+
+/* Light theme overlay still uses dark gradient for readability */
+html[data-theme='light'] .pg-card-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.65) 40%,
+    rgba(0, 0, 0, 0.12) 75%,
+    rgba(0, 0, 0, 0.0) 100%
+  );
+}
+
+/* Re-enable pointer events on children inside overlay */
+.pg-card-overlay > * {
+  pointer-events: auto;
+}
+
+.pg-overlay-category {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+  margin: 0;
+}
+
+.pg-overlay-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.pg-overlay-desc {
+  font-size: 0.775rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.pg-overlay-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.pg-overlay-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* ── Status badge in top-left corner ───────────────────────────────────── */
+.pg-card-badge-wrap {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 15;
+}
+
+/* ── Mobile info strip (shown below image, hidden on desktop hover) ─────── */
+.pg-card-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 13px;
+  gap: 10px;
+  border-top: 1px solid var(--glass-border);
+  min-height: 54px;
+  background: var(--surface);
+  cursor: pointer;
+  transition: background var(--transition-fast);
+  outline: none;
+  /* Hide on desktop — overlay handles it */
+}
+
+.pg-card-info:hover,
+.pg-card-info:focus-visible {
+  background: var(--glass-bg-hover);
+}
+
+.pg-card-info-left {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.pg-card-info-category {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pg-card-info-title {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pg-card-info-right {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+}
+
+.pg-card-info-icon {
+  opacity: 0.55;
+}
+
+/* ==========================================================================
+   SHARED: BADGES
+   ========================================================================== */
+.pg-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 7px;
+  border-radius: var(--radius-pill);
+  border: 1px solid;
+  line-height: 1.4;
+}
+
+.pg-badge--dev {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.pg-badge--done {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.pg-badge--private {
+  background: rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ==========================================================================
+   SHARED: TECH TAGS
+   ========================================================================== */
+.pg-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-pill);
+  padding: 2px 7px;
+  white-space: nowrap;
+  line-height: 1.6;
+}
+
+/* Light theme tags (in drawers / light mode) */
+html[data-theme='light'] .pg-drawer .pg-tag {
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+/* ==========================================================================
+   SHARED: ACTION BUTTONS
+   ========================================================================== */
+.pg-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  border: 1px solid;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  line-height: 1.4;
+  min-height: 28px;
+}
+
+/* Primary — white filled */
+.pg-action-btn--primary {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.95);
+  color: #000000;
+}
+.pg-action-btn--primary:hover {
+  background: #ffffff;
+  border-color: #ffffff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Ghost — transparent */
+.pg-action-btn--ghost {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.85);
+}
+.pg-action-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+/* Locked — non-interactive */
+.pg-action-btn--locked {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.4);
+  cursor: default;
+}
+
+/* Drawer uses themed versions */
+html[data-theme='light'] .pg-drawer .pg-action-btn--primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+  color: var(--btn-primary-text);
+}
+
+html[data-theme='light'] .pg-drawer .pg-action-btn--ghost {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: var(--text-primary);
+}
+
+html[data-theme='light'] .pg-drawer .pg-action-btn--locked {
+  background: transparent;
+  border-color: var(--glass-border-subtle);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   LIGHTBOX MODAL
+   ========================================================================== */
+.pg-lightbox-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: rgba(0, 0, 0, 0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 32px);
+  box-sizing: border-box;
+}
+
+.pg-lightbox-modal {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  max-height: 92vh;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-highlight), 0 24px 64px rgba(0, 0, 0, 0.6);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.pg-lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.pg-lightbox-title-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.pg-lightbox-kicker {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.pg-lightbox-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.pg-lightbox-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.pg-lightbox-close:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.pg-lightbox-viewport {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  min-height: 200px;
+}
+
+.pg-lightbox-img {
+  width: 100%;
+  height: auto;
+  max-height: 68vh;
+  object-fit: contain;
+  display: block;
+}
+
+.pg-lightbox-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  border-top: 1px solid var(--glass-border);
+  flex-shrink: 0;
+}
+
+.pg-lightbox-counter {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.pg-lightbox-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.pg-lb-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.pg-lb-nav:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+/* ==========================================================================
+   MOBILE DETAIL DRAWER
+   ========================================================================== */
+.pg-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 8000;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.pg-drawer {
+  width: 100%;
+  max-width: 540px;
+  background: var(--surface);
+  border: 1px solid var(--glass-border);
+  border-bottom: none;
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  box-shadow: 0 -8px 48px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  box-sizing: border-box;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.pg-drawer-handle {
+  width: 36px;
+  height: 4px;
+  background: var(--glass-border);
+  border-radius: 2px;
+  margin: 14px auto 10px;
+  flex-shrink: 0;
+}
+
+.pg-drawer-content {
+  padding: 8px 20px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pg-drawer-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pg-drawer-category {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin: 0 0 4px 0;
+}
+
+.pg-drawer-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.pg-drawer-subtitle {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 4px 0 0 0;
+}
+
+.pg-drawer-desc {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.pg-drawer-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+/* In drawer, tags use themed colours */
+.pg-drawer .pg-tag {
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+.pg-drawer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+/* In drawer, buttons use themed colours */
+.pg-drawer .pg-action-btn--primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+  color: var(--btn-primary-text);
+  min-height: 38px;
+  padding: 8px 16px;
+  font-size: 12px;
+}
+.pg-drawer .pg-action-btn--ghost {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: var(--text-primary);
+  min-height: 38px;
+  padding: 8px 16px;
+  font-size: 12px;
+}
+.pg-drawer .pg-action-btn--locked {
+  background: transparent;
+  border-color: var(--glass-border-subtle);
+  color: var(--text-muted);
+  min-height: 38px;
+  padding: 8px 16px;
+  font-size: 12px;
+  cursor: default;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+/* Tablet: 2 columns */
+@media (max-width: 1023px) and (min-width: 640px) {
+  .pg-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+/* Mobile: 1 column */
+@media (max-width: 639px) {
+  .pg-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .pg-card-image-wrap {
+    aspect-ratio: 16 / 9;
+  }
+
+  .pg-card-info {
+    min-height: 58px;
+  }
+}
+
+/* Compact mobile */
+@media (max-width: 390px) {
+  .pg-grid {
+    gap: 12px;
+  }
+
+  .pg-drawer-content {
+    padding: 8px 16px 28px;
+  }
+}
+
+/* ==========================================================================
+   LIGHT MODE OVERRIDES
+   ========================================================================== */
+html[data-theme='light'] .pg-card {
+  background: var(--surface);
+  border-color: var(--glass-border);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+html[data-theme='light'] .pg-card-info {
+  background: var(--surface);
+  border-color: var(--glass-border);
+}
+
+html[data-theme='light'] .pg-lightbox-modal,
+html[data-theme='light'] .pg-drawer {
+  background: var(--surface);
+  border-color: var(--glass-border);
+}
+
+/* ==========================================================================
+   REDUCED MOTION — Respect prefers-reduced-motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .pg-card,
+  .pg-card-img,
+  .pg-card-overlay,
+  .pg-overlay-category,
+  .pg-overlay-title,
+  .pg-overlay-desc,
+  .pg-overlay-tags,
+  .pg-overlay-actions,
+  .pg-action-btn,
+  .pg-lightbox-backdrop,
+  .pg-lightbox-modal,
+  .pg-drawer-backdrop,
+  .pg-drawer {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .pg-card-overlay {
+    opacity: 1 !important;
+  }
+
+  .pg-overlay-category,
+  .pg-overlay-title,
+  .pg-overlay-desc,
+  .pg-overlay-tags,
+  .pg-overlay-actions {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
