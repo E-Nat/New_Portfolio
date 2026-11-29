@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { ArrowRight, Mail, Sparkles, GraduationCap, Briefcase } from 'lucide-react';
-import { Github, Linkedin } from './Icons';
+import { Github, Linkedin, Telegram } from './Icons';
 import FolderVisual from './FolderVisual';
 import { personalInfo } from '../data/skills';
 import { useCursor } from '../context/CursorContext';
@@ -212,6 +212,21 @@ export default function Hero() {
                   onMouseLeave={() => setCursorVariant('default')}
                 >
                   <Linkedin size={18} />
+                </motion.a>
+
+                <motion.a
+                  href={personalInfo.socialLinks.telegram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="social-icon-btn"
+                  aria-label="Telegram: @e_nat13"
+                  title="Telegram: @e_nat13"
+                  whileHover={{ y: -3, scale: 1.08 }}
+                  whileTap={{ scale: 0.95 }}
+                  onMouseEnter={() => setCursorVariant('hover')}
+                  onMouseLeave={() => setCursorVariant('default')}
+                >
+                  <Telegram size={18} />
                 </motion.a>
 
                 <motion.a

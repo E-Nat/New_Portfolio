@@ -45,3 +45,23 @@ export function Linkedin({ size = 20, className = '', ...props }) {
     </svg>
   );
 }
+
+export function Telegram({ size = 20, className = '', ...props }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      {...props}
+    >
+      <path d="M21.5 2L2 9.5l7 3.5 1.5 7 4-4 4.5 3.5L21.5 2z" />
+      <path d="M9 13l7.5-6.5" />
+    </svg>
+  );
+}

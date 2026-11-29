@@ -108,7 +108,7 @@ export const projectsData = [
     image: "/assets/projects/school-management-hero.jpg",
     category: "Web Development",
     technologies: ["React", "JavaScript", "Spring Boot", "MySQL", "Tailwind CSS"],
-    githubUrl: "https://github.com/enat-dev/school-management-system",
+    githubUrl: "https://github.com/E-Nat/school-management-system",
     liveUrl: "https://school-mis.example.com",
     featured: true
   },
@@ -120,7 +120,7 @@ export const projectsData = [
     imagePosition: "62% center",
     category: "Web Design",
     technologies: ["Angular"],
-    githubUrl: null,
+    githubUrl: "https://github.com/E-Nat/web-I",
     liveUrl: "https://web-i-chi.vercel.app/#/",
     demoLabel: "Demo",
     featured: false
@@ -133,7 +133,7 @@ export const projectsData = [
     imagePosition: "72% center",
     category: "Web Design",
     technologies: ["React"],
-    githubUrl: null,
+    githubUrl: "https://github.com/E-Nat/VIBE_DRINK",
     liveUrl: "https://vibedrink.netlify.app/",
     demoLabel: "Demo",
     featured: false
@@ -146,7 +146,7 @@ export const projectsData = [
     imagePosition: "center center",
     category: "Web Design",
     technologies: ["Angular"],
-    githubUrl: null,
+    githubUrl: "https://github.com/E-Nat/NEXUS",
     liveUrl: "https://nexusanimation.netlify.app/",
     demoLabel: "Demo",
     featured: false
@@ -159,7 +159,7 @@ export const projectsData = [
     image: "/assets/projects/vibe-drink-craft.jpg",
     category: "Web Development",
     technologies: ["React", "Tailwind CSS", "JavaScript", "Docker", "Git"],
-    githubUrl: "https://github.com/enat-dev/vibe-tea-app",
+    githubUrl: "https://github.com/E-Nat/VIBE_DRINK",
     liveUrl: "https://vibe-craft.example.com",
     featured: false
   },
@@ -171,7 +171,7 @@ export const projectsData = [
     image: "/assets/projects/good-food-special.png",
     category: "Web Development",
     technologies: ["HTML5", "CSS3", "JavaScript", "Responsive UI"],
-    githubUrl: "https://github.com/enat-dev/good-food-app",
+    githubUrl: "https://github.com/E-Nat/react-food-project",
     liveUrl: "https://good-food.example.com",
     featured: false
   },
@@ -183,8 +183,8 @@ export const projectsData = [
     image: "/assets/projects/vibe-black-tea.png",
     category: "Mobile",
     technologies: ["Flutter", "Dart", "REST API", "Firebase"],
-    githubUrl: "https://github.com/enat-dev/campus-mobile",
-    liveUrl: "https://github.com/enat-dev/campus-mobile",
+    githubUrl: "https://github.com/E-Nat/Jobby",
+    liveUrl: "https://github.com/E-Nat/Jobby",
     featured: false
   }
 ];

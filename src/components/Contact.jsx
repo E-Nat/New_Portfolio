@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
 import { Mail, ArrowUpRight, ArrowUp, FileText } from 'lucide-react';
-import { Github, Linkedin } from './Icons';
+import { Github, Linkedin, Telegram } from './Icons';
 import { personalInfo } from '../data/skills';
 import { useCursor } from '../context/CursorContext';
 import '../styles/contact.css';
@@ -82,9 +82,17 @@ export default function Contact() {
       icon: <Mail size={18} />
     },
     {
+      id: 'telegram',
+      label: 'Telegram',
+      value: personalInfo.socialLinks.telegramHandle,
+      href: personalInfo.socialLinks.telegram,
+      icon: <Telegram size={18} />,
+      isExternal: true
+    },
+    {
       id: 'github',
       label: 'GitHub',
-      value: 'github.com/enat-dev',
+      value: 'github.com/E-Nat',
       href: personalInfo.socialLinks.github,
       icon: <Github size={18} />,
       isExternal: true

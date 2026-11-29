@@ -91,9 +91,11 @@ export const personalInfo = {
     period: "2023 – Present"
   },
   socialLinks: {
-    github: "https://github.com/enat-dev",
-    linkedin: "https://linkedin.com/in/sokny-enat",
-    email: "enat.dev@example.com"
+    github: "https://github.com/E-Nat",
+    linkedin: "https://www.linkedin.com/in/sokny-enat-293307377/",
+    email: "soknyenat1@gmail.com",
+    telegram: "https://t.me/e_nat13",
+    telegramHandle: "@e_nat13"
   },
   aboutMe: {
     intro: "I'm a fourth-year Computer Science & Engineering student with a passion for building modern web applications and exploring software development technologies.",
