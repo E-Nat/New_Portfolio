@@ -219,8 +219,8 @@ export default function Hero() {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="social-icon-btn"
-                  aria-label="Telegram: @e_nat13"
-                  title="Telegram: @e_nat13"
+                  aria-label={`Telegram: ${personalInfo.socialLinks.telegramHandle}`}
+                  title={`Telegram: ${personalInfo.socialLinks.telegramHandle}`}
                   whileHover={{ y: -3, scale: 1.08 }}
                   whileTap={{ scale: 0.95 }}
                   onMouseEnter={() => setCursorVariant('hover')}

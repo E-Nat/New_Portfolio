@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'motion/react';
-import { Mail, ArrowUpRight, ArrowUp, FileText } from 'lucide-react';
+import { Mail, ArrowUpRight, ArrowUp } from 'lucide-react';
 import { Github, Linkedin, Telegram } from './Icons';
 import { personalInfo } from '../data/skills';
 import { useCursor } from '../context/CursorContext';
@@ -100,17 +100,9 @@ export default function Contact() {
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      value: 'linkedin.com/in/sokny-enat',
+      value: 'linkedin.com/in/sokny-enat-293307377',
       href: personalInfo.socialLinks.linkedin,
       icon: <Linkedin size={18} />,
-      isExternal: true
-    },
-    {
-      id: 'resume',
-      label: 'Resume / CV',
-      value: 'E-Nat_Developer_CV.pdf',
-      href: '#',
-      icon: <FileText size={18} />,
       isExternal: true
     }
   ];
@@ -244,7 +236,7 @@ export default function Contact() {
                 <div className="contact-portrait-inner">
                   <img
                     src="/assets/profile.png"
-                    alt="E-Nat — Computer Science & Engineering Student"
+                    alt={`${personalInfo.fullName} (${personalInfo.name}) — ${personalInfo.subtitle}`}
                     className="contact-portrait-img"
                     loading="lazy"
                   />
@@ -266,9 +258,9 @@ export default function Contact() {
         <div className="container">
           <div className="contact-footer-inner">
             <div className="contact-footer-copy">
-              <span>© {new Date().getFullYear()} E-Nat.</span>
+              <span>© {new Date().getFullYear()} {personalInfo.fullName} ({personalInfo.name}).</span>
               <span className="contact-footer-bullet">•</span>
-              <span>Designed & Developed by E-Nat.</span>
+              <span>Designed & Developed by {personalInfo.name}.</span>
             </div>
 
             <motion.button
