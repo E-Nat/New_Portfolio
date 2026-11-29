@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
 import { Layers } from 'lucide-react';
-import ProjectGallery from './ProjectGallery';
+import VerticalShowcase from './VerticalShowcase';
 import { projectsData, projectCategories } from '../data/projects';
 import { useCursor } from '../context/CursorContext';
 import '../styles/warp-carousel.css';
 
 /**
  * Projects Component (Section 04 — Featured Projects)
- * Interactive hover-reveal grid gallery with Liquid Glass category filters.
- * Desktop: 3-col | Tablet: 2-col | Mobile: 1-col + tap drawer
+ * Vertical editorial one-project-per-section scroll gallery.
+ * Category filters preserved. No carousel.
  */
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState('All');
@@ -70,8 +70,8 @@ export default function Projects() {
           ))}
         </motion.div>
 
-        {/* Interactive Project Gallery Grid */}
-        <ProjectGallery key={activeCategory} projects={filteredProjects} />
+        {/* Vertical Editorial Project Showcase */}
+        <VerticalShowcase key={activeCategory} projects={filteredProjects} />
       </div>
     </section>
   );

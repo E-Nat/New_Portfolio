@@ -1,0 +1,702 @@
+/* ==========================================================================
+   VERTICAL EDITORIAL PROJECT SHOWCASE
+   One project per section · Scroll-triggered · Monochrome Liquid Glass
+   Desktop: full-width editorial · Tablet: compressed · Mobile: stacked
+   ========================================================================== */
+
+/* ── List wrapper ───────────────────────────────────────────────────────── */
+.vs-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* Top divider before first project */
+  border-top: 1px solid var(--glass-border);
+}
+
+/* ── Empty state ────────────────────────────────────────────────────────── */
+.vs-empty {
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   SINGLE PROJECT ARTICLE
+   ========================================================================== */
+.vs-project {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 48px 0 0 0;
+  /* Prevent overflow from image scale animation */
+  overflow: hidden;
+}
+
+/* ── Header row: PROJECT 01 + category ─────────────────────────────────── */
+.vs-project-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.vs-project-num {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.vs-project-category {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 3px 10px;
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+}
+
+/* ── Project title ──────────────────────────────────────────────────────── */
+.vs-project-title {
+  font-size: clamp(1.9rem, 4.2vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+  line-height: 1.08;
+  margin: 0 0 6px 0;
+}
+
+/* ── Subtitle / role ────────────────────────────────────────────────────── */
+.vs-project-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin: 0 0 20px 0;
+  line-height: 1.4;
+}
+
+/* ==========================================================================
+   PROJECT IMAGE
+   ========================================================================== */
+.vs-image-wrap {
+  position: relative;
+  width: 100%;
+  /* Editorial wide-rectangle image */
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1px solid var(--glass-border);
+  background: var(--bg-secondary);
+  /* Allow hover overlay */
+  cursor: pointer;
+}
+
+/* Logo-contain mode: taller aspect ratio with padding */
+.vs-image-wrap--logo {
+  aspect-ratio: 16 / 8;
+  background: #090909;
+}
+
+html[data-theme='light'] .vs-image-wrap--logo {
+  background: #f4f4f4;
+}
+
+/* Blurred private preview — not clickable */
+.vs-image-wrap--blurred {
+  cursor: not-allowed;
+}
+
+/* The image itself */
+.vs-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1), filter 0.4s ease;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.vs-image-wrap--logo .vs-img {
+  object-fit: contain;
+  padding: 32px;
+}
+
+.vs-img--blur {
+  filter: blur(22px) brightness(0.5) !important;
+}
+
+/* Zoom on hover (non-blurred only) */
+.vs-image-wrap:not(.vs-image-wrap--blurred):hover .vs-img {
+  transform: scale(1.03);
+}
+
+/* ── Dark hover overlay ─────────────────────────────────────────────────── */
+.vs-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.88) 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+
+.vs-image-wrap:not(.vs-image-wrap--blurred):hover .vs-image-overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.vs-overlay-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.vs-overlay-desc {
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+  margin: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Status + course badges (always visible in top-left corner) ─────────── */
+.vs-image-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+}
+
+.vs-image-course-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+}
+
+/* Private blur lock pill */
+.vs-blur-pill {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* ==========================================================================
+   STATUS BADGES
+   ========================================================================== */
+.vs-badge {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid;
+  line-height: 1.4;
+}
+
+.vs-badge--dev {
+  background: rgba(255, 255, 255, 0.07);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.vs-badge--done {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.vs-badge--private {
+  background: rgba(0, 0, 0, 0.5);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.vs-course-label {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* ==========================================================================
+   PROJECT INFO ROW (below image)
+   ========================================================================== */
+.vs-project-info {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 24px 48px;
+  padding: 20px 0 0 0;
+  align-items: start;
+}
+
+/* ── Left: description ──────────────────────────────────────────────────── */
+.vs-info-left {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vs-desc {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.vs-training {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.vs-demo-credit {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin: 0;
+  font-style: italic;
+}
+
+/* ── Right: tags + actions + team ───────────────────────────────────────── */
+.vs-info-right {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+}
+
+/* Tech tags */
+.vs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  justify-content: flex-end;
+}
+
+.vs-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-pill);
+  padding: 3px 8px;
+  white-space: nowrap;
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.vs-tag:hover {
+  border-color: var(--glass-border-hover);
+  background: var(--glass-bg-hover);
+}
+
+/* ==========================================================================
+   ACTION BUTTONS
+   ========================================================================== */
+.vs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.vs-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  white-space: nowrap;
+  min-height: 28px;
+  line-height: 1.4;
+}
+
+/* Primary — white filled */
+.vs-action-btn--primary {
+  background: var(--btn-primary-bg);
+  border-color: var(--btn-primary-border);
+  color: var(--btn-primary-text);
+}
+
+.vs-action-btn--primary:hover {
+  opacity: 0.88;
+}
+
+/* Ghost — glass */
+.vs-action-btn--ghost {
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+  color: var(--text-primary);
+}
+
+.vs-action-btn--ghost:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+}
+
+/* Locked */
+.vs-action-btn--locked {
+  background: transparent;
+  border-color: var(--glass-border-subtle);
+  color: var(--text-muted);
+  cursor: default;
+}
+
+/* Overlay variants — always white-on-dark */
+.vs-action-btn--overlay.vs-action-btn--primary {
+  background: rgba(255, 255, 255, 0.95);
+  border-color: rgba(255, 255, 255, 0.95);
+  color: #000;
+}
+
+.vs-action-btn--overlay.vs-action-btn--ghost {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.vs-action-btn--overlay.vs-action-btn--locked {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* ==========================================================================
+   TEAM CREDITS — Expandable
+   ========================================================================== */
+.vs-team {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.vs-team-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 3px 0;
+  transition: color var(--transition-fast);
+  outline: none;
+}
+
+.vs-team-toggle:hover {
+  color: var(--text-secondary);
+}
+
+.vs-team-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  text-align: right;
+}
+
+.vs-team-member {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 0.75rem;
+}
+
+.vs-team-member a,
+.vs-team-member strong {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vs-team-member a:hover {
+  text-decoration: underline;
+}
+
+.vs-team-role {
+  font-size: 0.6875rem;
+  color: var(--text-muted);
+}
+
+/* ── Thin divider between projects ─────────────────────────────────────── */
+.vs-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--glass-border);
+  margin-top: 48px;
+}
+
+/* ==========================================================================
+   LIGHT MODE
+   ========================================================================== */
+html[data-theme='light'] .vs-image-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.82) 0%,
+    rgba(0, 0, 0, 0.5) 45%,
+    rgba(0, 0, 0, 0.08) 100%
+  );
+}
+
+html[data-theme='light'] .vs-tag {
+  color: var(--text-secondary);
+  background: var(--glass-bg);
+  border-color: var(--glass-border);
+}
+
+/* ==========================================================================
+   RESPONSIVE — TABLET: 768px – 1199px
+   ========================================================================== */
+@media (max-width: 1199px) and (min-width: 768px) {
+  .vs-project {
+    padding-top: 40px;
+  }
+
+  .vs-project-title {
+    font-size: clamp(1.6rem, 4vw, 2.6rem);
+  }
+
+  .vs-image-wrap {
+    aspect-ratio: 16 / 8;
+  }
+
+  .vs-project-info {
+    gap: 16px 32px;
+  }
+
+  .vs-divider {
+    margin-top: 40px;
+  }
+}
+
+/* 1024px */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .vs-project-info {
+    grid-template-columns: 1fr;
+  }
+
+  .vs-info-right {
+    align-items: flex-start;
+  }
+
+  .vs-tags {
+    justify-content: flex-start;
+  }
+
+  .vs-actions {
+    justify-content: flex-start;
+  }
+
+  .vs-team {
+    align-items: flex-start;
+  }
+
+  .vs-team-list {
+    text-align: left;
+  }
+
+  .vs-team-member {
+    justify-content: flex-start;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVE — MOBILE: below 768px
+   ========================================================================== */
+@media (max-width: 767px) {
+  .vs-project {
+    padding-top: 32px;
+  }
+
+  .vs-project-title {
+    font-size: clamp(1.5rem, 7.5vw, 2.1rem);
+    margin-bottom: 4px;
+  }
+
+  .vs-project-subtitle {
+    font-size: 0.8125rem;
+    margin-bottom: 14px;
+  }
+
+  .vs-image-wrap {
+    aspect-ratio: 16 / 9;
+    border-radius: 3px;
+  }
+
+  .vs-image-wrap--logo {
+    aspect-ratio: 1 / 1;
+  }
+
+  /* On mobile: overlay always visible (no hover) — show at bottom */
+  .vs-image-overlay {
+    opacity: 1;
+    pointer-events: auto;
+    background: linear-gradient(
+      to top,
+      rgba(0, 0, 0, 0.75) 0%,
+      rgba(0, 0, 0, 0.3) 40%,
+      transparent 70%
+    );
+  }
+
+  /* Clip overlay desc on mobile to save space */
+  .vs-overlay-desc {
+    display: none;
+  }
+
+  .vs-project-info {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding-top: 16px;
+  }
+
+  .vs-info-right {
+    align-items: flex-start;
+  }
+
+  .vs-tags {
+    justify-content: flex-start;
+  }
+
+  .vs-actions {
+    justify-content: flex-start;
+  }
+
+  .vs-team {
+    align-items: flex-start;
+  }
+
+  .vs-team-list {
+    text-align: left;
+  }
+
+  .vs-team-member {
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .vs-divider {
+    margin-top: 32px;
+  }
+
+  /* Mobile action buttons — touch-friendly */
+  .vs-action-btn {
+    min-height: 36px;
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+
+  /* Show overlay actions in an always-visible strip */
+  .vs-action-btn--overlay {
+    min-height: 30px;
+    padding: 5px 11px;
+  }
+}
+
+/* Compact mobile */
+@media (max-width: 430px) {
+  .vs-project {
+    padding-top: 28px;
+  }
+
+  .vs-project-title {
+    font-size: clamp(1.3rem, 7vw, 1.8rem);
+  }
+}
+
+@media (max-width: 390px) {
+  .vs-project-title {
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+  }
+
+  .vs-actions {
+    gap: 5px;
+  }
+
+  .vs-action-btn {
+    padding: 6px 11px;
+    font-size: 11px;
+  }
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  .vs-img,
+  .vs-image-overlay,
+  .vs-action-btn,
+  .vs-tag {
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .vs-image-overlay {
+    opacity: 1 !important;
+  }
+}
