@@ -201,115 +201,119 @@ function ProjectItem({ project, displayIndex, shouldReduceMotion }) {
   };
 
   return (
-    <motion.article
+    <article
       className="vs-project"
-      initial="hidden"
-      whileInView="visible"
-      viewport={vp}
       onMouseEnter={() => setCursorVariant('hover')}
       onMouseLeave={() => setCursorVariant('default')}
     >
-      {/* 1. Project number fades in + category label */}
       <motion.div
-        className="vs-project-header"
-        variants={{
-          hidden: { opacity: shouldReduceMotion ? 1 : 0 },
-          visible: { opacity: 1, transition: { duration: 0.45, ease: EASE } }
-        }}
+        className="vs-project-inner"
+        initial="hidden"
+        whileInView="visible"
+        viewport={vp}
       >
-        <span className="vs-project-num">PROJECT {pad(displayIndex)}</span>
-        <span className="vs-project-category">{project.category}</span>
-      </motion.div>
-
-      {/* 2. Project title & role slide in from the left */}
-      <motion.div
-        className="vs-title-block"
-        variants={{
-          hidden: shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -32 },
-          visible: {
-            opacity: 1,
-            x: 0,
-            transition: { duration: 0.55, delay: 0.08, ease: EASE }
-          }
-        }}
-      >
-        <h3 className="vs-project-title">{project.title}</h3>
-        {project.subtitle && (
-          <p className="vs-project-subtitle">{project.subtitle}</p>
-        )}
-      </motion.div>
-
-      {/* 3. Preview image slides in from the left with subtle scale */}
-      <motion.div
-        variants={{
-          hidden: shouldReduceMotion
-            ? { opacity: 1, x: 0, scale: 1 }
-            : { opacity: 0, x: -44, scale: 0.96 },
-          visible: {
-            opacity: 1,
-            x: 0,
-            scale: 1,
-            transition: { duration: 0.65, delay: 0.16, ease: EASE }
-          }
-        }}
-      >
-        <ProjectImage project={project} />
-      </motion.div>
-
-      {/* 4. Info row: Description fades in, Tags stagger, Action buttons appear last */}
-      <div className="vs-project-info">
+        {/* 1. Project number fades in + category label */}
         <motion.div
-          className="vs-info-left"
+          className="vs-project-header"
           variants={{
-            hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 },
+            hidden: { opacity: shouldReduceMotion ? 1 : 0 },
+            visible: { opacity: 1, transition: { duration: 0.4, ease: EASE } }
+          }}
+        >
+          <span className="vs-project-num">PROJECT {pad(displayIndex)}</span>
+          <span className="vs-project-category">{project.category}</span>
+        </motion.div>
+
+        {/* 2. Project title & role slide in from -35px */}
+        <motion.div
+          className="vs-title-block"
+          variants={{
+            hidden: shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -35 },
             visible: {
               opacity: 1,
-              y: 0,
-              transition: { duration: 0.5, delay: 0.25, ease: EASE }
+              x: 0,
+              transition: { duration: 0.5, delay: 0.06, ease: EASE }
             }
           }}
         >
-          {project.description && (
-            <p className="vs-desc">{project.description}</p>
-          )}
-          {project.training && (
-            <p className="vs-training">{project.training}</p>
-          )}
-          {project.demoCredit && (
-            <p className="vs-demo-credit">{project.demoCredit}</p>
+          <h3 className="vs-project-title">{project.title}</h3>
+          {project.subtitle && (
+            <p className="vs-project-subtitle">{project.subtitle}</p>
           )}
         </motion.div>
 
-        <div className="vs-info-right">
-          {project.technologies && project.technologies.length > 0 && (
-            <motion.div className="vs-tags" variants={tagsContainerVariants}>
-              {project.technologies.map((t) => (
-                <motion.span key={t} className="vs-tag" variants={tagItemVariants}>
-                  {t}
-                </motion.span>
-              ))}
-            </motion.div>
-          )}
+        {/* 3. Preview image slides in from -35px with subtle scale */}
+        <motion.div
+          variants={{
+            hidden: shouldReduceMotion
+              ? { opacity: 1, x: 0, scale: 1 }
+              : { opacity: 0, x: -35, scale: 0.97 },
+            visible: {
+              opacity: 1,
+              x: 0,
+              scale: 1,
+              transition: { duration: 0.58, delay: 0.14, ease: EASE }
+            }
+          }}
+        >
+          <ProjectImage project={project} />
+        </motion.div>
 
+        {/* 4. Info row: Description fades in, Tags stagger, Action buttons appear last */}
+        <div className="vs-project-info">
           <motion.div
-            className="vs-actions-wrap"
+            className="vs-info-left"
             variants={{
-              hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 },
+              hidden: shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -20 },
               visible: {
                 opacity: 1,
-                y: 0,
-                transition: { duration: 0.45, delay: 0.44, ease: EASE }
+                x: 0,
+                transition: { duration: 0.48, delay: 0.22, ease: EASE }
               }
             }}
           >
-            <ActionButtons project={project} />
-            <TeamCredits team={project.team} />
+            {project.description && (
+              <p className="vs-desc">{project.description}</p>
+            )}
+            {project.training && (
+              <p className="vs-training">{project.training}</p>
+            )}
+            {project.demoCredit && (
+              <p className="vs-demo-credit">{project.demoCredit}</p>
+            )}
           </motion.div>
+
+          <div className="vs-info-right">
+            {project.technologies && project.technologies.length > 0 && (
+              <motion.div className="vs-tags" variants={tagsContainerVariants}>
+                {project.technologies.map((t) => (
+                  <motion.span key={t} className="vs-tag" variants={tagItemVariants}>
+                    {t}
+                  </motion.span>
+                ))}
+              </motion.div>
+            )}
+
+            <motion.div
+              className="vs-actions-wrap"
+              variants={{
+                hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 },
+                visible: {
+                  opacity: 1,
+                  y: 0,
+                  transition: { duration: 0.42, delay: 0.4, ease: EASE }
+                }
+              }}
+            >
+              <ActionButtons project={project} />
+              <TeamCredits team={project.team} />
+            </motion.div>
+          </div>
         </div>
-      </div>
+      </motion.div>
 
       <div className="vs-divider" aria-hidden="true" />
-    </motion.article>
+    </article>
   );
 }
 
