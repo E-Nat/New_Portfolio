@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { ExternalLink, Lock, Eye, ChevronDown, ChevronUp } from 'lucide-react';
+import { ExternalLink, Lock, ChevronDown, ChevronUp } from 'lucide-react';
 import { Github } from './Icons';
 import { useCursor } from '../context/CursorContext';
 import '../styles/vertical-showcase.css';
@@ -8,9 +8,9 @@ import '../styles/vertical-showcase.css';
 /* ─────────────────────────────────────────────────────────────────────────────
    HELPERS
 ───────────────────────────────────────────────────────────────────────────── */
-const isRealUrl = (url) => url && !url.includes('example.com');
-
+const isRealUrl = (url) => Boolean(url && !url.includes('example.com'));
 const pad = (n) => String(n + 1).padStart(2, '0');
+const EASE = [0.16, 1, 0.3, 1];
 
 /* ─────────────────────────────────────────────────────────────────────────────
    STATUS BADGE
@@ -30,10 +30,10 @@ function StatusBadge({ label }) {
 ───────────────────────────────────────────────────────────────────────────── */
 function ActionButtons({ project, inOverlay = false }) {
   const cls = inOverlay ? 'vs-action-btn vs-action-btn--overlay' : 'vs-action-btn';
-  const hasDemo     = !project.isPrivateRepo && isRealUrl(project.liveUrl);
-  const hasCode     = !project.isPrivateRepo && isRealUrl(project.githubUrl);
-  const hasRepos    = project.repositories && project.repositories.length > 0;
-  const isPrivate   = project.isPrivateRepo;
+  const hasDemo   = isRealUrl(project.liveUrl);
+  const hasCode   = !project.isPrivateRepo && isRealUrl(project.githubUrl);
+  const hasRepos  = !project.isPrivateRepo && project.repositories && project.repositories.length > 0;
+  const isPrivate = project.isPrivateRepo;
 
   return (
     <div className="vs-actions">
@@ -45,7 +45,7 @@ function ActionButtons({ project, inOverlay = false }) {
           className={`${cls} vs-action-btn--primary`}
           onClick={(e) => e.stopPropagation()}
         >
-          <ExternalLink size={11} />
+          <ExternalLink size={12} />
           {project.demoLabel || 'View Demo'}
         </a>
       )}
@@ -58,7 +58,7 @@ function ActionButtons({ project, inOverlay = false }) {
           className={`${cls} vs-action-btn--ghost`}
           onClick={(e) => e.stopPropagation()}
         >
-          <Github size={11} />
+          <Github size={12} />
           {r.label}
         </a>
       ))}
@@ -70,13 +70,13 @@ function ActionButtons({ project, inOverlay = false }) {
           className={`${cls} vs-action-btn--ghost`}
           onClick={(e) => e.stopPropagation()}
         >
-          <Github size={11} />
+          <Github size={12} />
           Source Code
         </a>
       )}
       {isPrivate && (
         <span className={`${cls} vs-action-btn--locked`}>
-          <Lock size={11} />
+          <Lock size={12} />
           Private Source
         </span>
       )}
@@ -86,7 +86,7 @@ function ActionButtons({ project, inOverlay = false }) {
 
 /* ─────────────────────────────────────────────────────────────────────────────
    PROJECT IMAGE
-   Handles: cover · logo-contain · blurred-private · hover overlay
+   Handles: cover · logo-contain · blurred-private · subtle hover overlay
 ───────────────────────────────────────────────────────────────────────────── */
 function ProjectImage({ project }) {
   const isLogo    = project.imageMode === 'logo';
@@ -94,7 +94,6 @@ function ProjectImage({ project }) {
 
   return (
     <div className={`vs-image-wrap${isLogo ? ' vs-image-wrap--logo' : ''}${isBlurred ? ' vs-image-wrap--blurred' : ''}`}>
-      {/* Image itself */}
       <img
         src={project.image}
         alt={project.title}
@@ -104,15 +103,13 @@ function ProjectImage({ project }) {
         draggable={false}
       />
 
-      {/* Private blurred lock pill — always on top */}
       {isBlurred && (
         <div className="vs-blur-pill" aria-label="Private preview">
           <Lock size={14} />
-          <span>Private</span>
+          <span>Private Preview</span>
         </div>
       )}
 
-      {/* Hover dark overlay — desktop only (CSS handles mobile) */}
       {!isBlurred && (
         <div className="vs-image-overlay" aria-hidden="true">
           <div className="vs-overlay-inner">
@@ -124,14 +121,12 @@ function ProjectImage({ project }) {
         </div>
       )}
 
-      {/* Status badge — always visible */}
       {project.statusBadge && (
         <div className="vs-image-badge">
           <StatusBadge label={project.statusBadge} />
         </div>
       )}
 
-      {/* Course label */}
       {project.courseLabel && (
         <div className="vs-image-course-badge">
           <span className="vs-course-label">{project.courseLabel}</span>
@@ -151,11 +146,12 @@ function TeamCredits({ team }) {
   return (
     <div className="vs-team">
       <button
+        type="button"
         className="vs-team-toggle"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
       >
-        <span>Team Credits</span>
+        <span>Team Credits ({team.length})</span>
         {open ? <ChevronUp size={12} /> : <ChevronDown size={12} />}
       </button>
       {open && (
@@ -180,58 +176,99 @@ function TeamCredits({ team }) {
 
 /* ─────────────────────────────────────────────────────────────────────────────
    SINGLE PROJECT SHOWCASE ITEM
+   Independent left-to-right staggered scroll reveal per project.
 ───────────────────────────────────────────────────────────────────────────── */
 function ProjectItem({ project, displayIndex, shouldReduceMotion }) {
   const { setCursorVariant } = useCursor();
+  const vp = { once: true, amount: 0.12 };
 
-  const fadeUp = (delay = 0) => ({
-    initial: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true, amount: 0.08 },
-    transition: { duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] },
-  });
+  const tagsContainerVariants = {
+    hidden: {},
+    visible: {
+      transition: shouldReduceMotion
+        ? { duration: 0 }
+        : { staggerChildren: 0.04, delayChildren: 0.32 }
+    }
+  };
 
-  const imageVariants = {
-    initial: shouldReduceMotion ? { opacity: 1, scale: 1, y: 0 } : { opacity: 0, scale: 0.97, y: 28 },
-    whileInView: { opacity: 1, scale: 1, y: 0 },
-    viewport: { once: true, amount: 0.06 },
-    transition: { duration: 0.75, delay: 0.1, ease: [0.16, 1, 0.3, 1] },
+  const tagItemVariants = {
+    hidden: shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -12 },
+    visible: {
+      opacity: 1,
+      x: 0,
+      transition: { duration: 0.35, ease: EASE }
+    }
   };
 
   return (
     <motion.article
       className="vs-project"
-      {...fadeUp(0)}
+      initial="hidden"
+      whileInView="visible"
+      viewport={vp}
       onMouseEnter={() => setCursorVariant('hover')}
       onMouseLeave={() => setCursorVariant('default')}
     >
-      {/* ── Top header row: number + category ── */}
-      <motion.div className="vs-project-header" {...fadeUp(0.04)}>
+      {/* 1. Project number fades in + category label */}
+      <motion.div
+        className="vs-project-header"
+        variants={{
+          hidden: { opacity: shouldReduceMotion ? 1 : 0 },
+          visible: { opacity: 1, transition: { duration: 0.45, ease: EASE } }
+        }}
+      >
         <span className="vs-project-num">PROJECT {pad(displayIndex)}</span>
         <span className="vs-project-category">{project.category}</span>
       </motion.div>
 
-      {/* ── Project title ── */}
-      <motion.h3 className="vs-project-title" {...fadeUp(0.1)}>
-        {project.title}
-      </motion.h3>
+      {/* 2. Project title & role slide in from the left */}
+      <motion.div
+        className="vs-title-block"
+        variants={{
+          hidden: shouldReduceMotion ? { opacity: 1, x: 0 } : { opacity: 0, x: -32 },
+          visible: {
+            opacity: 1,
+            x: 0,
+            transition: { duration: 0.55, delay: 0.08, ease: EASE }
+          }
+        }}
+      >
+        <h3 className="vs-project-title">{project.title}</h3>
+        {project.subtitle && (
+          <p className="vs-project-subtitle">{project.subtitle}</p>
+        )}
+      </motion.div>
 
-      {/* ── Subtitle / role ── */}
-      {project.subtitle && (
-        <motion.p className="vs-project-subtitle" {...fadeUp(0.14)}>
-          {project.subtitle}
-        </motion.p>
-      )}
-
-      {/* ── Main image ── */}
-      <motion.div {...imageVariants}>
+      {/* 3. Preview image slides in from the left with subtle scale */}
+      <motion.div
+        variants={{
+          hidden: shouldReduceMotion
+            ? { opacity: 1, x: 0, scale: 1 }
+            : { opacity: 0, x: -44, scale: 0.96 },
+          visible: {
+            opacity: 1,
+            x: 0,
+            scale: 1,
+            transition: { duration: 0.65, delay: 0.16, ease: EASE }
+          }
+        }}
+      >
         <ProjectImage project={project} />
       </motion.div>
 
-      {/* ── Info row: description + meta + actions ── */}
-      <motion.div className="vs-project-info" {...fadeUp(0.22)}>
-        {/* Left: description */}
-        <div className="vs-info-left">
+      {/* 4. Info row: Description fades in, Tags stagger, Action buttons appear last */}
+      <div className="vs-project-info">
+        <motion.div
+          className="vs-info-left"
+          variants={{
+            hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 10 },
+            visible: {
+              opacity: 1,
+              y: 0,
+              transition: { duration: 0.5, delay: 0.25, ease: EASE }
+            }
+          }}
+        >
           {project.description && (
             <p className="vs-desc">{project.description}</p>
           )}
@@ -241,23 +278,36 @@ function ProjectItem({ project, displayIndex, shouldReduceMotion }) {
           {project.demoCredit && (
             <p className="vs-demo-credit">{project.demoCredit}</p>
           )}
-        </div>
+        </motion.div>
 
-        {/* Right: tech + actions + team */}
         <div className="vs-info-right">
           {project.technologies && project.technologies.length > 0 && (
-            <div className="vs-tags">
+            <motion.div className="vs-tags" variants={tagsContainerVariants}>
               {project.technologies.map((t) => (
-                <span key={t} className="vs-tag">{t}</span>
+                <motion.span key={t} className="vs-tag" variants={tagItemVariants}>
+                  {t}
+                </motion.span>
               ))}
-            </div>
+            </motion.div>
           )}
-          <ActionButtons project={project} />
-          <TeamCredits team={project.team} />
-        </div>
-      </motion.div>
 
-      {/* ── Thin divider ── */}
+          <motion.div
+            className="vs-actions-wrap"
+            variants={{
+              hidden: shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 },
+              visible: {
+                opacity: 1,
+                y: 0,
+                transition: { duration: 0.45, delay: 0.44, ease: EASE }
+              }
+            }}
+          >
+            <ActionButtons project={project} />
+            <TeamCredits team={project.team} />
+          </motion.div>
+        </div>
+      </div>
+
       <div className="vs-divider" aria-hidden="true" />
     </motion.article>
   );
