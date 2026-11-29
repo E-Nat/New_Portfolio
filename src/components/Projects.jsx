@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { motion, useReducedMotion } from 'motion/react';
-import { Layers } from 'lucide-react';
 import HorizontalStorytelling from './HorizontalStorytelling';
 import { projectsData, projectCategories } from '../data/projects';
 import { useCursor } from '../context/CursorContext';
@@ -23,19 +22,12 @@ export default function Projects() {
   const headerSlot = (
     <motion.div
       className="section-header warp-section-header"
-      initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+      initial={shouldReduceMotion ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+      transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
     >
-      <div className="section-tag">
-        <Layers size={13} />
-        <span>Curated Works</span>
-      </div>
       <h2 className="section-title">Featured Projects ↘</h2>
-      <p className="section-subtitle">
-        A selection of web applications and system solutions engineered for performance, clean UI, and real-world utility.
-      </p>
     </motion.div>
   );
 
